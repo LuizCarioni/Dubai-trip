@@ -1,0 +1,55 @@
+const TZ = "Asia/Dubai"
+
+/** Current Dubai wall-clock time as { date: "YYYY-MM-DD", time: "HH:MM" }. */
+export function dubaiNow(now: Date = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: TZ,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(now)
+  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? ""
+  return { date: `${get("year")}-${get("month")}-${get("day")}`, time: `${get("hour")}:${get("minute")}` }
+}
+
+/** "2027-01-30T14:05" in Dubai time, for new expenses. */
+export function dubaiStamp(now: Date = new Date()) {
+  const { date, time } = dubaiNow(now)
+  return `${date}T${time}`
+}
+
+const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+/** "2027-01-30" -> "Sat Jan 30" (calendar date, no time-zone shift). */
+export function formatDay(date: string, withWeekday = true) {
+  const [y, m, d] = date.split("-").map(Number)
+  const wd = new Date(Date.UTC(y, m - 1, d)).getUTCDay()
+  return `${withWeekday ? WEEKDAYS[wd] + " " : ""}${MONTHS[m - 1]} ${d}`
+}
+
+/**
+ * Formats an ISO string that is either Dubai wall time ("2027-01-30T14:00")
+ * or has an explicit offset ("2027-01-28T05:25-03:00"). Offset times are shown as written (local to that place).
+ */
+export function formatWhen(iso: string) {
+  const [date, rest = ""] = iso.split("T")
+  const time = rest.slice(0, 5)
+  return time ? `${formatDay(date)}, ${time}` : formatDay(date)
+}
+
+/** Whole days from Dubai today until the given date (negative if past). */
+export function daysUntil(date: string, now: Date = new Date()) {
+  const today = dubaiNow(now).date
+  const a = Date.parse(today + "T00:00:00Z")
+  const b = Date.parse(date + "T00:00:00Z")
+  return Math.round((b - a) / 86400000)
+}
+
+/** Compares a Dubai wall-clock ISO ("YYYY-MM-DDTHH:MM") with now. */
+export function isFuture(dubaiIso: string, now: Date = new Date()) {
+  return dubaiIso > dubaiStamp(now)
+}

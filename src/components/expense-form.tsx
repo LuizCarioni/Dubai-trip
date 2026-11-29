@@ -1,0 +1,144 @@
+"use client"
+import { useState } from "react"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { CATEGORIES, CURRENCIES, PAYMENT_METHODS, type Category, type Currency, type Expense, type PaymentMethod } from "@/lib/types"
+import { convert, fmt } from "@/lib/money"
+import { useSettings } from "@/lib/hooks"
+
+export interface FormValue {
+  amount: string
+  currency: Currency
+  category: Category
+  method: PaymentMethod
+  at: string
+  note: string
+  chargedAmount: string
+  chargedCurrency: Currency
+}
+
+export function toFormValue(e: Partial<Expense> & { at: string }, defaults: { currency: Currency; method: PaymentMethod; category?: Category }): FormValue {
+  return {
+    amount: e.amount != null ? String(e.amount) : "",
+    currency: e.currency ?? defaults.currency,
+    category: e.category ?? defaults.category ?? "Other",
+    method: e.method ?? defaults.method,
+    at: e.at,
+    note: e.note ?? "",
+    chargedAmount: e.chargedAmount != null ? String(e.chargedAmount) : "",
+    chargedCurrency: e.chargedCurrency ?? "USD",
+  }
+}
+
+export function ExpenseForm({
+  value,
+  onChange,
+  onSubmit,
+  submitLabel = "Save",
+  extra,
+}: {
+  value: FormValue
+  onChange: (v: FormValue) => void
+  onSubmit: () => void
+  submitLabel?: string
+  extra?: React.ReactNode
+}) {
+  const s = useSettings()
+  const [showCharged, setShowCharged] = useState(!!value.chargedAmount)
+  const set = <K extends keyof FormValue>(k: K, v: FormValue[K]) => onChange({ ...value, [k]: v })
+  const amt = Number(value.amount.replace(",", "."))
+  const valid = Number.isFinite(amt) && amt > 0
+
+  return (
+    <form
+      className="space-y-3"
+      onSubmit={(e) => {
+        e.preventDefault()
+        if (valid) onSubmit()
+      }}
+    >
+      <div className="grid grid-cols-[1fr_7rem] gap-2">
+        <div className="space-y-1">
+          <Label htmlFor="amount">Amount</Label>
+          <Input id="amount" inputMode="decimal" value={value.amount} onChange={(e) => set("amount", e.target.value)} placeholder="0.00" className="text-lg" />
+        </div>
+        <div className="space-y-1">
+          <Label>Currency</Label>
+          <Select value={value.currency} onValueChange={(v) => set("currency", v as Currency)}>
+            <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
+            <SelectContent>{CURRENCIES.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>
+          </Select>
+        </div>
+      </div>
+      {valid && value.currency !== s.displayCurrency && (
+        <p className="-mt-1 text-xs text-muted-foreground">≈ {fmt(convert(amt, value.currency, s.displayCurrency, s), s.displayCurrency)}</p>
+      )}
+
+      <div className="grid grid-cols-2 gap-2">
+        <div className="space-y-1">
+          <Label>Category</Label>
+          <Select value={value.category} onValueChange={(v) => set("category", v as Category)}>
+            <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
+            <SelectContent>{CATEGORIES.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>
+          </Select>
+        </div>
+        <div className="space-y-1">
+          <Label>Paid with</Label>
+          <Select value={value.method} onValueChange={(v) => set("method", v as PaymentMethod)}>
+            <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
+            <SelectContent>{PAYMENT_METHODS.map((m) => <SelectItem key={m} value={m}>{m}</SelectItem>)}</SelectContent>
+          </Select>
+        </div>
+      </div>
+
+      <div className="space-y-1">
+        <Label htmlFor="note">Note</Label>
+        <Input id="note" value={value.note} onChange={(e) => set("note", e.target.value)} placeholder="taxi to marina" />
+      </div>
+
+      <div className="space-y-1">
+        <Label htmlFor="at">When (Dubai time)</Label>
+        <Input id="at" type="datetime-local" value={value.at} onChange={(e) => set("at", e.target.value)} />
+      </div>
+
+      {showCharged ? (
+        <div className="grid grid-cols-[1fr_7rem] gap-2 rounded-lg border border-dashed p-2">
+          <div className="space-y-1">
+            <Label htmlFor="charged">Card actually charged</Label>
+            <Input id="charged" inputMode="decimal" value={value.chargedAmount} onChange={(e) => set("chargedAmount", e.target.value)} placeholder="e.g. 27.50" />
+          </div>
+          <div className="space-y-1">
+            <Label>Currency</Label>
+            <Select value={value.chargedCurrency} onValueChange={(v) => set("chargedCurrency", v as Currency)}>
+              <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
+              <SelectContent>{CURRENCIES.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>
+            </Select>
+          </div>
+        </div>
+      ) : (
+        <button type="button" onClick={() => setShowCharged(true)} className="text-sm text-primary underline-offset-2 hover:underline">
+          + Card charged a different amount
+        </button>
+      )}
+
+      {extra}
+      <Button type="submit" className="w-full" size="lg" disabled={!valid}>{submitLabel}</Button>
+    </form>
+  )
+}
+
+export function fromFormValue(v: FormValue) {
+  const charged = Number(v.chargedAmount.replace(",", "."))
+  return {
+    amount: Number(v.amount.replace(",", ".")),
+    currency: v.currency,
+    category: v.category,
+    method: v.method,
+    at: v.at,
+    note: v.note.trim(),
+    chargedAmount: v.chargedAmount && Number.isFinite(charged) && charged > 0 ? charged : undefined,
+    chargedCurrency: v.chargedAmount && Number.isFinite(charged) && charged > 0 ? v.chargedCurrency : undefined,
+  }
+}

@@ -1,0 +1,20 @@
+# Tasks
+
+- [x] T1 Scaffold Next.js + shadcn/ui, theme, bottom nav (R1.2)
+- [x] T2 Trip data module from trip.json + confirmed changes (R2, R5, R6)
+- [x] T3 Dubai-time helpers (R1.4)
+- [x] T4 Today: countdown, checklist, day strip, timeline, next-up, actions (R2)
+- [x] T5 Bookings tab (R6)
+- [x] T6 Wishlist tab with status (R5)
+- [x] T7 Dexie DB + prepaid seed (R3.7)
+- [x] T8 FX + totals + CSV, with tests (R3.5, R3.6, R3.8)
+- [x] T9 Money tab: totals, breakdowns, list, filters, edit/delete (R3)
+- [x] T10 Local parser with tests (R4.6)
+- [x] T11 Gemini /api/parse with schema + passcode (R4.2, R4.3, R4.8)
+- [x] T12 Add-expense drawer: text, photo, preview, attach-to-existing, drafts (R4)
+- [x] T13 Phrases with audio, show mode, favourites (R7)
+- [x] T14 Settings: FX, defaults, passcode, CSV, reset, login (R3.5, R8.2)
+- [x] T15 Supabase schema + sync (R8)
+- [x] T16 PWA manifest, icons, service worker (R1.1, R1.3)
+- [ ] T17 Deploy to Vercel + Supabase project + Gemini key (needs Luiz's accounts)
+- [ ] T18 Test on both iPhones; open the app a few days before the flight

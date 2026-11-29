@@ -1,0 +1,35 @@
+import { describe, expect, it } from "vitest"
+import { BOOKINGS, DAYS, SEED_EXPENSES, WISHLIST } from "@/data/trip"
+import { PHRASES } from "@/data/phrases"
+
+describe("trip data", () => {
+  it("has 8 consecutive days Jan 29 - Feb 5", () => {
+    expect(DAYS.map((d) => d.date)).toEqual(["2027-01-29", "2027-01-30", "2027-01-31", "2027-02-01", "2027-02-02", "2027-02-03", "2027-02-04", "2027-02-05"])
+  })
+  it("every plan item booking id exists", () => {
+    const ids = new Set(BOOKINGS.map((b) => b.id))
+    for (const d of DAYS) for (const i of d.items) if (i.bookingId) expect(ids.has(i.bookingId), i.id).toBe(true)
+  })
+  it("items are in time order within a day", () => {
+    for (const d of DAYS) {
+      const times = d.items.map((i) => i.time ?? "")
+      expect(times, d.date).toEqual([...times].sort())
+    }
+  })
+  it("unique ids", () => {
+    const all = [...DAYS.flatMap((d) => d.items.map((i) => i.id)), ...SEED_EXPENSES.map((e) => e.id), ...PHRASES.map((p) => p.id)]
+    expect(new Set(all).size).toBe(all.length)
+    expect(new Set(WISHLIST.map((w) => w.id)).size).toBe(WISHLIST.length)
+  })
+  it("confirmed facts", () => {
+    const burj = BOOKINGS.find((b) => b.id === "A-BURJ")!
+    expect(burj.start).toBe("2027-01-30T14:00")
+    expect(BOOKINGS.find((b) => b.id === "ST-BAS")!.start.slice(0, 10)).toBe("2027-02-02")
+    expect(DAYS[4].items.some((i) => /desert drive/i.test(i.title))).toBe(true)
+  })
+  it("seeded expenses are before-trip", () => expect(SEED_EXPENSES.every((e) => e.phase === "before")).toBe(true))
+  it("about 40 phrases in 5 categories", () => {
+    expect(PHRASES.length).toBeGreaterThanOrEqual(38)
+    expect(new Set(PHRASES.map((p) => p.category)).size).toBe(5)
+  })
+})

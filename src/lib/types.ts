@@ -1,0 +1,117 @@
+export type Currency = "AED" | "USD" | "BRL"
+export const CURRENCIES: Currency[] = ["AED", "USD", "BRL"]
+
+export const CATEGORIES = [
+  "Food",
+  "Groceries",
+  "Transportation",
+  "Activities",
+  "Gifts/Shopping",
+  "Lodging",
+  "Other",
+] as const
+export type Category = (typeof CATEGORIES)[number]
+
+export const PAYMENT_METHODS = ["Arq card", "AED cash", "BR credit card"] as const
+export type PaymentMethod = (typeof PAYMENT_METHODS)[number]
+
+export type Phase = "before" | "during"
+
+export interface Expense {
+  id: string
+  /** ISO date-time in Dubai time, e.g. 2027-01-30T14:05 */
+  at: string
+  amount: number
+  currency: Currency
+  category: Category
+  method: PaymentMethod
+  note: string
+  chargedAmount?: number
+  chargedCurrency?: Currency
+  phase: Phase
+  source: "manual" | "text" | "photo" | "seed"
+  bookingId?: string
+  hasReceipt?: boolean
+  updatedAt: number
+  dirty?: 0 | 1
+  deleted?: 0 | 1
+}
+
+export interface Draft {
+  id: string
+  createdAt: number
+  text?: string
+  hasImage: boolean
+}
+
+export interface PlanItem {
+  id: string
+  time?: string // "HH:MM" Dubai time
+  title: string
+  place?: string
+  bookingId?: string
+  notes?: string
+  kind?: "flight" | "stay" | "activity" | "meal" | "move" | "free"
+  /** If false, hide ride/map actions (e.g. "packed lunch") */
+  mappable?: boolean
+}
+
+export interface Day {
+  date: string // YYYY-MM-DD
+  title: string
+  items: PlanItem[]
+  notes?: string
+}
+
+export type BookingType = "flight" | "stay" | "activity" | "dinner" | "other"
+
+export interface Booking {
+  id: string
+  type: BookingType
+  name: string
+  provider?: string
+  ref?: string
+  start: string // ISO local Dubai or with offset
+  end?: string
+  cost?: { amount: number; currency: Currency; note?: string }
+  paid: "paid" | "pay_later" | "pay_on_site" | "unknown"
+  payNote?: string
+  cancelDeadline?: string // ISO Dubai time
+  cancelNote?: string
+  contact?: string
+  address?: string
+  details?: string[]
+}
+
+export type WishStatus = "want" | "booked" | "done" | "skipped"
+
+export interface WishlistItem {
+  id: string
+  kind: "attraction" | "restaurant"
+  name: string
+  area?: string
+  cuisine?: string
+  price?: string
+  bestDay?: string
+  status: WishStatus
+  notes?: string
+  hours?: string
+}
+
+export interface ChecklistItem {
+  id: string
+  title: string
+  due?: string
+  notes?: string
+}
+
+export interface Settings {
+  id: "settings"
+  usdAed: number
+  usdBrl: number
+  displayCurrency: Currency
+  defaultCurrency: Currency
+  defaultMethod: PaymentMethod
+  lastCategory?: Category
+  passcode?: string
+}

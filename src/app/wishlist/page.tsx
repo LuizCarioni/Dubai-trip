@@ -1,0 +1,84 @@
+"use client"
+import { useState } from "react"
+import { MapPin } from "lucide-react"
+import { AppHeader } from "@/components/app-header"
+import { Card, CardContent } from "@/components/ui/card"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { WISHLIST } from "@/data/trip"
+import { setState } from "@/lib/db"
+import { useStateMap } from "@/lib/hooks"
+import { mapsUrl } from "@/lib/links"
+import { formatDay } from "@/lib/time"
+import type { WishStatus } from "@/lib/types"
+import { cn } from "@/lib/utils"
+
+const STATUSES: WishStatus[] = ["want", "booked", "done", "skipped"]
+
+export default function WishlistPage() {
+  const [kind, setKind] = useState<"attraction" | "restaurant">("attraction")
+  const [filter, setFilter] = useState<WishStatus | "all">("all")
+  const overrides = useStateMap("wish:")
+  const items = WISHLIST.filter((w) => w.kind === kind)
+    .map((w) => ({ ...w, status: (overrides[w.id] as WishStatus) ?? w.status }))
+    .filter((w) => filter === "all" || w.status === filter)
+    .sort((a, b) => Number(a.status === "skipped") - Number(b.status === "skipped") || (a.bestDay ?? "9").localeCompare(b.bestDay ?? "9"))
+
+  return (
+    <>
+      <AppHeader title="Wishlist" />
+      <main className="mx-auto max-w-lg space-y-4 px-4 py-4">
+        <Tabs value={kind} onValueChange={(v) => setKind(v as typeof kind)}>
+          <TabsList className="grid w-full grid-cols-2">
+            <TabsTrigger value="attraction">Attractions</TabsTrigger>
+            <TabsTrigger value="restaurant">Restaurants</TabsTrigger>
+          </TabsList>
+        </Tabs>
+        <ToggleGroup type="single" value={filter} onValueChange={(v) => setFilter((v || "all") as typeof filter)} variant="outline" size="sm" className="w-full">
+          <ToggleGroupItem value="all">All</ToggleGroupItem>
+          {STATUSES.map((s) => (
+            <ToggleGroupItem key={s} value={s} className="capitalize">{s}</ToggleGroupItem>
+          ))}
+        </ToggleGroup>
+
+        <div className="space-y-3">
+          {items.map((w) => (
+            <Card key={w.id} className={cn("gap-2 py-3", w.status === "skipped" && "opacity-50")}>
+              <CardContent className="space-y-2 px-4">
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <p className="font-medium leading-snug">{w.name}</p>
+                    <p className="text-xs text-muted-foreground">
+                      {[w.area, w.cuisine].filter(Boolean).join(" · ")}
+                    </p>
+                  </div>
+                  <a href={mapsUrl(`${w.name} ${w.area ?? ""} Dubai`)} target="_blank" rel="noreferrer" aria-label="Open in Maps" className="rounded-md p-1.5 text-muted-foreground hover:bg-accent">
+                    <MapPin className="size-4" />
+                  </a>
+                </div>
+                <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs">
+                  {w.price && <span>{w.price}</span>}
+                  {w.bestDay && <span className="text-primary">Best: {formatDay(w.bestDay)}</span>}
+                  {w.hours && <span className="text-muted-foreground">{w.hours}</span>}
+                </div>
+                {w.notes && <p className="text-sm text-muted-foreground">{w.notes}</p>}
+                <Select value={w.status} onValueChange={(v) => setState(`wish:${w.id}`, v)}>
+                  <SelectTrigger size="sm" className="w-32 capitalize">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {STATUSES.map((s) => (
+                      <SelectItem key={s} value={s} className="capitalize">{s}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </CardContent>
+            </Card>
+          ))}
+          {!items.length && <p className="py-8 text-center text-sm text-muted-foreground">Nothing here.</p>}
+        </div>
+      </main>
+    </>
+  )
+}

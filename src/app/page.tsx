@@ -1,103 +1,129 @@
-import Image from "next/image";
+"use client"
+import { useEffect, useMemo, useState } from "react"
+import { Plane } from "lucide-react"
+import { AppHeader } from "@/components/app-header"
+import { AddExpenseButton } from "@/components/add-expense"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Progress } from "@/components/ui/progress"
+import { DayStrip } from "@/components/today/day-strip"
+import { PlanItemCard } from "@/components/today/plan-item-card"
+import { CHECKLIST, DAYS, TRIP } from "@/data/trip"
+import { setState } from "@/lib/db"
+import { useExpenses, useNow, useSettings, useStateMap } from "@/lib/hooks"
+import { expenseValue, fmt } from "@/lib/money"
+import { daysUntil, dubaiNow, formatDay } from "@/lib/time"
+import { cn } from "@/lib/utils"
 
-export default function Home() {
+export default function TodayPage() {
+  const now = useNow()
+  if (!now) return <AppHeader title="Today" />
+  return <Today now={now} />
+}
+
+function Today({ now }: { now: Date }) {
+  const { date: today, time } = dubaiNow(now)
+  const inTrip = today >= TRIP.start && today <= TRIP.end
+  const [day, setDay] = useState<string>(TRIP.start)
+  const [allChecks, setAllChecks] = useState(false)
+  useEffect(() => {
+    if (inTrip) setDay(today)
+  }, [inTrip, today])
+
+  const done = useStateMap("plan:")
+  const checks = useStateMap("check:")
+  const settings = useSettings()
+  const expenses = useExpenses()
+  const d = DAYS.find((x) => x.date === day) ?? DAYS[0]
+  const isToday = day === today
+
+  const nextId = useMemo(() => {
+    if (!isToday) return undefined
+    return d.items.find((i) => done[i.id] !== "1" && (i.time ?? "99:99") >= time.slice(0, 5))?.id
+      ?? d.items.find((i) => done[i.id] !== "1")?.id
+  }, [d, done, isToday, time])
+
+  const daySpend = expenses
+    .filter((e) => e.at.startsWith(day) && e.phase === "during")
+    .reduce((s, e) => s + expenseValue(e, settings.displayCurrency, settings), 0)
+
+  const untilTrip = daysUntil("2027-01-28", now)
+  const checked = CHECKLIST.filter((c) => checks[c.id] === "1").length
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <>
+      <AppHeader title="Today">
+        <AddExpenseButton />
+      </AppHeader>
+      <main className="mx-auto max-w-lg space-y-4 px-4 py-4">
+        {untilTrip > 0 && (
+          <Card className="gap-3 bg-primary text-primary-foreground">
+            <CardContent className="flex items-center gap-3">
+              <Plane className="size-8" />
+              <div>
+                <p className="text-3xl font-bold leading-none">{untilTrip} days</p>
+                <p className="text-sm opacity-90">until we fly (Jan 28, 05:25 from FLN)</p>
+              </div>
+            </CardContent>
+          </Card>
+        )}
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+        {untilTrip > -1 && (
+          <Card className="gap-3">
+            <CardHeader>
+              <CardTitle className="flex items-center justify-between text-base">
+                Before we go <span className="text-sm font-normal text-muted-foreground">{checked}/{CHECKLIST.length}</span>
+              </CardTitle>
+              <Progress value={(checked / CHECKLIST.length) * 100} />
+            </CardHeader>
+            <CardContent className="space-y-1">
+              {CHECKLIST.filter((c) => allChecks || checks[c.id] !== "1").slice(0, allChecks ? undefined : 4).map((c) => {
+                const on = checks[c.id] === "1"
+                return (
+                  <label key={c.id} className="flex cursor-pointer items-start gap-3 rounded-md py-1.5">
+                    <input
+                      type="checkbox"
+                      checked={on}
+                      onChange={() => setState(`check:${c.id}`, on ? "0" : "1")}
+                      className="mt-0.5 size-4 shrink-0 accent-[var(--primary)]"
+                    />
+                    <span className={cn("text-sm", on && "text-muted-foreground line-through")}>
+                      {c.title}
+                      {c.due && <span className="text-muted-foreground"> · {c.due}</span>}
+                      {c.notes && <span className="block text-xs text-muted-foreground">{c.notes}</span>}
+                    </span>
+                  </label>
+                )
+              })}
+              <button onClick={() => setAllChecks(!allChecks)} className="pt-1 text-sm text-primary">
+                {allChecks ? "Show less" : `Show all ${CHECKLIST.length}`}
+              </button>
+            </CardContent>
+          </Card>
+        )}
+
+        <DayStrip value={day} onChange={setDay} today={inTrip ? today : undefined} />
+
+        <div className="flex items-end justify-between">
+          <div>
+            <p className="text-xs uppercase tracking-wide text-muted-foreground">
+              {formatDay(d.date)}{isToday && " · today"}
+            </p>
+            <h2 className="text-xl font-semibold">{d.title}</h2>
+          </div>
+          <div className="text-right">
+            <p className="text-xs text-muted-foreground">Spent</p>
+            <p className="font-semibold">{fmt(daySpend, settings.displayCurrency)}</p>
+          </div>
         </div>
+        {d.notes && <p className="rounded-lg bg-accent px-3 py-2 text-sm text-accent-foreground">{d.notes}</p>}
+
+        <div className="space-y-3">
+          {d.items.map((item) => (
+            <PlanItemCard key={item.id} item={item} done={done[item.id] === "1"} highlight={item.id === nextId} />
+          ))}
+        </div>
+        <p className="pt-2 text-center text-xs text-muted-foreground">All times are Dubai time (UTC+4)</p>
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
-  );
+    </>
+  )
 }
