@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, title: "Dubai", statusBarStyle: "default" },
   icons: { icon: "/icon-192.png", apple: "/apple-touch-icon.png" },
+  robots: { index: false, follow: false },
 }
 
 export const viewport: Viewport = {

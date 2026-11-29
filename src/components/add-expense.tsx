@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from "@/components/ui/drawer"
 import { Textarea } from "@/components/ui/textarea"
 import { ExpenseForm, fromFormValue, toFormValue, type FormValue } from "@/components/expense-form"
-import { db, deleteExpense, getSettings, newId, saveExpense, saveSettings } from "@/lib/db"
+import { db, deleteExpense, newId, saveExpense, saveSettings } from "@/lib/db"
 import { useOnline, useSettings } from "@/lib/hooks"
 import { convert, expenseValue, fmt, phaseFor } from "@/lib/money"
 import { parseText, type ParsedExpense } from "@/lib/parse"
@@ -36,10 +36,9 @@ function blobToBase64(b: Blob): Promise<string> {
 }
 
 async function callGemini(payload: { text?: string; image?: Blob }): Promise<ParsedExpense> {
-  const s = await getSettings()
   const res = await fetch("/api/parse", {
     method: "POST",
-    headers: { "content-type": "application/json", ...(s.passcode ? { "x-app-passcode": s.passcode } : {}) },
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({
       text: payload.text,
       image: payload.image ? await blobToBase64(payload.image) : undefined,

@@ -1,6 +1,12 @@
 import { GoogleGenAI } from "@google/genai"
 import { NextResponse } from "next/server"
 import { CATEGORIES, CURRENCIES, PAYMENT_METHODS } from "@/lib/types"
+import { AUTH_COOKIE, isAuthed } from "@/lib/auth"
+
+function cookieOf(req: Request, name: string) {
+  const m = (req.headers.get("cookie") ?? "").match(new RegExp(`(?:^|;\\s*)${name}=([^;]*)`))
+  return m?.[1]
+}
 
 export const runtime = "nodejs"
 export const maxDuration = 30
@@ -34,9 +40,10 @@ chargedAmount/chargedCurrency = the USD actually billed, method = "Arq card", is
 If text says "cash" or "dinheiro", method = "AED cash". Write "note" in Brazilian Portuguese. Leave fields out when unknown; never invent amounts.`
 
 export async function POST(req: Request) {
-  const pass = process.env.APP_PASSCODE
-  if (pass && req.headers.get("x-app-passcode") !== pass) {
-    return NextResponse.json({ error: "Senha do app errada ou ausente (Ajustes)" }, { status: 401 })
+  // Middleware already gates this route; checked again here so the Gemini quota is never exposed by a matcher mistake.
+  const authed = await isAuthed(cookieOf(req, AUTH_COOKIE))
+  if (authed === false || (authed === null && process.env.NODE_ENV === "production")) {
+    return NextResponse.json({ error: "App bloqueado. Abra o app e digite a senha." }, { status: 401 })
   }
   const key = process.env.GEMINI_API_KEY
   if (!key) return NextResponse.json({ error: "GEMINI_API_KEY não configurada no servidor" }, { status: 503 })

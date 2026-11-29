@@ -32,6 +32,6 @@
 |---|---|---|
 | `GEMINI_API_KEY` | Vercel (server) | photo/text parsing |
 | `GEMINI_MODEL` | Vercel, optional | default `gemini-2.5-flash` |
-| `APP_PASSCODE` | Vercel, optional | protects `/api/parse` |
+| `APP_PASSCODE` | Vercel, **required** | unlocks the whole app (src/middleware.ts + src/app/unlock/route.ts) |
 | `NEXT_PUBLIC_SUPABASE_URL` | Vercel | sync |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Vercel | sync |

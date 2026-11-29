@@ -104,12 +104,10 @@ export default function SettingsPage() {
   const s = useSettings()
   const [usdAed, setUsdAed] = useState("")
   const [usdBrl, setUsdBrl] = useState("")
-  const [pass, setPass] = useState("")
   useEffect(() => {
     setUsdAed(String(s.usdAed))
     setUsdBrl(String(s.usdBrl))
-    setPass(s.passcode ?? "")
-  }, [s.usdAed, s.usdBrl, s.passcode])
+  }, [s.usdAed, s.usdBrl])
 
   async function exportCsv() {
     const all = await db.expenses.toArray()
@@ -185,12 +183,23 @@ export default function SettingsPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Senha do app</CardTitle>
-          <CardDescription>Igual à APP_PASSCODE na Vercel, para estranhos não usarem sua cota do Gemini.</CardDescription>
+          <CardTitle className="text-base">Acesso</CardTitle>
+          <CardDescription>
+            O app só abre com a senha (APP_PASSCODE na Vercel). Para deslogar todos os aparelhos, troque a senha na Vercel e faça um novo deploy.
+          </CardDescription>
         </CardHeader>
-        <CardContent className="flex gap-2">
-          <Input type="password" value={pass} onChange={(e) => setPass(e.target.value)} placeholder="senha" />
-          <Button variant="outline" onClick={async () => { await saveSettings({ passcode: pass || undefined }); toast.success("Salvo") }}>Salvar</Button>
+        <CardContent>
+          <form
+            method="post"
+            action="/unlock"
+            onSubmit={async () => {
+              // Drop the offline copies so a locked phone doesn't still show the itinerary without internet.
+              try { await Promise.all((await caches.keys()).map((k) => caches.delete(k))) } catch {}
+            }}
+          >
+            <input type="hidden" name="action" value="lock" />
+            <Button type="submit" variant="outline" className="w-full">Bloquear este aparelho</Button>
+          </form>
         </CardContent>
       </Card>
 

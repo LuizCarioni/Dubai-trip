@@ -16,7 +16,7 @@ npm run dev     # http://localhost:3000
 ## Deploy (all free tiers)
 1. **Vercel**: import this repo at vercel.com/new (framework: Next.js). Deploy.
 2. **Gemini** (receipt and text reading): create a key at aistudio.google.com/apikey, then in Vercel > Settings > Environment Variables add
-   `GEMINI_API_KEY` and an `APP_PASSCODE` of your choice. Redeploy. Enter the same passcode in the app's Settings.
+   `GEMINI_API_KEY` and an `APP_PASSCODE` of your choice. Redeploy. The whole app is locked behind that passcode (use a long one, e.g. 4 random words); each phone unlocks once.
 3. **Supabase** (optional backup + second phone): easiest is Vercel > project > Integrations (or Storage) > Supabase, which creates
    the project and injects `NEXT_PUBLIC_SUPABASE_URL` + `NEXT_PUBLIC_SUPABASE_ANON_KEY` (or `..._PUBLISHABLE_KEY`; both are accepted).
    Manually: create a free project and add those two vars from Project Settings > API. Then run `supabase/schema.sql` in the

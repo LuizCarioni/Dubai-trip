@@ -1,6 +1,6 @@
 // Offline cache for the Dubai trip app (R1.3).
 // Pages: network first, cached copy when offline. Static assets: cache first.
-const VERSION = "v1"
+const VERSION = "v2"
 const CACHE = `dubai-${VERSION}`
 const PAGES = ["/", "/money", "/wishlist", "/bookings", "/phrases", "/settings"]
 
@@ -13,7 +13,7 @@ self.addEventListener("install", (event) => {
       for (const page of PAGES) {
         try {
           const res = await fetch(page, { cache: "no-store" })
-          if (!res.ok) continue
+          if (!res.ok || res.redirected) continue
           await cache.put(page, res.clone())
           const html = await res.text()
           const assets = [...html.matchAll(/(?:src|href)="(\/_next\/static\/[^"]+)"/g)].map((m) => m[1])
@@ -38,7 +38,7 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const req = event.request
   const url = new URL(req.url)
-  if (req.method !== "GET" || url.origin !== self.location.origin || url.pathname.startsWith("/api/")) return
+  if (req.method !== "GET" || url.origin !== self.location.origin || url.pathname.startsWith("/api/") || url.pathname.startsWith("/unlock")) return
 
   if (url.pathname.startsWith("/_next/static/") || /\.(png|ico|webmanifest|woff2?)$/.test(url.pathname)) {
     event.respondWith(
@@ -46,7 +46,7 @@ self.addEventListener("fetch", (event) => {
         (hit) =>
           hit ||
           fetch(req).then((res) => {
-            if (res.ok) caches.open(CACHE).then((c) => c.put(req, res.clone()))
+            if (res.ok && !res.redirected) caches.open(CACHE).then((c) => c.put(req, res.clone()))
             return res
           }),
       ),
@@ -60,8 +60,9 @@ self.addEventListener("fetch", (event) => {
       const cache = await caches.open(CACHE)
       try {
         const res = await fetch(req)
-        if (res.ok && req.mode === "navigate") cache.put(url.pathname, res.clone())
-        else if (res.ok) cache.put(req, res.clone())
+        // Never cache the lock screen or a redirect to it under an app URL.
+        if (res.ok && !res.redirected && req.mode === "navigate") cache.put(url.pathname, res.clone())
+        else if (res.ok && !res.redirected) cache.put(req, res.clone())
         return res
       } catch {
         return (

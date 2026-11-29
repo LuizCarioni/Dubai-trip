@@ -74,6 +74,14 @@ Payment methods: Arq card (USD), AED cash, Brazilian credit card.
 - R8.4 Receipt photos upload to Supabase Storage.
 - R8.5 Unsynced expenses show a "not synced" badge.
 
+### R9 Access gate
+- R9.1 Nothing is served without unlocking: pages, JS chunks (they contain the itinerary and booking refs), RSC payloads and /api all require the `dt_auth` cookie. Only the lock screen, manifest, icons, robots.txt and sw.js are public.
+- R9.2 Unlock = APP_PASSCODE typed on a server-rendered /unlock page; the server sets an httpOnly, Secure, SameSite=Lax cookie holding HMAC(APP_PASSCODE), valid 180 days. Changing APP_PASSCODE logs out every device.
+- R9.3 Wrong attempts: 1 s delay and 5 failures per IP per 15 min (best effort, per server instance).
+- R9.4 Fails closed in production if APP_PASSCODE is missing.
+- R9.5 Offline use keeps working after the first unlock (service worker cache). "Bloquear este aparelho" in Ajustes clears the cookie and the offline cache.
+- R9.6 noindex everywhere (X-Robots-Tag, meta robots, robots.txt).
+
 ## Non-goals (v1)
 Splitting costs, booking inside the app, AI chat, social features, budget vs actual.
 
