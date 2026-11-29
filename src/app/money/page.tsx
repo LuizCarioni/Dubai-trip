@@ -75,9 +75,11 @@ export default function MoneyPage() {
     (e) => (fDay === "all" || e.at.startsWith(fDay)) && (fCat === "all" || e.category === fCat) && (fMethod === "all" || e.method === fMethod),
   )
   const grouped = filtered.reduce<Record<string, Expense[]>>((acc, e) => {
-    ;(acc[e.at.slice(0, 10)] ??= []).push(e)
+    // Prepaid bookings live in their own group, so they never inflate a trip day's sum.
+    ;(acc[e.phase === "before" ? "before" : e.at.slice(0, 10)] ??= []).push(e)
     return acc
   }, {})
+  const groups = Object.entries(grouped).sort(([a], [b]) => (a === "before" ? 1 : b === "before" ? -1 : b.localeCompare(a)))
   const catMax = Math.max(0, ...Object.values(t.byCategory).map((v) => v ?? 0))
   const dayMax = Math.max(0, ...Object.values(t.byDay))
 
@@ -176,10 +178,10 @@ export default function MoneyPage() {
         </div>
 
         <div className="space-y-4">
-          {Object.entries(grouped).map(([day, list]) => (
+          {groups.map(([day, list]) => (
             <section key={day} className="space-y-1">
               <h3 className="flex justify-between text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                <span>{formatDay(day)}</span>
+                <span>{day === "before" ? "Antes da viagem (pré-pagos)" : formatDay(day)}</span>
                 <span className="tabular-nums">{fmt(list.reduce((sum, e) => sum + expenseValue(e, c, s), 0), c)}</span>
               </h3>
               <Card className="gap-0 py-0">
