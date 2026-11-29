@@ -15,7 +15,8 @@ export function convert(amount: number, from: Currency, to: Currency, r: Rates):
 }
 
 /** Value of an expense in a currency. A charged amount (what the card really billed) wins over conversion. */
-export function expenseValue(e: Pick<Expense, "amount" | "currency" | "chargedAmount" | "chargedCurrency">, to: Currency, r: Rates) {
+export function expenseValue(e: Pick<Expense, "amount" | "currency" | "chargedAmount" | "chargedCurrency" | "rates">, to: Currency, live: Rates) {
+  const r = e.rates ?? live // frozen at save time; older expenses fall back to current rates
   if (e.chargedAmount != null && e.chargedCurrency) return convert(e.chargedAmount, e.chargedCurrency, to, r)
   return convert(e.amount, e.currency, to, r)
 }

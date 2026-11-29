@@ -80,7 +80,13 @@ export async function saveSettings(patch: Partial<Settings>) {
 }
 
 export async function saveExpense(e: Omit<Expense, "updatedAt" | "dirty">) {
-  await db.expenses.put({ ...e, updatedAt: Date.now(), dirty: 1 })
+  // New expenses freeze today's rates; edits keep the rates they were saved with.
+  let rates = e.rates
+  if (!rates) {
+    const s = await getSettings()
+    rates = { usdAed: s.usdAed, usdBrl: s.usdBrl }
+  }
+  await db.expenses.put({ ...e, rates, updatedAt: Date.now(), dirty: 1 })
   changed()
 }
 

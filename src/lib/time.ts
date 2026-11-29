@@ -53,3 +53,11 @@ export function daysUntil(date: string, now: Date = new Date()) {
 export function isFuture(dubaiIso: string, now: Date = new Date()) {
   return dubaiIso > dubaiStamp(now)
 }
+
+/** "sáb, 30 jan 2027, 14:05" from a datetime-local value (already Dubai wall-clock time). */
+export function formatAtPt(at: string) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(at)
+  if (!m) return "Escolha data e hora"
+  const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]))
+  return d.toLocaleString("pt-BR", { timeZone: "UTC", weekday: "short", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }).replace(/\./g, "")
+}

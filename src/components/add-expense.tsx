@@ -146,7 +146,7 @@ export function ExpenseDrawer({
         p = await callGemini(input)
         setSource(input.image ? "photo" : "text")
       } catch (e) {
-        if (input.image) toast.error(`Não consegui ler a foto: ${(e as Error).message}`)
+        if (input.image) toast.error(`Não consegui ler a foto. ${(e as Error).message}`)
         else toast(`Usei o leitor offline (${(e as Error).message})`)
       }
     }

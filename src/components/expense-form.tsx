@@ -7,6 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { CATEGORIES, CATEGORY_LABEL, CURRENCIES, METHOD_LABEL, PAYMENT_METHODS, type Category, type Currency, type Expense, type PaymentMethod } from "@/lib/types"
 import { convert, fmt } from "@/lib/money"
 import { useSettings } from "@/lib/hooks"
+import { formatAtPt } from "@/lib/time"
 
 export interface FormValue {
   amount: string
@@ -100,7 +101,13 @@ export function ExpenseForm({
 
       <div className="space-y-1">
         <Label htmlFor="at">Quando (horário de Dubai)</Label>
-        <Input id="at" type="datetime-local" value={value.at} onChange={(e) => set("at", e.target.value)} />
+        {/* iOS renders the native picker in the phone's language; show our pt-BR text and keep the native picker on top, invisible. */}
+        <div className="relative">
+          <div aria-hidden className="flex h-9 items-center rounded-md border border-input bg-transparent px-3 text-base shadow-xs md:text-sm dark:bg-input/30">
+            {formatAtPt(value.at)}
+          </div>
+          <Input id="at" type="datetime-local" value={value.at} onChange={(e) => set("at", e.target.value)} className="absolute inset-0 h-full w-full opacity-0" />
+        </div>
       </div>
 
       {showCharged ? (

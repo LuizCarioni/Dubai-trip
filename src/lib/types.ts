@@ -32,6 +32,8 @@ export interface Expense {
   source: "manual" | "text" | "photo" | "seed"
   bookingId?: string
   hasReceipt?: boolean
+  /** Exchange rates frozen when the expense was saved, so past totals don't move with the market. */
+  rates?: { usdAed: number; usdBrl: number }
   updatedAt: number
   dirty?: 0 | 1
   deleted?: 0 | 1
@@ -114,6 +116,11 @@ export interface Settings {
   defaultMethod: PaymentMethod
   lastCategory?: Category
   passcode?: string
+  /** Auto-update rates hourly (default on). Turned off when rates are typed by hand. */
+  ratesAuto?: boolean
+  ratesUpdatedAt?: number
+  ratesSource?: string
+  ratesAsOf?: string
 }
 
 // Display labels (pt-BR). Stored values stay in English so saved data and sync never change.

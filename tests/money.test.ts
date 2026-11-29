@@ -47,3 +47,11 @@ describe("csv", () => {
     expect(csv.split("\n")[1]).toContain('"taxi, marina"')
   })
 })
+
+import { formatAtPt } from "@/lib/time"
+describe("pt-BR date field", () => {
+  it("formats the Dubai wall-clock time in Portuguese", () => {
+    expect(formatAtPt("2026-11-30T00:43")).toMatch(/30 de nov.* 2026.*00:43/)
+    expect(formatAtPt("")).toBe("Escolha data e hora")
+  })
+})

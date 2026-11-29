@@ -38,6 +38,7 @@ This file turns it into testable requirements. Code follows this file; if they d
 - R3.6 If an expense has a charged amount (e.g. USD from the Arq screenshot), totals use it instead of the converted price.
 - R3.7 Prepaid bookings are seeded once as "before trip" expenses and can be edited or deleted.
 - R3.8 CSV export of all expenses.
+- R3.9 Exchange rates update automatically every hour when online (/api/rates: AwesomeAPI USD-BRL intraday, ExchangeRate-API and Frankfurter as fallbacks; AED stays at the 3.6725 peg). "Salvar manual" switches to manual rates; "Voltar ao automático" switches back. Each expense freezes the rates at save time, so past totals do not move.
 
 ### R4 Expense capture
 - R4.1 One "+" button opens a drawer with a text box and a photo button.

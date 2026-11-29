@@ -33,5 +33,5 @@ Without Supabase everything is stored on the phone only.
 - Trip content (days, bookings, wishlist, checklist, prepaid expenses): `src/data/trip.ts`
 - Phrases: `src/data/phrases.ts`
 - Money math: `src/lib/money.ts` · offline parser: `src/lib/parse.ts` · local DB: `src/lib/db.ts` · sync: `src/lib/sync.ts`
-- Gemini endpoint: `src/app/api/parse/route.ts` (model via `GEMINI_MODEL`, default `gemini-2.5-flash`)
+- Gemini endpoint: `src/app/api/parse/route.ts` (picks the newest `gemini-*-flash` model the key can use, from Google's model list; `GEMINI_MODEL` optionally pins one)
 - Offline cache: `public/sw.js` (bump `VERSION` when changing it)

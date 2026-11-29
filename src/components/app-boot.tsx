@@ -2,6 +2,7 @@
 import { useEffect } from "react"
 import { ensureSeeded } from "@/lib/db"
 import { startLiveSync, syncConfigured } from "@/lib/sync"
+import { startRateUpdates } from "@/lib/rates-client"
 
 export function AppBoot() {
   useEffect(() => {
@@ -10,8 +11,13 @@ export function AppBoot() {
       navigator.serviceWorker.register("/sw.js").catch(console.error)
     }
     if (navigator.storage?.persist) navigator.storage.persist().catch(() => {})
-    if (!syncConfigured) return
-    return startLiveSync()
+    const stopRates = startRateUpdates()
+    if (!syncConfigured) return stopRates
+    const stopSync = startLiveSync()
+    return () => {
+      stopRates()
+      stopSync()
+    }
   }, [])
   return null
 }

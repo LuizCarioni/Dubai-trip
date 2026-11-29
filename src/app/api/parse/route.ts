@@ -2,6 +2,7 @@ import { GoogleGenAI } from "@google/genai"
 import { NextResponse } from "next/server"
 import { CATEGORIES, CURRENCIES, PAYMENT_METHODS } from "@/lib/types"
 import { AUTH_COOKIE, isAuthed } from "@/lib/auth"
+import { currentFlashModel, forgetModel } from "@/lib/gemini-model"
 
 function cookieOf(req: Request, name: string) {
   const m = (req.headers.get("cookie") ?? "").match(new RegExp(`(?:^|;\\s*)${name}=([^;]*)`))
@@ -63,17 +64,52 @@ export async function POST(req: Request) {
   if (body.text) parts.push({ text: `User text: ${body.text}` })
   if (body.image) parts.push({ inlineData: { mimeType: body.mimeType ?? "image/jpeg", data: body.image } })
 
-  try {
-    const ai = new GoogleGenAI({ apiKey: key })
-    const res = await ai.models.generateContent({
-      model: process.env.GEMINI_MODEL || "gemini-2.5-flash",
+  const ai = new GoogleGenAI({ apiKey: key })
+  const run = (model: string) =>
+    ai.models.generateContent({
+      model,
       contents: [{ role: "user", parts }],
       config: { responseMimeType: "application/json", responseJsonSchema: schema, temperature: 0 },
     })
-    const data = JSON.parse(res.text ?? "{}")
-    return NextResponse.json(data)
-  } catch (e) {
-    const msg = e instanceof Error ? e.message : String(e)
-    return NextResponse.json({ error: `Falha no Gemini: ${msg.slice(0, 300)}` }, { status: 502 })
+
+  // GEMINI_MODEL (optional) is tried first; if it's missing or retired, use the newest flash model the key can see.
+  const pinned = process.env.GEMINI_MODEL?.trim()
+  let lastError: unknown
+  for (let attempt = 0; attempt < 3; attempt++) {
+    let model = ""
+    try {
+      model = attempt === 0 && pinned ? pinned : await currentFlashModel(key)
+      const res = await run(model)
+      return NextResponse.json(JSON.parse(res.text ?? "{}"), { headers: { "x-gemini-model": model } })
+    } catch (e) {
+      lastError = e
+      console.error(`[parse] model=${model || "?"} attempt=${attempt}`, e)
+      if (!isModelGone(e)) break
+      if (model && model !== pinned) forgetModel() // re-list on the next try
+      else if (!pinned) break
+    }
   }
+  return NextResponse.json({ error: friendlyError(lastError) }, { status: 502 })
+}
+
+function status(e: unknown): number | undefined {
+  const s = (e as { status?: number })?.status
+  if (typeof s === "number") return s
+  const m = /"code":\s*(\d{3})/.exec(String((e as Error)?.message ?? e))
+  return m ? Number(m[1]) : undefined
+}
+
+function isModelGone(e: unknown) {
+  const msg = String((e as Error)?.message ?? e)
+  return status(e) === 404 || /no longer available|not found for API version|is not supported for generateContent/i.test(msg)
+}
+
+function friendlyError(e: unknown): string {
+  const code = status(e)
+  if (code === 429) return "Limite grátis do Gemini atingido. Tente de novo em 1 minuto ou preencha à mão."
+  if (code === 401 || code === 403) return "A chave do Gemini (GEMINI_API_KEY) foi recusada. Confira na Vercel."
+  if (code === 400 && /API key/i.test(String((e as Error)?.message))) return "A chave do Gemini (GEMINI_API_KEY) é inválida. Confira na Vercel."
+  if (isModelGone(e)) return "O Gemini não tem um modelo disponível agora. Preencha à mão."
+  if (code && code >= 500) return "O Gemini está fora do ar agora. Tente de novo em instantes."
+  return "O Gemini não respondeu direito. Preencha à mão ou tente de novo."
 }

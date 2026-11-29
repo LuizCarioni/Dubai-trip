@@ -31,7 +31,7 @@
 | Name | Where | Needed for |
 |---|---|---|
 | `GEMINI_API_KEY` | Vercel (server) | photo/text parsing |
-| `GEMINI_MODEL` | Vercel, optional | default `gemini-2.5-flash` |
+| `GEMINI_MODEL` | Vercel, optional | pins a model; by default the server lists models and uses the newest `gemini-*-flash` (cached 6 h, re-listed on a 404) |
 | `APP_PASSCODE` | Vercel, **required** | unlocks the whole app (src/middleware.ts + src/app/unlock/route.ts) |
 | `NEXT_PUBLIC_SUPABASE_URL` | Vercel | sync |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Vercel | sync |
