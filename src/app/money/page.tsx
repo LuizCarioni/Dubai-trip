@@ -1,4 +1,5 @@
 "use client"
+import { supabaseConfigured } from "@/lib/supabase"
 import { useEffect, useMemo, useState } from "react"
 import { useLiveQuery } from "dexie-react-hooks"
 import { FileImage, Image as ImageIcon, Sparkles, Trash2 } from "lucide-react"
@@ -192,7 +193,7 @@ export default function MoneyPage() {
                       <p className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
                         <span>{e.at.slice(11, 16)}</span>·<span>{CATEGORY_LABEL[e.category]}</span>·<span>{METHOD_LABEL[e.method]}</span>
                         {e.phase === "before" && <Badge variant="outline" className="h-4 px-1 text-[10px]">pré-pago</Badge>}
-                        {e.dirty === 1 && process.env.NEXT_PUBLIC_SUPABASE_URL && <Badge variant="secondary" className="h-4 px-1 text-[10px]">não sincronizado</Badge>}
+                        {e.dirty === 1 && supabaseConfigured && <Badge variant="secondary" className="h-4 px-1 text-[10px]">não sincronizado</Badge>}
                       </p>
                     </div>
                     {e.hasReceipt && (

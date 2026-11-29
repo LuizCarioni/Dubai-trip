@@ -17,8 +17,10 @@ npm run dev     # http://localhost:3000
 1. **Vercel**: import this repo at vercel.com/new (framework: Next.js). Deploy.
 2. **Gemini** (receipt and text reading): create a key at aistudio.google.com/apikey, then in Vercel > Settings > Environment Variables add
    `GEMINI_API_KEY` and an `APP_PASSCODE` of your choice. Redeploy. Enter the same passcode in the app's Settings.
-3. **Supabase** (optional backup + second phone): create a free project, run `supabase/schema.sql` in the SQL Editor,
-   then add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (Project Settings > API) on Vercel and redeploy.
+3. **Supabase** (optional backup + second phone): easiest is Vercel > project > Integrations (or Storage) > Supabase, which creates
+   the project and injects `NEXT_PUBLIC_SUPABASE_URL` + `NEXT_PUBLIC_SUPABASE_ANON_KEY` (or `..._PUBLISHABLE_KEY`; both are accepted).
+   Manually: create a free project and add those two vars from Project Settings > API. Then run `supabase/schema.sql` in the
+   SQL Editor and redeploy (the vars are baked in at build time).
    In Supabase > Authentication > Email templates, make sure the "Magic Link" template includes `{{ .Token }}` so the email carries the 6-digit code.
    Free projects pause after ~1 week idle: unpause from the dashboard before the trip.
 4. On each iPhone: open the Vercel URL in Safari > Share > **Add to Home Screen**. Open every tab once on Wi-Fi.

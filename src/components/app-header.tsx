@@ -1,4 +1,5 @@
 "use client"
+import { supabaseConfigured } from "@/lib/supabase"
 import Link from "next/link"
 import { CloudOff, Settings } from "lucide-react"
 import { useLiveQuery } from "dexie-react-hooks"
@@ -18,7 +19,7 @@ export function AppHeader({ title, children }: { title: string; children?: React
             <CloudOff className="size-3" /> Sem sinal
           </Badge>
         )}
-        {unsynced > 0 && process.env.NEXT_PUBLIC_SUPABASE_URL && (
+        {unsynced > 0 && supabaseConfigured && (
           <Badge variant="outline" className="text-[10px]">{unsynced} não sincronizado(s)</Badge>
         )}
         <div className="ml-auto flex items-center gap-1">
