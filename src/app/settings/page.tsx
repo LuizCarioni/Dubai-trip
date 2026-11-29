@@ -17,8 +17,7 @@ import { CURRENCIES, METHOD_LABEL, PAYMENT_METHODS, type Currency, type PaymentM
 
 function SyncCard() {
   const [email, setEmail] = useState("")
-  const [code, setCode] = useState("")
-  const [sent, setSent] = useState(false)
+  const [password, setPassword] = useState("")
   const [user, setUser] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   useEffect(() => {
@@ -33,11 +32,40 @@ function SyncCard() {
         </CardHeader>
       </Card>
     )
+
+  const afterLogin = (who: string) => {
+    setUser(who)
+    setPassword("")
+    syncNow()
+      .then((r) => (r.skipped ? toast.error(`Não sincronizou: ${r.skipped}`) : toast.success(`Sincronizado: ${r.pushed} enviados, ${r.pulled} recebidos`)))
+      .catch((e) => toast.error(`Falha ao sincronizar: ${(e as Error).message}`))
+  }
+
+  async function signIn() {
+    setBusy(true)
+    const { data, error } = await supabase!.auth.signInWithPassword({ email: email.trim(), password })
+    setBusy(false)
+    if (error) return toast.error(error.message === "Invalid login credentials" ? "E-mail ou senha errados. Primeira vez? Toque em Criar conta." : error.message)
+    afterLogin(data.user?.email ?? email)
+  }
+
+  async function signUp() {
+    if (password.length < 8) return toast.error("Use uma senha com pelo menos 8 caracteres")
+    setBusy(true)
+    const { data, error } = await supabase!.auth.signUp({ email: email.trim(), password })
+    setBusy(false)
+    if (error) return toast.error(error.message)
+    if (!data.session) return toast.error('Conta criada, mas o Supabase pediu confirmação por e-mail. Desligue "Confirm email" no Supabase e toque em Entrar.')
+    afterLogin(data.user?.email ?? email)
+  }
+
   return (
     <Card>
       <CardHeader>
         <CardTitle className="text-base">Sincronização</CardTitle>
-        <CardDescription>{user ? `Conectado como ${user}` : "Entre com um código enviado para o seu e-mail."}</CardDescription>
+        <CardDescription>
+          {user ? `Conectado como ${user}` : "Entre com seu e-mail e uma senha. Na primeira vez, toque em Criar conta. Só os e-mails da viagem veem os dados."}
+        </CardDescription>
       </CardHeader>
       <CardContent className="space-y-2">
         {user ? (
@@ -61,39 +89,21 @@ function SyncCard() {
             </Button>
             <Button variant="outline" onClick={async () => { await supabase!.auth.signOut(); setUser(null) }}>Sair</Button>
           </div>
-        ) : !sent ? (
-          <div className="flex gap-2">
-            <Input type="email" placeholder="voce@email.com" value={email} onChange={(e) => setEmail(e.target.value)} />
-            <Button
-              disabled={!email || busy}
-              onClick={async () => {
-                setBusy(true)
-                const { error } = await supabase!.auth.signInWithOtp({ email, options: { shouldCreateUser: true } })
-                setBusy(false)
-                if (error) toast.error(error.message)
-                else setSent(true)
-              }}
-            >
-              Enviar código
-            </Button>
-          </div>
         ) : (
-          <div className="flex gap-2">
-            <Input inputMode="numeric" autoComplete="one-time-code" placeholder="código de 6 dígitos" value={code} onChange={(e) => setCode(e.target.value)} />
-            <Button
-              disabled={code.length < 6 || busy}
-              onClick={async () => {
-                setBusy(true)
-                const { data, error } = await supabase!.auth.verifyOtp({ email, token: code, type: "email" })
-                setBusy(false)
-                if (error) return toast.error(error.message)
-                setUser(data.user?.email ?? email)
-                syncNow().then((r) => toast.success(`Sincronizado: ${r.pushed} enviados, ${r.pulled} recebidos`)).catch((e) => toast.error(String(e)))
-              }}
-            >
-              Confirmar
-            </Button>
-          </div>
+          <form
+            className="space-y-2"
+            onSubmit={(e) => {
+              e.preventDefault()
+              signIn()
+            }}
+          >
+            <Input type="email" autoComplete="email" placeholder="voce@email.com" value={email} onChange={(e) => setEmail(e.target.value)} />
+            <Input type="password" autoComplete="current-password" placeholder="senha (mín. 8)" value={password} onChange={(e) => setPassword(e.target.value)} />
+            <div className="flex gap-2">
+              <Button type="submit" className="flex-1" disabled={!email || !password || busy}>Entrar</Button>
+              <Button type="button" variant="outline" disabled={!email || !password || busy} onClick={signUp}>Criar conta</Button>
+            </div>
+          </form>
         )}
       </CardContent>
     </Card>

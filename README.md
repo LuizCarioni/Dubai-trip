@@ -22,7 +22,7 @@ npm run dev     # http://localhost:3000
    Manually: create a free project and add those two vars from Project Settings > API. Then edit the two emails at the top of
    `supabase/schema.sql` (you and your partner), run it in the SQL Editor and redeploy (the vars are baked in at build time).
    Both people sign in from Ajustes with their own email and see the same trip, live.
-   In Supabase > Authentication > Email templates, make sure the "Magic Link" template includes `{{ .Token }}` so the email carries the 6-digit code.
+   In Supabase > Authentication > Sign In / Providers > Email, turn **off** "Confirm email" (login is email + password; no emails are sent).
    Free projects pause after ~1 week idle: unpause from the dashboard before the trip.
 4. On each iPhone: open the Vercel URL in Safari > Share > **Add to Home Screen**. Open every tab once on Wi-Fi.
 
