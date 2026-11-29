@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { CATEGORIES, CURRENCIES, PAYMENT_METHODS, type Category, type Currency, type Expense, type PaymentMethod } from "@/lib/types"
+import { CATEGORIES, CATEGORY_LABEL, CURRENCIES, METHOD_LABEL, PAYMENT_METHODS, type Category, type Currency, type Expense, type PaymentMethod } from "@/lib/types"
 import { convert, fmt } from "@/lib/money"
 import { useSettings } from "@/lib/hooks"
 
@@ -36,7 +36,7 @@ export function ExpenseForm({
   value,
   onChange,
   onSubmit,
-  submitLabel = "Save",
+  submitLabel = "Salvar",
   extra,
 }: {
   value: FormValue
@@ -61,11 +61,11 @@ export function ExpenseForm({
     >
       <div className="grid grid-cols-[1fr_7rem] gap-2">
         <div className="space-y-1">
-          <Label htmlFor="amount">Amount</Label>
-          <Input id="amount" inputMode="decimal" value={value.amount} onChange={(e) => set("amount", e.target.value)} placeholder="0.00" className="text-lg" />
+          <Label htmlFor="amount">Valor</Label>
+          <Input id="amount" inputMode="decimal" value={value.amount} onChange={(e) => set("amount", e.target.value)} placeholder="0,00" className="text-lg" />
         </div>
         <div className="space-y-1">
-          <Label>Currency</Label>
+          <Label>Moeda</Label>
           <Select value={value.currency} onValueChange={(v) => set("currency", v as Currency)}>
             <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
             <SelectContent>{CURRENCIES.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>
@@ -78,39 +78,39 @@ export function ExpenseForm({
 
       <div className="grid grid-cols-2 gap-2">
         <div className="space-y-1">
-          <Label>Category</Label>
+          <Label>Categoria</Label>
           <Select value={value.category} onValueChange={(v) => set("category", v as Category)}>
             <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
-            <SelectContent>{CATEGORIES.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>
+            <SelectContent>{CATEGORIES.map((c) => <SelectItem key={c} value={c}>{CATEGORY_LABEL[c]}</SelectItem>)}</SelectContent>
           </Select>
         </div>
         <div className="space-y-1">
-          <Label>Paid with</Label>
+          <Label>Pago com</Label>
           <Select value={value.method} onValueChange={(v) => set("method", v as PaymentMethod)}>
             <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
-            <SelectContent>{PAYMENT_METHODS.map((m) => <SelectItem key={m} value={m}>{m}</SelectItem>)}</SelectContent>
+            <SelectContent>{PAYMENT_METHODS.map((m) => <SelectItem key={m} value={m}>{METHOD_LABEL[m]}</SelectItem>)}</SelectContent>
           </Select>
         </div>
       </div>
 
       <div className="space-y-1">
-        <Label htmlFor="note">Note</Label>
-        <Input id="note" value={value.note} onChange={(e) => set("note", e.target.value)} placeholder="taxi to marina" />
+        <Label htmlFor="note">Descrição</Label>
+        <Input id="note" value={value.note} onChange={(e) => set("note", e.target.value)} placeholder="táxi para a Marina" />
       </div>
 
       <div className="space-y-1">
-        <Label htmlFor="at">When (Dubai time)</Label>
+        <Label htmlFor="at">Quando (horário de Dubai)</Label>
         <Input id="at" type="datetime-local" value={value.at} onChange={(e) => set("at", e.target.value)} />
       </div>
 
       {showCharged ? (
         <div className="grid grid-cols-[1fr_7rem] gap-2 rounded-lg border border-dashed p-2">
           <div className="space-y-1">
-            <Label htmlFor="charged">Card actually charged</Label>
-            <Input id="charged" inputMode="decimal" value={value.chargedAmount} onChange={(e) => set("chargedAmount", e.target.value)} placeholder="e.g. 27.50" />
+            <Label htmlFor="charged">Valor cobrado no cartão</Label>
+            <Input id="charged" inputMode="decimal" value={value.chargedAmount} onChange={(e) => set("chargedAmount", e.target.value)} placeholder="ex.: 27,50" />
           </div>
           <div className="space-y-1">
-            <Label>Currency</Label>
+            <Label>Moeda</Label>
             <Select value={value.chargedCurrency} onValueChange={(v) => set("chargedCurrency", v as Currency)}>
               <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
               <SelectContent>{CURRENCIES.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>
@@ -119,7 +119,7 @@ export function ExpenseForm({
         </div>
       ) : (
         <button type="button" onClick={() => setShowCharged(true)} className="text-sm text-primary underline-offset-2 hover:underline">
-          + Card charged a different amount
+          + O cartão cobrou outro valor
         </button>
       )}
 

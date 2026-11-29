@@ -10,7 +10,7 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 
 export const metadata: Metadata = {
   title: "Dubai 2027",
-  description: "Our Dubai trip: plan, bookings, money and phrases",
+  description: "Nossa viagem a Dubai: roteiro, reservas, gastos e frases",
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, title: "Dubai", statusBarStyle: "default" },
   icons: { icon: "/icon-192.png", apple: "/apple-touch-icon.png" },
@@ -28,7 +28,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <AppBoot />
         <div className="min-h-dvh pb-24">{children}</div>

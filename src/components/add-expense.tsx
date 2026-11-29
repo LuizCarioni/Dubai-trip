@@ -11,7 +11,7 @@ import { useOnline, useSettings } from "@/lib/hooks"
 import { convert, expenseValue, fmt, phaseFor } from "@/lib/money"
 import { parseText, type ParsedExpense } from "@/lib/parse"
 import { dubaiNow, dubaiStamp } from "@/lib/time"
-import type { Expense } from "@/lib/types"
+import { CATEGORY_LABEL, type Expense } from "@/lib/types"
 
 type Stage = "input" | "loading" | "preview"
 
@@ -57,11 +57,11 @@ export function AddExpenseButton({ variant = "icon" }: { variant?: "icon" | "fab
   return (
     <>
       {variant === "icon" ? (
-        <Button size="icon" className="rounded-full" aria-label="Add expense" onClick={() => setOpen(true)}>
+        <Button size="icon" className="rounded-full" aria-label="Adicionar gasto" onClick={() => setOpen(true)}>
           <Plus className="size-5" />
         </Button>
       ) : (
-        <Button size="lg" className="fixed bottom-20 right-4 z-40 size-14 rounded-full shadow-lg" aria-label="Add expense" onClick={() => setOpen(true)}>
+        <Button size="lg" className="fixed bottom-20 right-4 z-40 size-14 rounded-full shadow-lg" aria-label="Adicionar gasto" onClick={() => setOpen(true)}>
           <Plus className="size-6" />
         </Button>
       )}
@@ -147,8 +147,8 @@ export function ExpenseDrawer({
         p = await callGemini(input)
         setSource(input.image ? "photo" : "text")
       } catch (e) {
-        if (input.image) toast.error(`Could not read the photo: ${(e as Error).message}`)
-        else toast(`Used the offline parser (${(e as Error).message})`)
+        if (input.image) toast.error(`Não consegui ler a foto: ${(e as Error).message}`)
+        else toast(`Usei o leitor offline (${(e as Error).message})`)
       }
     }
     if (!p && input.text) {
@@ -188,7 +188,7 @@ export function ExpenseDrawer({
       const id = newId()
       await db.drafts.put({ id, createdAt: Date.now(), text: text || undefined, hasImage: true })
       await db.blobs.put({ id, blob })
-      toast.success("No signal: photo saved as a draft. Parse it from Money when online.")
+      toast.success("Sem sinal: foto salva como rascunho. Leia em Gastos quando tiver internet.")
       onOpenChange(false)
       return
     }
@@ -214,7 +214,7 @@ export function ExpenseDrawer({
       await db.blobs.delete(draftId)
     }
     await saveSettings({ lastCategory: v.category })
-    toast.success(`Saved ${fmt(v.amount, v.currency)} · ${v.category}`)
+    toast.success(`Salvo: ${fmt(v.amount, v.currency)} · ${CATEGORY_LABEL[v.category]}`)
     onOpenChange(false)
   }
 
@@ -225,7 +225,7 @@ export function ExpenseDrawer({
       await db.drafts.delete(draftId)
       await db.blobs.delete(draftId)
     }
-    toast.success(`Charged ${fmt(parsed.chargedAmount, parsed.chargedCurrency)} added to "${e.note || e.category}"`)
+    toast.success(`Cobrança de ${fmt(parsed.chargedAmount, parsed.chargedCurrency)} adicionada a "${e.note || CATEGORY_LABEL[e.category]}"`)
     onOpenChange(false)
   }
 
@@ -233,9 +233,9 @@ export function ExpenseDrawer({
     <Drawer open={open} onOpenChange={onOpenChange} repositionInputs={false}>
       <DrawerContent className="max-h-[92dvh]">
         <DrawerHeader className="text-left">
-          <DrawerTitle>{editing ? "Edit expense" : stage === "preview" ? "Check and save" : "Add expense"}</DrawerTitle>
+          <DrawerTitle>{editing ? "Editar gasto" : stage === "preview" ? "Confira e salve" : "Novo gasto"}</DrawerTitle>
           <DrawerDescription>
-            {editing ? "Change anything, then save." : stage === "preview" ? "Nothing is saved until you tap Save." : "Type it, snap the receipt or the Arq screenshot."}
+            {editing ? "Altere o que quiser e salve." : stage === "preview" ? "Nada é salvo até você tocar em Salvar." : "Digite, fotografe o recibo ou mande o print do Arq."}
           </DrawerDescription>
         </DrawerHeader>
         <div className="overflow-y-auto px-4 pb-6">
@@ -245,7 +245,7 @@ export function ExpenseDrawer({
                 autoFocus
                 value={text}
                 onChange={(e) => setText(e.target.value)}
-                placeholder="45 aed taxi to marina"
+                placeholder="45 aed táxi para a marina"
                 rows={2}
                 className="text-base"
                 onKeyDown={(e) => {
@@ -257,10 +257,10 @@ export function ExpenseDrawer({
               />
               <div className="grid grid-cols-2 gap-2">
                 <Button size="lg" disabled={!text.trim()} onClick={() => parse({ text })}>
-                  <Sparkles className="size-4" /> Read text
+                  <Sparkles className="size-4" /> Ler texto
                 </Button>
                 <Button size="lg" variant="outline" onClick={() => fileRef.current?.click()}>
-                  <Camera className="size-4" /> Photo
+                  <Camera className="size-4" /> Foto
                 </Button>
               </div>
               <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => onPhoto(e.target.files?.[0])} />
@@ -273,16 +273,16 @@ export function ExpenseDrawer({
                   setStage("preview")
                 }}
               >
-                Fill the form manually
+                Preencher manualmente
               </Button>
-              {!online && <p className="text-center text-xs text-muted-foreground">Offline: text uses the built-in parser, photos wait as drafts.</p>}
+              {!online && <p className="text-center text-xs text-muted-foreground">Sem sinal: o texto usa o leitor offline e as fotos ficam como rascunho.</p>}
             </div>
           )}
 
           {stage === "loading" && (
             <div className="flex flex-col items-center gap-2 py-12 text-muted-foreground">
               <Loader2 className="size-6 animate-spin" />
-              Reading…
+              Lendo…
             </div>
           )}
 
@@ -291,20 +291,20 @@ export function ExpenseDrawer({
               value={form}
               onChange={setForm}
               onSubmit={save}
-              submitLabel={editing ? "Save changes" : "Save expense"}
+              submitLabel={editing ? "Salvar alterações" : "Salvar gasto"}
               extra={
                 <>
                   {image && (
                     <p className="flex items-center gap-1 text-xs text-muted-foreground">
-                      <Paperclip className="size-3" /> Photo will be kept with this expense
+                      <Paperclip className="size-3" /> A foto fica guardada com este gasto
                     </p>
                   )}
                   {candidates.length > 0 && (
                     <div className="space-y-2 rounded-lg bg-accent p-3">
-                      <p className="text-sm font-medium">Card screenshot for something already logged?</p>
+                      <p className="text-sm font-medium">Print do cartão de um gasto já lançado?</p>
                       {candidates.map((c) => (
                         <Button key={c.id} type="button" variant="outline" className="h-auto w-full justify-start py-2 text-left" onClick={() => attachTo(c)}>
-                          Attach to {fmt(c.amount, c.currency)} · {c.note || c.category}
+                          Juntar a {fmt(c.amount, c.currency)} · {c.note || CATEGORY_LABEL[c.category]}
                         </Button>
                       ))}
                     </div>
@@ -316,11 +316,11 @@ export function ExpenseDrawer({
                       className="w-full text-destructive"
                       onClick={async () => {
                         await deleteExpense(editing.id)
-                        toast("Expense deleted")
+                        toast("Gasto apagado")
                         onOpenChange(false)
                       }}
                     >
-                      <Trash2 className="size-4" /> Delete
+                      <Trash2 className="size-4" /> Apagar
                     </Button>
                   )}
                 </>

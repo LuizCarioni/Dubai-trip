@@ -20,21 +20,26 @@ const CURRENCY_WORDS: [RegExp, Currency][] = [
   [/^(brl|r\$|reais|real)$/i, "BRL"],
 ]
 
+/** Whole-word, accent-aware, case-insensitive matcher (JS \\b ignores accented letters). */
+function words(list: string) {
+  return new RegExp(`(?<![\\p{L}\\d])(${list})(?![\\p{L}\\d])`, "iu")
+}
+
 const METHOD_WORDS: [RegExp, PaymentMethod][] = [
-  [/\b(cash|dinheiro|especie|espécie)\b/i, "AED cash"],
-  [/\b(arq)\b/i, "Arq card"],
-  [/\b(credit|credito|crédito|nubank|itau|itaú|inter|xp|c6|brazilian card|br card)\b/i, "BR credit card"],
-  [/\b(card|cartao|cartão)\b/i, "Arq card"],
+  [words("cash|dinheiro|espécie|especie|em mãos"), "AED cash"],
+  [words("arq"), "Arq card"],
+  [words("credit|crédito|credito|nubank|itaú|itau|inter|xp|c6|brazilian card|br card|cartão br|cartao br"), "BR credit card"],
+  [words("card|cartão|cartao"), "Arq card"],
 ]
 
-// Order matters: first match wins.
+// Order matters: first match wins. English and Portuguese keywords.
 const CATEGORY_WORDS: [RegExp, Category][] = [
-  [/\b(carrefour|lulu|spinneys|waitrose|grocer(y|ies)|supermarket|mercado|choithrams|union coop|kibsons)\b/i, "Groceries"],
-  [/\b(taxi|uber|careem|metro|nol|bus|tram|abra|fuel|petrol|gas|parking|salik|car|rental|toll|train)\b/i, "Transportation"],
-  [/\b(ticket|tickets|entry|museum|burj|frame|louvre|safari|garden|global village|aquarium|tour|view|show|desert)\b/i, "Activities"],
-  [/\b(gift|gifts|souvenir|souvenirs|shopping|mall|outlet|clothes|perfume|dates|gold|souk|presente|lembrancinha)\b/i, "Gifts/Shopping"],
-  [/\b(hotel|stay|lodging|tourism dirham|resort)\b/i, "Lodging"],
-  [/\b(dinner|lunch|breakfast|coffee|cafe|café|restaurant|food|eat|meal|drink|drinks|kebab|shawarma|karak|tea|ice cream|jantar|almoço|almoco|lanche|tip)\b/i, "Food"],
+  [words("carrefour|lulu|spinneys|waitrose|grocery|groceries|supermarket|mercado|supermercado|choithrams|union coop|kibsons"), "Groceries"],
+  [words("taxi|táxi|uber|careem|metro|metrô|nol|bus|ônibus|onibus|tram|bonde|abra|fuel|petrol|gasolina|combustível|parking|estacionamento|salik|car|carro|rental|aluguel|toll|pedágio|train|trem"), "Transportation"],
+  [words("ticket|tickets|ingresso|ingressos|entry|entrada|museum|museu|burj|frame|louvre|safari|garden|global village|aquarium|aquário|tour|passeio|view|show|desert|deserto"), "Activities"],
+  [words("gift|gifts|presente|presentes|souvenir|souvenirs|lembrança|lembrancinha|shopping|compras|mall|shopping center|outlet|clothes|roupa|roupas|perfume|perfumes|dates|tâmaras|gold|ouro|souk"), "Gifts/Shopping"],
+  [words("hotel|stay|hospedagem|lodging|tourism dirham|resort|diária"), "Lodging"],
+  [words("dinner|lunch|breakfast|coffee|cafe|café|restaurant|restaurante|food|comida|eat|meal|refeição|drink|drinks|bebida|kebab|shawarma|karak|tea|chá|ice cream|sorvete|jantar|almoço|almoco|lanche|tip|gorjeta|água|agua"), "Food"],
 ]
 
 function toNumber(s: string) {
@@ -90,7 +95,7 @@ export function parseText(input: string, fallback: { currency: Currency; method:
 
   const category = CATEGORY_WORDS.find(([re]) => re.test(input))?.[1] ?? fallback.category ?? "Other"
   if (!currency) currency = method === "AED cash" ? "AED" : fallback.currency
-  const note = text.replace(/\s+/g, " ").replace(/^\s*(on|for|at|no|na|em|de)\s+/i, "").trim()
+  const note = text.replace(/\s+/g, " ").replace(/^\s*(on|for|at|no|na|em|de|com)\s+/i, "").replace(/\s+(no|na|em|com|de)$/i, "").trim()
 
   return { amount, currency, category, method: method ?? fallback.method, note }
 }

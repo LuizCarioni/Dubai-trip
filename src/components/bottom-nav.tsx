@@ -5,11 +5,11 @@ import { CalendarDays, Heart, Languages, Ticket, Wallet } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 const TABS = [
-  { href: "/", label: "Today", icon: CalendarDays },
-  { href: "/money", label: "Money", icon: Wallet },
-  { href: "/wishlist", label: "Wishlist", icon: Heart },
-  { href: "/bookings", label: "Bookings", icon: Ticket },
-  { href: "/phrases", label: "Phrases", icon: Languages },
+  { href: "/", label: "Hoje", icon: CalendarDays },
+  { href: "/money", label: "Gastos", icon: Wallet },
+  { href: "/wishlist", label: "Desejos", icon: Heart },
+  { href: "/bookings", label: "Reservas", icon: Ticket },
+  { href: "/phrases", label: "Frases", icon: Languages },
 ]
 
 export function BottomNav() {

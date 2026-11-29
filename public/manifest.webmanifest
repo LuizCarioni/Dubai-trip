@@ -1,7 +1,7 @@
 {
   "name": "Dubai 2027",
   "short_name": "Dubai",
-  "description": "Our Dubai trip: plan, bookings, money and phrases",
+  "description": "Nossa viagem a Dubai: roteiro, reservas, gastos e frases",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

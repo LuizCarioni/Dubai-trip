@@ -115,3 +115,27 @@ export interface Settings {
   lastCategory?: Category
   passcode?: string
 }
+
+// Display labels (pt-BR). Stored values stay in English so saved data and sync never change.
+export const CATEGORY_LABEL: Record<Category, string> = {
+  Food: "Comida",
+  Groceries: "Mercado",
+  Transportation: "Transporte",
+  Activities: "Passeios",
+  "Gifts/Shopping": "Compras/Presentes",
+  Lodging: "Hospedagem",
+  Other: "Outros",
+}
+
+export const METHOD_LABEL: Record<PaymentMethod, string> = {
+  "Arq card": "Cartão Arq",
+  "AED cash": "Dinheiro (AED)",
+  "BR credit card": "Cartão de crédito BR",
+}
+
+export const WISH_LABEL: Record<WishStatus, string> = {
+  want: "Quero",
+  booked: "Reservado",
+  done: "Feito",
+  skipped: "Descartado",
+}

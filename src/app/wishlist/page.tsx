@@ -11,7 +11,7 @@ import { setState } from "@/lib/db"
 import { useStateMap } from "@/lib/hooks"
 import { mapsUrl } from "@/lib/links"
 import { formatDay } from "@/lib/time"
-import type { WishStatus } from "@/lib/types"
+import { WISH_LABEL, type WishStatus } from "@/lib/types"
 import { cn } from "@/lib/utils"
 
 const STATUSES: WishStatus[] = ["want", "booked", "done", "skipped"]
@@ -27,18 +27,18 @@ export default function WishlistPage() {
 
   return (
     <>
-      <AppHeader title="Wishlist" />
+      <AppHeader title="Desejos" />
       <main className="mx-auto max-w-lg space-y-4 px-4 py-4">
         <Tabs value={kind} onValueChange={(v) => setKind(v as typeof kind)}>
           <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="attraction">Attractions</TabsTrigger>
-            <TabsTrigger value="restaurant">Restaurants</TabsTrigger>
+            <TabsTrigger value="attraction">Atrações</TabsTrigger>
+            <TabsTrigger value="restaurant">Restaurantes</TabsTrigger>
           </TabsList>
         </Tabs>
         <ToggleGroup type="single" value={filter} onValueChange={(v) => setFilter((v || "all") as typeof filter)} variant="outline" size="sm" className="w-full">
-          <ToggleGroupItem value="all">All</ToggleGroupItem>
+          <ToggleGroupItem value="all" className="px-1 text-xs">Todos</ToggleGroupItem>
           {STATUSES.map((s) => (
-            <ToggleGroupItem key={s} value={s} className="capitalize">{s}</ToggleGroupItem>
+            <ToggleGroupItem key={s} value={s} className="px-1 text-xs">{WISH_LABEL[s]}</ToggleGroupItem>
           ))}
         </ToggleGroup>
 
@@ -53,30 +53,30 @@ export default function WishlistPage() {
                       {[w.area, w.cuisine].filter(Boolean).join(" · ")}
                     </p>
                   </div>
-                  <a href={mapsUrl(`${w.name} ${w.area ?? ""} Dubai`)} target="_blank" rel="noreferrer" aria-label="Open in Maps" className="rounded-md p-1.5 text-muted-foreground hover:bg-accent">
+                  <a href={mapsUrl(`${w.name} ${w.area ?? ""} Dubai`)} target="_blank" rel="noreferrer" aria-label="Abrir no mapa" className="rounded-md p-1.5 text-muted-foreground hover:bg-accent">
                     <MapPin className="size-4" />
                   </a>
                 </div>
                 <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs">
                   {w.price && <span>{w.price}</span>}
-                  {w.bestDay && <span className="text-primary">Best: {formatDay(w.bestDay)}</span>}
+                  {w.bestDay && <span className="text-primary">Melhor dia: {formatDay(w.bestDay)}</span>}
                   {w.hours && <span className="text-muted-foreground">{w.hours}</span>}
                 </div>
                 {w.notes && <p className="text-sm text-muted-foreground">{w.notes}</p>}
                 <Select value={w.status} onValueChange={(v) => setState(`wish:${w.id}`, v)}>
-                  <SelectTrigger size="sm" className="w-32 capitalize">
+                  <SelectTrigger size="sm" className="w-36">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
                     {STATUSES.map((s) => (
-                      <SelectItem key={s} value={s} className="capitalize">{s}</SelectItem>
+                      <SelectItem key={s} value={s}>{WISH_LABEL[s]}</SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
               </CardContent>
             </Card>
           ))}
-          {!items.length && <p className="py-8 text-center text-sm text-muted-foreground">Nothing here.</p>}
+          {!items.length && <p className="py-8 text-center text-sm text-muted-foreground">Nada por aqui.</p>}
         </div>
       </main>
     </>

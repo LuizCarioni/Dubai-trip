@@ -19,12 +19,12 @@ export function PlanItemCard({ item, done, highlight }: { item: PlanItem; done: 
         <CardContent className="space-y-2 px-3">
           <div className="flex items-start gap-2">
             <div className="flex-1">
-              {highlight && <p className="text-[10px] font-semibold uppercase tracking-wider text-primary">Next up</p>}
+              {highlight && <p className="text-[10px] font-semibold uppercase tracking-wider text-primary">A seguir</p>}
               <p className={cn("font-medium leading-snug", done && "line-through")}>{item.title}</p>
               {item.place && item.place !== item.title && <p className="text-xs text-muted-foreground">{item.place}</p>}
             </div>
             <button
-              aria-label={done ? "Mark not done" : "Mark done"}
+              aria-label={done ? "Desmarcar" : "Marcar como feito"}
               onClick={() => setState(`plan:${item.id}`, done ? "0" : "1")}
               className={cn(
                 "flex size-7 shrink-0 items-center justify-center rounded-full border",

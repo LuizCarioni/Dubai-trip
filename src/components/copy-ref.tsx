@@ -2,7 +2,7 @@
 import { Copy } from "lucide-react"
 import { toast } from "sonner"
 
-export function CopyRef({ value, label = "Ref" }: { value: string; label?: string }) {
+export function CopyRef({ value, label = "Cód." }: { value: string; label?: string }) {
   return (
     <button
       type="button"
@@ -10,7 +10,7 @@ export function CopyRef({ value, label = "Ref" }: { value: string; label?: strin
         e.stopPropagation()
         try {
           await navigator.clipboard.writeText(value)
-          toast.success(`Copied ${value}`)
+          toast.success(`Copiado: ${value}`)
         } catch {
           toast(value)
         }

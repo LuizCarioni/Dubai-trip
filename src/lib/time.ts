@@ -21,14 +21,14 @@ export function dubaiStamp(now: Date = new Date()) {
   return `${date}T${time}`
 }
 
-const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+const WEEKDAYS = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"]
+const MONTHS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
 
-/** "2027-01-30" -> "Sat Jan 30" (calendar date, no time-zone shift). */
+/** "2027-01-30" -> "sáb 30 jan" (calendar date, no time-zone shift). */
 export function formatDay(date: string, withWeekday = true) {
   const [y, m, d] = date.split("-").map(Number)
   const wd = new Date(Date.UTC(y, m - 1, d)).getUTCDay()
-  return `${withWeekday ? WEEKDAYS[wd] + " " : ""}${MONTHS[m - 1]} ${d}`
+  return `${withWeekday ? WEEKDAYS[wd] + " " : ""}${d} ${MONTHS[m - 1]}`
 }
 
 /**

@@ -15,7 +15,7 @@ const schema = {
     method: { type: "string", enum: [...PAYMENT_METHODS] },
     date: { type: "string", description: "YYYY-MM-DD if visible or stated" },
     time: { type: "string", description: "HH:MM 24h if visible or stated" },
-    note: { type: "string", description: "Short description, max 6 words" },
+    note: { type: "string", description: "Short description in Brazilian Portuguese, max 6 words" },
     chargedAmount: { type: "number", description: "Amount actually billed to the card, if different from the price (e.g. USD on an Arq screenshot)" },
     chargedCurrency: { type: "string", enum: CURRENCIES },
     isCardScreenshot: { type: "boolean", description: "True if the image is a banking/card app screenshot (e.g. Arq) rather than a paper receipt" },
@@ -31,15 +31,15 @@ Categories: Food = meals/drinks out; Groceries = supermarkets (Carrefour, Lulu, 
 Activities = tickets/tours; Gifts/Shopping; Lodging; Other.
 For a receipt use the grand total (including VAT and service). For an Arq screenshot: amount/currency = the merchant price (AED if shown),
 chargedAmount/chargedCurrency = the USD actually billed, method = "Arq card", isCardScreenshot = true.
-If text says "cash", method = "AED cash". Leave fields out when unknown; never invent amounts.`
+If text says "cash" or "dinheiro", method = "AED cash". Write "note" in Brazilian Portuguese. Leave fields out when unknown; never invent amounts.`
 
 export async function POST(req: Request) {
   const pass = process.env.APP_PASSCODE
   if (pass && req.headers.get("x-app-passcode") !== pass) {
-    return NextResponse.json({ error: "Wrong or missing app passcode (Settings)" }, { status: 401 })
+    return NextResponse.json({ error: "Senha do app errada ou ausente (Ajustes)" }, { status: 401 })
   }
   const key = process.env.GEMINI_API_KEY
-  if (!key) return NextResponse.json({ error: "GEMINI_API_KEY is not set on the server" }, { status: 503 })
+  if (!key) return NextResponse.json({ error: "GEMINI_API_KEY não configurada no servidor" }, { status: 503 })
 
   let body: { text?: string; image?: string; mimeType?: string; today?: string }
   try {
@@ -47,8 +47,8 @@ export async function POST(req: Request) {
   } catch {
     return NextResponse.json({ error: "Bad JSON" }, { status: 400 })
   }
-  if (!body.text && !body.image) return NextResponse.json({ error: "Send text or image" }, { status: 400 })
-  if (body.image && body.image.length > 6_000_000) return NextResponse.json({ error: "Image too large" }, { status: 413 })
+  if (!body.text && !body.image) return NextResponse.json({ error: "Envie texto ou imagem" }, { status: 400 })
+  if (body.image && body.image.length > 6_000_000) return NextResponse.json({ error: "Imagem grande demais" }, { status: 413 })
 
   const parts: { text?: string; inlineData?: { mimeType: string; data: string } }[] = [
     { text: `${PROMPT}\nToday in Dubai: ${body.today ?? "unknown"}.` },
@@ -67,6 +67,6 @@ export async function POST(req: Request) {
     return NextResponse.json(data)
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e)
-    return NextResponse.json({ error: `Gemini failed: ${msg.slice(0, 300)}` }, { status: 502 })
+    return NextResponse.json({ error: `Falha no Gemini: ${msg.slice(0, 300)}` }, { status: 502 })
   }
 }

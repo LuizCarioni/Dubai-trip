@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils"
 
 export default function TodayPage() {
   const now = useNow()
-  if (!now) return <AppHeader title="Today" />
+  if (!now) return <AppHeader title="Hoje" />
   return <Today now={now} />
 }
 
@@ -51,7 +51,7 @@ function Today({ now }: { now: Date }) {
 
   return (
     <>
-      <AppHeader title="Today">
+      <AppHeader title="Hoje">
         <AddExpenseButton />
       </AppHeader>
       <main className="mx-auto max-w-lg space-y-4 px-4 py-4">
@@ -60,8 +60,8 @@ function Today({ now }: { now: Date }) {
             <CardContent className="flex items-center gap-3">
               <Plane className="size-8" />
               <div>
-                <p className="text-3xl font-bold leading-none">{untilTrip} days</p>
-                <p className="text-sm opacity-90">until we fly (Jan 28, 05:25 from FLN)</p>
+                <p className="text-3xl font-bold leading-none">{untilTrip} {untilTrip === 1 ? "dia" : "dias"}</p>
+                <p className="text-sm opacity-90">para o voo (28 jan, 05:25 de FLN)</p>
               </div>
             </CardContent>
           </Card>
@@ -71,7 +71,7 @@ function Today({ now }: { now: Date }) {
           <Card className="gap-3">
             <CardHeader>
               <CardTitle className="flex items-center justify-between text-base">
-                Before we go <span className="text-sm font-normal text-muted-foreground">{checked}/{CHECKLIST.length}</span>
+                Antes de viajar <span className="text-sm font-normal text-muted-foreground">{checked}/{CHECKLIST.length}</span>
               </CardTitle>
               <Progress value={(checked / CHECKLIST.length) * 100} />
             </CardHeader>
@@ -95,7 +95,7 @@ function Today({ now }: { now: Date }) {
                 )
               })}
               <button onClick={() => setAllChecks(!allChecks)} className="pt-1 text-sm text-primary">
-                {allChecks ? "Show less" : `Show all ${CHECKLIST.length}`}
+                {allChecks ? "Mostrar menos" : `Ver todos (${CHECKLIST.length})`}
               </button>
             </CardContent>
           </Card>
@@ -106,12 +106,12 @@ function Today({ now }: { now: Date }) {
         <div className="flex items-end justify-between">
           <div>
             <p className="text-xs uppercase tracking-wide text-muted-foreground">
-              {formatDay(d.date)}{isToday && " · today"}
+              {formatDay(d.date)}{isToday && " · hoje"}
             </p>
             <h2 className="text-xl font-semibold">{d.title}</h2>
           </div>
           <div className="text-right">
-            <p className="text-xs text-muted-foreground">Spent</p>
+            <p className="text-xs text-muted-foreground">Gasto</p>
             <p className="font-semibold">{fmt(daySpend, settings.displayCurrency)}</p>
           </div>
         </div>
@@ -122,7 +122,7 @@ function Today({ now }: { now: Date }) {
             <PlanItemCard key={item.id} item={item} done={done[item.id] === "1"} highlight={item.id === nextId} />
           ))}
         </div>
-        <p className="pt-2 text-center text-xs text-muted-foreground">All times are Dubai time (UTC+4)</p>
+        <p className="pt-2 text-center text-xs text-muted-foreground">Todos os horários no fuso de Dubai (UTC+4)</p>
       </main>
     </>
   )

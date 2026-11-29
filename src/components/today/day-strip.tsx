@@ -14,7 +14,7 @@ export function DayStrip({ value, onChange, today }: { value: string; onChange: 
   return (
     <div ref={ref} className="relative -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
       {DAYS.map((d, i) => {
-        const [wd, , day] = formatDay(d.date).split(" ")
+        const [wd, day] = formatDay(d.date).split(" ")
         const active = d.date === value
         return (
           <button

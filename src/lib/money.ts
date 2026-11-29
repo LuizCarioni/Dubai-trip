@@ -51,11 +51,11 @@ export function totals(expenses: Expense[], to: Currency, r: Rates): Totals {
   return t
 }
 
-const SYMBOL: Record<Currency, string> = { AED: "AED ", USD: "US$", BRL: "R$" }
+const SYMBOL: Record<Currency, string> = { AED: "AED ", USD: "US$ ", BRL: "R$ " }
 
 export function fmt(amount: number, c: Currency, digits?: number) {
   const d = digits ?? (Math.abs(amount) >= 1000 ? 0 : 2)
-  return SYMBOL[c] + amount.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d })
+  return SYMBOL[c] + amount.toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d })
 }
 
 function csvCell(v: unknown) {

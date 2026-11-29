@@ -20,6 +20,7 @@ This file turns it into testable requirements. Code follows this file; if they d
 - R1.2 Five bottom tabs: Today, Money, Wishlist, Bookings, Phrases. Settings behind a header icon.
 - R1.3 After one online visit, every tab opens with no network (service worker cache + IndexedDB).
 - R1.4 All times are shown in Dubai time (Asia/Dubai, UTC+4) regardless of phone time zone.
+- R1.5 The interface is in Brazilian Portuguese (pt-BR dates and numbers). Stored values (categories, methods) stay as English keys. Arabic phrases show Arabic, transliteration and the Portuguese meaning.
 
 ### R2 Today
 - R2.1 Before Jan 29 (Dubai time): countdown to departure and the pre-trip checklist (tick items, stored locally).

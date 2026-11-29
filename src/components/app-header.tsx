@@ -15,15 +15,15 @@ export function AppHeader({ title, children }: { title: string; children?: React
         <h1 className="text-lg font-semibold tracking-tight">{title}</h1>
         {!online && (
           <Badge variant="secondary" className="gap-1">
-            <CloudOff className="size-3" /> Offline
+            <CloudOff className="size-3" /> Sem sinal
           </Badge>
         )}
         {unsynced > 0 && process.env.NEXT_PUBLIC_SUPABASE_URL && (
-          <Badge variant="outline" className="text-[10px]">{unsynced} not synced</Badge>
+          <Badge variant="outline" className="text-[10px]">{unsynced} não sincronizado(s)</Badge>
         )}
         <div className="ml-auto flex items-center gap-1">
           {children}
-          <Link href="/settings" aria-label="Settings" className="rounded-md p-2 text-muted-foreground hover:bg-accent">
+          <Link href="/settings" aria-label="Ajustes" className="rounded-md p-2 text-muted-foreground hover:bg-accent">
             <Settings className="size-5" />
           </Link>
         </div>

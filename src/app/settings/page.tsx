@@ -13,7 +13,7 @@ import { useSettings } from "@/lib/hooks"
 import { toCsv } from "@/lib/money"
 import { supabase } from "@/lib/supabase"
 import { syncNow } from "@/lib/sync"
-import { CURRENCIES, PAYMENT_METHODS, type Currency, type PaymentMethod } from "@/lib/types"
+import { CURRENCIES, METHOD_LABEL, PAYMENT_METHODS, type Currency, type PaymentMethod } from "@/lib/types"
 
 function SyncCard() {
   const [email, setEmail] = useState("")
@@ -28,16 +28,16 @@ function SyncCard() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Sync</CardTitle>
-          <CardDescription>Not set up. Everything is saved on this phone. Add the Supabase keys on Vercel to back up and use a second phone.</CardDescription>
+          <CardTitle className="text-base">Sincronização</CardTitle>
+          <CardDescription>Não configurada. Tudo fica salvo neste celular. Adicione as chaves do Supabase na Vercel para ter backup e usar um segundo celular.</CardDescription>
         </CardHeader>
       </Card>
     )
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-base">Sync</CardTitle>
-        <CardDescription>{user ? `Signed in as ${user}` : "Sign in with a one-time code sent to your email."}</CardDescription>
+        <CardTitle className="text-base">Sincronização</CardTitle>
+        <CardDescription>{user ? `Conectado como ${user}` : "Entre com um código enviado para o seu e-mail."}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-2">
         {user ? (
@@ -49,21 +49,21 @@ function SyncCard() {
                 setBusy(true)
                 try {
                   const r = await syncNow()
-                  toast.success(r.skipped ? `Skipped: ${r.skipped}` : `Synced: ${r.pushed} sent, ${r.pulled} received`)
+                  toast.success(r.skipped ? `Não sincronizou: ${r.skipped}` : `Sincronizado: ${r.pushed} enviados, ${r.pulled} recebidos`)
                 } catch (e) {
-                  toast.error(`Sync failed: ${(e as Error).message}`)
+                  toast.error(`Falha ao sincronizar: ${(e as Error).message}`)
                 } finally {
                   setBusy(false)
                 }
               }}
             >
-              <RefreshCw className={busy ? "size-4 animate-spin" : "size-4"} /> Sync now
+              <RefreshCw className={busy ? "size-4 animate-spin" : "size-4"} /> Sincronizar agora
             </Button>
-            <Button variant="outline" onClick={async () => { await supabase!.auth.signOut(); setUser(null) }}>Sign out</Button>
+            <Button variant="outline" onClick={async () => { await supabase!.auth.signOut(); setUser(null) }}>Sair</Button>
           </div>
         ) : !sent ? (
           <div className="flex gap-2">
-            <Input type="email" placeholder="you@email.com" value={email} onChange={(e) => setEmail(e.target.value)} />
+            <Input type="email" placeholder="voce@email.com" value={email} onChange={(e) => setEmail(e.target.value)} />
             <Button
               disabled={!email || busy}
               onClick={async () => {
@@ -74,12 +74,12 @@ function SyncCard() {
                 else setSent(true)
               }}
             >
-              Send code
+              Enviar código
             </Button>
           </div>
         ) : (
           <div className="flex gap-2">
-            <Input inputMode="numeric" autoComplete="one-time-code" placeholder="6-digit code" value={code} onChange={(e) => setCode(e.target.value)} />
+            <Input inputMode="numeric" autoComplete="one-time-code" placeholder="código de 6 dígitos" value={code} onChange={(e) => setCode(e.target.value)} />
             <Button
               disabled={code.length < 6 || busy}
               onClick={async () => {
@@ -88,10 +88,10 @@ function SyncCard() {
                 setBusy(false)
                 if (error) return toast.error(error.message)
                 setUser(data.user?.email ?? email)
-                syncNow().then((r) => toast.success(`Synced: ${r.pushed} sent, ${r.pulled} received`)).catch((e) => toast.error(String(e)))
+                syncNow().then((r) => toast.success(`Sincronizado: ${r.pushed} enviados, ${r.pulled} recebidos`)).catch((e) => toast.error(String(e)))
               }}
             >
-              Verify
+              Confirmar
             </Button>
           </div>
         )}
@@ -116,7 +116,7 @@ export default function SettingsPage() {
     const blob = new Blob([toCsv(all, s)], { type: "text/csv" })
     const file = new File([blob], "dubai-expenses.csv", { type: "text/csv" })
     if (navigator.canShare?.({ files: [file] })) {
-      await navigator.share({ files: [file], title: "Dubai expenses" }).catch(() => {})
+      await navigator.share({ files: [file], title: "Gastos Dubai" }).catch(() => {})
     } else {
       const a = document.createElement("a")
       a.href = URL.createObjectURL(blob)
@@ -128,23 +128,23 @@ export default function SettingsPage() {
   return (
     <main className="mx-auto max-w-lg space-y-4 px-4 py-4 pt-safe">
       <div className="flex items-center gap-2">
-        <Link href="/" className="rounded-md p-2 hover:bg-accent" aria-label="Back"><ArrowLeft className="size-5" /></Link>
-        <h1 className="text-lg font-semibold">Settings</h1>
+        <Link href="/" className="rounded-md p-2 hover:bg-accent" aria-label="Voltar"><ArrowLeft className="size-5" /></Link>
+        <h1 className="text-lg font-semibold">Ajustes</h1>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Exchange rates</CardTitle>
-          <CardDescription>AED is pegged at 3.6725. Update BRL before the trip.</CardDescription>
+          <CardTitle className="text-base">Câmbio</CardTitle>
+          <CardDescription>O AED é atrelado ao dólar (3,6725). Atualize o real antes da viagem.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
           <div className="grid grid-cols-2 gap-2">
             <div className="space-y-1">
-              <Label htmlFor="aed">1 USD in AED</Label>
+              <Label htmlFor="aed">1 USD em AED</Label>
               <Input id="aed" inputMode="decimal" value={usdAed} onChange={(e) => setUsdAed(e.target.value)} />
             </div>
             <div className="space-y-1">
-              <Label htmlFor="brl">1 USD in BRL</Label>
+              <Label htmlFor="brl">1 USD em BRL</Label>
               <Input id="brl" inputMode="decimal" value={usdBrl} onChange={(e) => setUsdBrl(e.target.value)} />
             </div>
           </div>
@@ -153,31 +153,31 @@ export default function SettingsPage() {
             onClick={async () => {
               const a = Number(usdAed.replace(",", "."))
               const b = Number(usdBrl.replace(",", "."))
-              if (!(a > 0 && b > 0)) return toast.error("Rates must be positive numbers")
+              if (!(a > 0 && b > 0)) return toast.error("As cotações precisam ser números positivos")
               await saveSettings({ usdAed: a, usdBrl: b })
-              toast.success("Rates saved")
+              toast.success("Câmbio salvo")
             }}
           >
-            Save rates
+            Salvar câmbio
           </Button>
         </CardContent>
       </Card>
 
       <Card>
-        <CardHeader><CardTitle className="text-base">Defaults for new expenses</CardTitle></CardHeader>
+        <CardHeader><CardTitle className="text-base">Padrões para novos gastos</CardTitle></CardHeader>
         <CardContent className="grid grid-cols-2 gap-2">
           <div className="space-y-1">
-            <Label>Currency</Label>
+            <Label>Moeda</Label>
             <Select value={s.defaultCurrency} onValueChange={(v) => saveSettings({ defaultCurrency: v as Currency })}>
               <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
               <SelectContent>{CURRENCIES.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>
             </Select>
           </div>
           <div className="space-y-1">
-            <Label>Paid with</Label>
+            <Label>Pago com</Label>
             <Select value={s.defaultMethod} onValueChange={(v) => saveSettings({ defaultMethod: v as PaymentMethod })}>
               <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
-              <SelectContent>{PAYMENT_METHODS.map((m) => <SelectItem key={m} value={m}>{m}</SelectItem>)}</SelectContent>
+              <SelectContent>{PAYMENT_METHODS.map((m) => <SelectItem key={m} value={m}>{METHOD_LABEL[m]}</SelectItem>)}</SelectContent>
             </Select>
           </div>
         </CardContent>
@@ -185,36 +185,36 @@ export default function SettingsPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">App passcode</CardTitle>
-          <CardDescription>Must match APP_PASSCODE on Vercel, so strangers can&apos;t use your Gemini quota.</CardDescription>
+          <CardTitle className="text-base">Senha do app</CardTitle>
+          <CardDescription>Igual à APP_PASSCODE na Vercel, para estranhos não usarem sua cota do Gemini.</CardDescription>
         </CardHeader>
         <CardContent className="flex gap-2">
-          <Input type="password" value={pass} onChange={(e) => setPass(e.target.value)} placeholder="passcode" />
-          <Button variant="outline" onClick={async () => { await saveSettings({ passcode: pass || undefined }); toast.success("Saved") }}>Save</Button>
+          <Input type="password" value={pass} onChange={(e) => setPass(e.target.value)} placeholder="senha" />
+          <Button variant="outline" onClick={async () => { await saveSettings({ passcode: pass || undefined }); toast.success("Salvo") }}>Salvar</Button>
         </CardContent>
       </Card>
 
       <SyncCard />
 
       <Card>
-        <CardHeader><CardTitle className="text-base">Data</CardTitle></CardHeader>
+        <CardHeader><CardTitle className="text-base">Dados</CardTitle></CardHeader>
         <CardContent className="space-y-2">
-          <Button variant="outline" className="w-full" onClick={exportCsv}><Download className="size-4" /> Export expenses (CSV)</Button>
+          <Button variant="outline" className="w-full" onClick={exportCsv}><Download className="size-4" /> Exportar gastos (CSV)</Button>
           <Button
             variant="ghost"
             className="w-full text-destructive"
             onClick={async () => {
-              if (!window.confirm("Erase all expenses, ticks and drafts on this phone and start again from the trip data?")) return
+              if (!window.confirm("Apagar todos os gastos, marcações e rascunhos deste celular e recomeçar com os dados da viagem?")) return
               await Promise.all([db.expenses.clear(), db.state.clear(), db.drafts.clear(), db.blobs.clear(), db.meta.clear()])
               await ensureSeeded()
-              toast("Local data reset")
+              toast("Dados do celular apagados")
             }}
           >
-            Reset this phone&apos;s data
+            Apagar os dados deste celular
           </Button>
         </CardContent>
       </Card>
-      <p className="text-center text-xs text-muted-foreground">Dubai 2027 · data stays on this phone unless sync is on</p>
+      <p className="text-center text-xs text-muted-foreground">Dubai 2027 · os dados ficam neste celular, a menos que a sincronização esteja ligada</p>
     </main>
   )
 }

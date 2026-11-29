@@ -23,3 +23,11 @@ describe("parseText", () => {
   it("no amount", () => expect(parseText("taxi", fb).amount).toBeUndefined())
   it("credit card word", () => expect(parseText("300 aed dinner nubank", fb).method).toBe("BR credit card"))
 })
+
+describe("parseText (Portuguese)", () => {
+  it("táxi with accent", () => expect(parseText("45 aed táxi para a marina", fb)).toMatchObject({ amount: 45, currency: "AED", category: "Transportation", note: "táxi para a marina" }))
+  it("metrô ends in an accent", () => expect(parseText("18 aed metrô", fb).category).toBe("Transportation"))
+  it("jantar em dinheiro", () => expect(parseText("120 jantar em dinheiro", { currency: "USD", method: "Arq card" })).toMatchObject({ amount: 120, currency: "AED", method: "AED cash", category: "Food" }))
+  it("presente no cartão br", () => expect(parseText("R$ 200 presente cartão br", fb)).toMatchObject({ amount: 200, currency: "BRL", method: "BR credit card", category: "Gifts/Shopping" }))
+  it("cartão alone is Arq", () => expect(parseText("30 aed sorvete cartão", fb).method).toBe("Arq card"))
+})

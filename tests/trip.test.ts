@@ -25,7 +25,7 @@ describe("trip data", () => {
     const burj = BOOKINGS.find((b) => b.id === "A-BURJ")!
     expect(burj.start).toBe("2027-01-30T14:00")
     expect(BOOKINGS.find((b) => b.id === "ST-BAS")!.start.slice(0, 10)).toBe("2027-02-02")
-    expect(DAYS[4].items.some((i) => /desert drive/i.test(i.title))).toBe(true)
+    expect(DAYS[4].items.some((i) => /deserto/i.test(i.title))).toBe(true)
   })
   it("seeded expenses are before-trip", () => expect(SEED_EXPENSES.every((e) => e.phase === "before")).toBe(true))
   it("about 40 phrases in 5 categories", () => {

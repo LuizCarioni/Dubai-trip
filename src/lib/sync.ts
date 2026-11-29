@@ -22,11 +22,11 @@ export function syncNow(): Promise<SyncResult> {
 }
 
 async function doSync(): Promise<SyncResult> {
-  if (!supabase) return { pushed: 0, pulled: 0, skipped: "not configured" }
-  if (typeof navigator !== "undefined" && !navigator.onLine) return { pushed: 0, pulled: 0, skipped: "offline" }
+  if (!supabase) return { pushed: 0, pulled: 0, skipped: "não configurada" }
+  if (typeof navigator !== "undefined" && !navigator.onLine) return { pushed: 0, pulled: 0, skipped: "sem internet" }
   const { data: session } = await supabase.auth.getSession()
   const user = session.session?.user
-  if (!user) return { pushed: 0, pulled: 0, skipped: "not signed in" }
+  if (!user) return { pushed: 0, pulled: 0, skipped: "não conectado" }
 
   // 1. Push
   const dirtyExp = await db.expenses.where("dirty").equals(1).toArray()

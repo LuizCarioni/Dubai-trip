@@ -12,17 +12,17 @@ import { formatWhen, isFuture } from "@/lib/time"
 import type { Booking, BookingType } from "@/lib/types"
 
 const GROUPS: { type: BookingType; label: string }[] = [
-  { type: "flight", label: "Flights" },
-  { type: "stay", label: "Stays" },
-  { type: "activity", label: "Activities" },
-  { type: "dinner", label: "Dinners" },
-  { type: "other", label: "Other" },
+  { type: "flight", label: "Voos" },
+  { type: "stay", label: "Hospedagem" },
+  { type: "activity", label: "Passeios" },
+  { type: "dinner", label: "Jantares" },
+  { type: "other", label: "Outros" },
 ]
 
 const PAID_LABEL: Record<Booking["paid"], string> = {
-  paid: "Paid",
-  pay_later: "Pay later",
-  pay_on_site: "Pay on site",
+  paid: "Pago",
+  pay_later: "Pagar depois",
+  pay_on_site: "Pagar no local",
   unknown: "?",
 }
 
@@ -31,7 +31,7 @@ export default function BookingsPage() {
   const s = useSettings()
   return (
     <>
-      <AppHeader title="Bookings" />
+      <AppHeader title="Reservas" />
       <main className="mx-auto max-w-lg space-y-6 px-4 py-4">
         {GROUPS.map(({ type, label }) => {
           const list = BOOKINGS.filter((b) => b.type === type).sort((a, b) => a.start.localeCompare(b.start))
@@ -71,7 +71,7 @@ export default function BookingsPage() {
                       {b.cancelNote && (
                         <p className={cancelOpen ? "flex gap-1.5 rounded-md bg-accent px-2 py-1.5 text-sm" : "text-xs text-muted-foreground"}>
                           {cancelOpen && <AlertTriangle className="mt-0.5 size-4 shrink-0 text-primary" />}
-                          <span>Cancellation: {b.cancelNote}</span>
+                          <span>Cancelamento: {b.cancelNote}</span>
                         </p>
                       )}
                       {b.details && (
@@ -93,7 +93,7 @@ export default function BookingsPage() {
           )
         })}
         <p className="text-center text-xs text-muted-foreground">
-          Not booked yet: desert drive, Mosque slot, Louvre, Dubai Frame, Miracle Garden, rental car. See the checklist on Today.
+          Ainda não reservado: passeio no deserto, horário da Mesquita, Louvre, Dubai Frame, Miracle Garden, carro alugado. Veja a lista em Hoje.
         </p>
       </main>
     </>

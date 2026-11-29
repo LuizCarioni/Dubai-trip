@@ -7,7 +7,7 @@ export function PlaceActions({ place }: { place: string }) {
     <div className="flex flex-wrap gap-2">
       <Button asChild size="sm" variant="outline" className="h-8">
         <a href={mapsUrl(place)} target="_blank" rel="noreferrer">
-          <MapPin className="size-3.5" /> Maps
+          <MapPin className="size-3.5" /> Mapa
         </a>
       </Button>
       <Button asChild size="sm" variant="outline" className="h-8">
