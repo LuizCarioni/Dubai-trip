@@ -41,6 +41,13 @@ export class TripDB extends Dexie {
 
 export const db = new TripDB()
 
+// Lets the sync module push right after a local edit without db.ts importing sync.ts.
+let onLocalChange: (() => void) | null = null
+export function setLocalChangeListener(fn: (() => void) | null) {
+  onLocalChange = fn
+}
+const changed = () => onLocalChange?.()
+
 export const DEFAULT_SETTINGS: Settings = {
   id: "settings",
   usdAed: DEFAULT_RATES.usdAed,
@@ -57,7 +64,7 @@ export async function ensureSeeded() {
   await db.transaction("rw", db.expenses, db.meta, async () => {
     const now = Date.now()
     for (const e of SEED_EXPENSES) {
-      if (!(await db.expenses.get(e.id))) await db.expenses.put({ ...e, updatedAt: now, dirty: 1 })
+      if (!(await db.expenses.get(e.id))) await db.expenses.put({ ...e, updatedAt: 1, dirty: 1 }) // oldest possible: any real edit from either phone wins
     }
     await db.meta.put({ key: "seeded-v1", value: String(now) })
   })
@@ -74,15 +81,18 @@ export async function saveSettings(patch: Partial<Settings>) {
 
 export async function saveExpense(e: Omit<Expense, "updatedAt" | "dirty">) {
   await db.expenses.put({ ...e, updatedAt: Date.now(), dirty: 1 })
+  changed()
 }
 
 export async function deleteExpense(id: string) {
   const e = await db.expenses.get(id)
   if (e) await db.expenses.put({ ...e, deleted: 1, updatedAt: Date.now(), dirty: 1 })
+  changed()
 }
 
 export async function setState(id: string, value: string) {
   await db.state.put({ id, value, updatedAt: Date.now(), dirty: 1 })
+  changed()
 }
 
 export type { WishStatus }

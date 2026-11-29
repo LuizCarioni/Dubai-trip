@@ -1,7 +1,7 @@
 "use client"
 import { useEffect } from "react"
 import { ensureSeeded } from "@/lib/db"
-import { syncNow, syncConfigured } from "@/lib/sync"
+import { startLiveSync, syncConfigured } from "@/lib/sync"
 
 export function AppBoot() {
   useEffect(() => {
@@ -11,14 +11,7 @@ export function AppBoot() {
     }
     if (navigator.storage?.persist) navigator.storage.persist().catch(() => {})
     if (!syncConfigured) return
-    const run = () => syncNow().catch(() => {})
-    run()
-    window.addEventListener("online", run)
-    const t = setInterval(run, 5 * 60_000)
-    return () => {
-      window.removeEventListener("online", run)
-      clearInterval(t)
-    }
+    return startLiveSync()
   }, [])
   return null
 }

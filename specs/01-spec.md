@@ -70,8 +70,11 @@ Payment methods: Arq card (USD), AED cash, Brazilian credit card.
 ### R8 Sync (optional, turns on when Supabase is configured)
 - R8.1 Data lives on the phone first. Sync is a bonus, not a requirement to use the app.
 - R8.2 Email one-time code login (works inside the home-screen app, unlike magic links).
-- R8.3 Push local changes, pull remote ones; the phone wins (single writer).
-- R8.4 Receipt photos upload to Supabase Storage.
+- R8.3 One shared trip: every email in `trip_members` reads and writes the same records (expenses, checklist, wishlist, done flags). Other emails see nothing (RLS).
+- R8.4 Receipt photos upload to Supabase Storage (shared `trip/` folder, members only).
+- R8.6 Near real time: sync ~1.5 s after each local edit, on a live change from the other phone (Supabase Realtime), when the app comes back to the foreground or online, and every 5 min.
+- R8.7 Conflicts: last write wins per record, by the editing phone's clock, enforced on the server too, so a stale offline edit never overwrites a newer one. New expenses never conflict (unique ids). Deletes are tombstones. Seeded prepaid items carry the oldest timestamp so a real edit always wins.
+- R8.8 Not shared: Ajustes (exchange rates, defaults) and drafts stay per phone.
 - R8.5 Unsynced expenses show a "not synced" badge.
 
 ### R9 Access gate

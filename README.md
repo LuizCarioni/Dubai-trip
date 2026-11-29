@@ -19,8 +19,9 @@ npm run dev     # http://localhost:3000
    `GEMINI_API_KEY` and an `APP_PASSCODE` of your choice. Redeploy. The whole app is locked behind that passcode (use a long one, e.g. 4 random words); each phone unlocks once.
 3. **Supabase** (optional backup + second phone): easiest is Vercel > project > Integrations (or Storage) > Supabase, which creates
    the project and injects `NEXT_PUBLIC_SUPABASE_URL` + `NEXT_PUBLIC_SUPABASE_ANON_KEY` (or `..._PUBLISHABLE_KEY`; both are accepted).
-   Manually: create a free project and add those two vars from Project Settings > API. Then run `supabase/schema.sql` in the
-   SQL Editor and redeploy (the vars are baked in at build time).
+   Manually: create a free project and add those two vars from Project Settings > API. Then edit the two emails at the top of
+   `supabase/schema.sql` (you and your partner), run it in the SQL Editor and redeploy (the vars are baked in at build time).
+   Both people sign in from Ajustes with their own email and see the same trip, live.
    In Supabase > Authentication > Email templates, make sure the "Magic Link" template includes `{{ .Token }}` so the email carries the 6-digit code.
    Free projects pause after ~1 week idle: unpause from the dashboard before the trip.
 4. On each iPhone: open the Vercel URL in Safari > Share > **Add to Home Screen**. Open every tab once on Wi-Fi.
