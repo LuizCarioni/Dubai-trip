@@ -2,7 +2,7 @@ import { GoogleGenAI } from "@google/genai"
 import { NextResponse } from "next/server"
 import { CATEGORIES, CURRENCIES, PAYMENT_METHODS } from "@/lib/types"
 import { AUTH_COOKIE, isAuthed } from "@/lib/auth"
-import { currentFlashModel, forgetModel } from "@/lib/gemini-model"
+import { flashModels, forgetModel } from "@/lib/gemini-model"
 
 function cookieOf(req: Request, name: string) {
   const m = (req.headers.get("cookie") ?? "").match(new RegExp(`(?:^|;\\s*)${name}=([^;]*)`))
@@ -10,7 +10,7 @@ function cookieOf(req: Request, name: string) {
 }
 
 export const runtime = "nodejs"
-export const maxDuration = 30
+export const maxDuration = 60
 
 const schema = {
   type: "object",
@@ -72,24 +72,35 @@ export async function POST(req: Request) {
       config: { responseMimeType: "application/json", responseJsonSchema: schema, temperature: 0 },
     })
 
-  // GEMINI_MODEL (optional) is tried first; if it's missing or retired, use the newest flash model the key can see.
+  // GEMINI_MODEL (optional) is tried first, then the flash models the key can see, newest first.
+  // A busy (5xx/429) or retired (404) model moves on to the next one, so one overloaded model doesn't block the photo.
   const pinned = process.env.GEMINI_MODEL?.trim()
+  let candidates: string[] = pinned ? [pinned] : []
+  try {
+    candidates = [...candidates, ...(await flashModels(key)).filter((m) => m !== pinned)]
+  } catch (e) {
+    console.error("[parse] model list failed", e)
+    if (!candidates.length) return NextResponse.json({ error: friendlyError(e, "lista de modelos") }, { status: 502 })
+  }
+
   let lastError: unknown
-  for (let attempt = 0; attempt < 3; attempt++) {
-    let model = ""
+  let lastModel = ""
+  const started = Date.now()
+  for (const model of candidates.slice(0, 4)) {
+    if (Date.now() - started > 40_000) break // stay inside the function time limit
+    lastModel = model
     try {
-      model = attempt === 0 && pinned ? pinned : await currentFlashModel(key)
       const res = await run(model)
       return NextResponse.json(JSON.parse(res.text ?? "{}"), { headers: { "x-gemini-model": model } })
     } catch (e) {
       lastError = e
-      console.error(`[parse] model=${model || "?"} attempt=${attempt}`, e)
-      if (!isModelGone(e)) break
-      if (model && model !== pinned) forgetModel() // re-list on the next try
-      else if (!pinned) break
+      const code = status(e)
+      console.error(`[parse] model=${model} status=${code ?? "?"} error=${String((e as Error)?.message ?? e).slice(0, 800)}`)
+      if (isModelGone(e)) forgetModel()
+      if (!(isModelGone(e) || code === 429 || (code !== undefined && code >= 500))) break
     }
   }
-  return NextResponse.json({ error: friendlyError(lastError) }, { status: 502 })
+  return NextResponse.json({ error: friendlyError(lastError, lastModel) }, { status: 502 })
 }
 
 function status(e: unknown): number | undefined {
@@ -104,12 +115,14 @@ function isModelGone(e: unknown) {
   return status(e) === 404 || /no longer available|not found for API version|is not supported for generateContent/i.test(msg)
 }
 
-function friendlyError(e: unknown): string {
+function friendlyError(e: unknown, model: string): string {
   const code = status(e)
-  if (code === 429) return "Limite grátis do Gemini atingido. Tente de novo em 1 minuto ou preencha à mão."
-  if (code === 401 || code === 403) return "A chave do Gemini (GEMINI_API_KEY) foi recusada. Confira na Vercel."
-  if (code === 400 && /API key/i.test(String((e as Error)?.message))) return "A chave do Gemini (GEMINI_API_KEY) é inválida. Confira na Vercel."
-  if (isModelGone(e)) return "O Gemini não tem um modelo disponível agora. Preencha à mão."
-  if (code && code >= 500) return "O Gemini está fora do ar agora. Tente de novo em instantes."
-  return "O Gemini não respondeu direito. Preencha à mão ou tente de novo."
+  const msg = String((e as Error)?.message ?? e)
+  const tag = ` (Gemini ${code ?? "erro"}${model ? `, ${model}` : ""})`
+  if (code === 429) return `Limite grátis do Gemini atingido. Tente de novo em 1 minuto ou preencha à mão.${tag}`
+  if (code === 401 || code === 403 || /API key/i.test(msg)) return `A chave do Gemini (GEMINI_API_KEY) foi recusada. Confira na Vercel.${tag}`
+  if (isModelGone(e)) return `Nenhum modelo do Gemini disponível para esta chave agora. Preencha à mão.${tag}`
+  if (code && code >= 500) return `O Gemini está sobrecarregado agora. Tente de novo em instantes.${tag}`
+  if (/JSON/.test(msg)) return `O Gemini respondeu num formato inesperado. Tente de novo.${tag}`
+  return `O Gemini não respondeu direito. Preencha à mão ou tente de novo.${tag}`
 }
