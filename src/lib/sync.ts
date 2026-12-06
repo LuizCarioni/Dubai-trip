@@ -142,8 +142,6 @@ async function doSync(): Promise<SyncResult> {
     }
     await db.meta.put({ key: "lastPull", value: latest })
   })
-  // seeded flag: if remote has data, don't re-seed later on a new phone
-  await db.meta.put({ key: "seeded-v1", value: String(Date.now()) })
   return { pushed: rows.length, pulled }
 }
 

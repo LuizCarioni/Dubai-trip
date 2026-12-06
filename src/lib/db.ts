@@ -57,16 +57,25 @@ export const DEFAULT_SETTINGS: Settings = {
   defaultMethod: "Arq card",
 }
 
-/** Seeds prepaid bookings once. Safe to call on every start. */
+// Seeds that phones running the first version already received under the old "seeded-v1" flag.
+const LEGACY_SEEDS = ["seed-st-gh", "seed-st-bas", "seed-a-burj", "seed-a-hadheerah"]
+
+/** Seeds each prepaid booking once per phone, so seeds added later still arrive. Safe to call on every start. */
 export async function ensureSeeded() {
-  const done = await db.meta.get("seeded-v1")
-  if (done) return
   await db.transaction("rw", db.expenses, db.meta, async () => {
-    const now = Date.now()
+    const legacy = !!(await db.meta.get("seeded-v1"))
     for (const e of SEED_EXPENSES) {
-      if (!(await db.expenses.get(e.id))) await db.expenses.put({ ...e, updatedAt: 1, dirty: 1 }) // oldest possible: any real edit from either phone wins
+      const key = `seed:${e.id}`
+      if (await db.meta.get(key)) continue
+      if (legacy && LEGACY_SEEDS.includes(e.id)) {
+        await db.meta.put({ key, value: "legacy" })
+        continue
+      }
+      // A deleted seed stays as a tombstone, so it is never brought back.
+      // updatedAt 1 = oldest possible: any real edit from either phone wins, and the server ignores it if the row exists.
+      if (!(await db.expenses.get(e.id))) await db.expenses.put({ ...e, updatedAt: 1, dirty: 1 })
+      await db.meta.put({ key, value: String(Date.now()) })
     }
-    await db.meta.put({ key: "seeded-v1", value: String(now) })
   })
 }
 
