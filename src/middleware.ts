@@ -27,5 +27,6 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!unlock|manifest\\.webmanifest|icon-192\\.png|icon-512\\.png|apple-touch-icon\\.png|icon\\.png|favicon\\.ico|robots\\.txt|sw\\.js).*)"],
+  // Exact names only (note the `$`): a bare prefix like `unlock` would also leave `/unlock-anything` ungated.
+  matcher: ["/((?!(?:unlock|manifest\\.webmanifest|icon-192\\.png|icon-512\\.png|apple-touch-icon\\.png|icon\\.png|favicon\\.ico|robots\\.txt|sw\\.js)$).*)"],
 }
