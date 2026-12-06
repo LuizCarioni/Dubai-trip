@@ -177,12 +177,13 @@ export const DAYS: Day[] = [
   },
   {
     date: "2027-02-03",
-    title: "Tarde livre + Global Village",
+    title: "Dubai Frame no pôr do sol + Global Village",
     items: [
       { id: "d6-checkout", time: "12:00", title: "Check-out do Bab Al Shams", bookingId: "ST-BAS", kind: "stay", mappable: false },
       { id: "d6-lunch", time: "13:00", title: "Almoço em casa", place: TRIP.hotel, kind: "meal" },
-      { id: "d6-rest", time: "13:30", title: "Tempo livre: descansar ou piscina do hotel", kind: "free", mappable: false, notes: "Depois da noite no deserto" },
-      { id: "d6-gv", time: "16:30", title: "Global Village + barracas de comida", place: "Global Village Dubai", kind: "activity", notes: "Abre às 16:00 de seg a qui. Chegar de dia, pôr do sol ~18:20. Voltar ~21:00 (Dubai Frame 09:30 no dia seguinte)." },
+      { id: "d6-rest", time: "13:30", title: "Tempo livre: descansar ou piscina do hotel", kind: "free", mappable: false, notes: "Depois da noite no deserto. Táxi para o Dubai Frame às 16:30." },
+      { id: "d6-frame", time: "17:00", title: "Dubai Frame no pôr do sol", place: "Dubai Frame", kind: "activity", notes: "Pôr do sol ~18:05. AED 50 por pessoa; comprar online (pôr do sol é o horário mais cheio). Táxi do hotel ~AED 55-70." },
+      { id: "d6-gv", time: "19:15", title: "Global Village + barracas de comida", place: "Global Village Dubai", kind: "activity", notes: "Táxi do Frame ~AED 40-55. Aberto até meia-noite de seg a qui. Sair ~22:15; fila de táxi na saída pode passar das 23:00." },
     ],
   },
   {
@@ -190,8 +191,7 @@ export const DAYS: Day[] = [
     title: "Dubai antiga",
     notes: "Dia reserva para o Burj se tiver neblina (troca com 30 jan).",
     items: [
-      { id: "d7-frame", time: "09:30", title: "Dubai Frame", place: "Dubai Frame", kind: "activity", notes: "AED 52,50 por pessoa. Ainda não reservado." },
-      { id: "d7-fahidi", time: "11:00", title: "Bairro histórico Al Fahidi", place: "Al Fahidi Historical Neighbourhood", kind: "activity" },
+      { id: "d7-fahidi", time: "10:15", title: "Bairro histórico Al Fahidi", place: "Al Fahidi Historical Neighbourhood", kind: "activity" },
       { id: "d7-lunch", time: "12:30", title: "Almoço levado de casa", kind: "meal", mappable: false },
       { id: "d7-seef", time: "14:00", title: "Al Seef", place: "Al Seef Dubai", kind: "activity" },
       { id: "d7-abra", time: "16:00", title: "Abra pelo Creek + souks", place: "Dubai Old Souk Abra Station", kind: "activity", notes: "AED 2 por pessoa, em dinheiro" },
@@ -214,7 +214,7 @@ export const DAYS: Day[] = [
 export const WISHLIST: WishlistItem[] = [
   // Attractions
   { id: "A-BURJ", kind: "attraction", name: "Burj Khalifa andares 124/125", area: "Downtown", price: "AED 189 por pessoa", bestDay: "2027-01-30", status: "booked" },
-  { id: "A-FRAME", kind: "attraction", name: "Dubai Frame", area: "Zabeel Park", price: "AED 52,50 por pessoa", bestDay: "2027-02-04", status: "want" },
+  { id: "A-FRAME", kind: "attraction", name: "Dubai Frame", area: "Zabeel Park", price: "AED 50 por pessoa", bestDay: "2027-02-03", status: "want", hours: "Todo dia 08:00-21:00", notes: "No pôr do sol (~18:05)" },
   { id: "A-MOSQUE", kind: "attraction", name: "Mesquita Sheikh Zayed", area: "Abu Dhabi", price: "Grátis (precisa reservar horário)", bestDay: "2027-02-01", status: "want", notes: "Código de vestimenta" },
   { id: "A-LOUVRE", kind: "attraction", name: "Louvre Abu Dhabi", area: "Abu Dhabi, Saadiyat", price: "AED 70 por pessoa", bestDay: "2027-02-01", status: "want", hours: "Seg-qui 10:00-18:30" },
   { id: "A-SAFARI", kind: "attraction", name: "Passeio privado no deserto (Bab Al Shams)", area: "Deserto", price: "AED 1.100 para 2", bestDay: "2027-02-02", status: "want", notes: "60 min, horários 08:00-17:00" },
@@ -247,7 +247,7 @@ export const CHECKLIST: ChecklistItem[] = [
   { id: "c-mosque", title: "Reservar horário na Mesquita Sheikh Zayed (1 fev)" },
   { id: "c-louvre", title: "Comprar ingressos do Louvre Abu Dhabi (1 fev)" },
   { id: "c-safari", title: "Reservar o passeio no deserto do Bab Al Shams (2 fev à tarde)" },
-  { id: "c-frame", title: "Comprar ingressos do Dubai Frame (4 fev, 09:30)" },
+  { id: "c-frame", title: "Comprar ingressos do Dubai Frame (3 fev, ~17:00)" },
   { id: "c-view", title: "Decidir sobre o The View at The Palm (31 jan)" },
   { id: "c-dinners", title: "Escolher e reservar os jantares especiais", notes: "Birch precisa de 1-3 semanas" },
   { id: "c-receipt", title: "Pegar o novo comprovante do Grand Heights (quarto não fumante)" },
