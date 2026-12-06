@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react"
 import { Camera, Loader2, Paperclip, Plus, Sparkles, Trash2 } from "lucide-react"
 import { toast } from "sonner"
+import { prepareImage } from "@/lib/image"
 import { Button } from "@/components/ui/button"
 import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from "@/components/ui/drawer"
 import { Textarea } from "@/components/ui/textarea"
@@ -14,17 +15,6 @@ import { dubaiNow, dubaiStamp } from "@/lib/time"
 import { CATEGORY_LABEL, type Expense } from "@/lib/types"
 
 type Stage = "input" | "loading" | "preview"
-
-/** Shrinks a photo to <=1600px JPEG so it uploads fast on roaming data. */
-async function compress(file: Blob): Promise<Blob> {
-  const bmp = await createImageBitmap(file)
-  const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height))
-  const canvas = document.createElement("canvas")
-  canvas.width = Math.round(bmp.width * scale)
-  canvas.height = Math.round(bmp.height * scale)
-  canvas.getContext("2d")!.drawImage(bmp, 0, 0, canvas.width, canvas.height)
-  return new Promise((res, rej) => canvas.toBlob((b) => (b ? res(b) : rej(new Error("compress failed"))), "image/jpeg", 0.8))
-}
 
 function blobToBase64(b: Blob): Promise<string> {
   return new Promise((res, rej) => {
@@ -46,8 +36,18 @@ async function callGemini(payload: { text?: string; image?: Blob }): Promise<Par
       today: dubaiNow().date,
     }),
   })
-  const data = await res.json().catch(() => ({}))
-  if (!res.ok) throw new Error(data.error ?? `HTTP ${res.status}`)
+  const raw = await res.text()
+  let data: { error?: string } = {}
+  try {
+    data = JSON.parse(raw)
+  } catch {}
+  if (!res.ok) {
+    if (data.error) throw new Error(data.error)
+    if (res.status === 413) throw new Error("A foto é grande demais para enviar (limite da Vercel).")
+    if (res.status === 504) throw new Error("O Gemini demorou demais para responder. Tente de novo.")
+    if (res.status === 401) throw new Error("App bloqueado. Abra o app e digite a senha de novo.")
+    throw new Error(`Erro do servidor (HTTP ${res.status}).`)
+  }
   return data as ParsedExpense
 }
 
@@ -181,7 +181,13 @@ export function ExpenseDrawer({
 
   async function onPhoto(file?: File) {
     if (!file) return
-    const blob = await compress(file).catch(() => file)
+    let blob: Blob
+    try {
+      blob = await prepareImage(file)
+    } catch (e) {
+      toast.error((e as Error).message)
+      return
+    }
     setImage(blob)
     if (!online) {
       const id = newId()

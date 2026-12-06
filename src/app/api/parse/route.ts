@@ -56,20 +56,22 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Bad JSON" }, { status: 400 })
   }
   if (!body.text && !body.image) return NextResponse.json({ error: "Envie texto ou imagem" }, { status: 400 })
-  if (body.image && body.image.length > 6_000_000) return NextResponse.json({ error: "Imagem grande demais" }, { status: 413 })
+  if (body.image && body.image.length > 4_200_000) return NextResponse.json({ error: "A foto é grande demais. Tente de novo (o app agora comprime antes de enviar)." }, { status: 413 })
+  const mime = body.mimeType && /^image\/(jpeg|png|webp|heic|heif)$/.test(body.mimeType) ? body.mimeType : "image/jpeg"
 
   const parts: { text?: string; inlineData?: { mimeType: string; data: string } }[] = [
     { text: `${PROMPT}\nToday in Dubai: ${body.today ?? "unknown"}.` },
   ]
   if (body.text) parts.push({ text: `User text: ${body.text}` })
-  if (body.image) parts.push({ inlineData: { mimeType: body.mimeType ?? "image/jpeg", data: body.image } })
+  if (body.image) parts.push({ inlineData: { mimeType: mime, data: body.image } })
 
   const ai = new GoogleGenAI({ apiKey: key })
+  // Per-call timeout so a hung model leaves time to try the next one inside the 60 s function limit.
   const run = (model: string) =>
     ai.models.generateContent({
       model,
       contents: [{ role: "user", parts }],
-      config: { responseMimeType: "application/json", responseJsonSchema: schema, temperature: 0 },
+      config: { responseMimeType: "application/json", responseJsonSchema: schema, temperature: 0, abortSignal: AbortSignal.timeout(20_000) },
     })
 
   // GEMINI_MODEL (optional) is tried first, then the flash models the key can see, newest first.
@@ -87,7 +89,7 @@ export async function POST(req: Request) {
   let lastModel = ""
   const started = Date.now()
   for (const model of candidates.slice(0, 4)) {
-    if (Date.now() - started > 40_000) break // stay inside the function time limit
+    if (Date.now() - started > 35_000) break // stay inside the function time limit
     lastModel = model
     try {
       const res = await run(model)
@@ -97,7 +99,7 @@ export async function POST(req: Request) {
       const code = status(e)
       console.error(`[parse] model=${model} status=${code ?? "?"} error=${String((e as Error)?.message ?? e).slice(0, 800)}`)
       if (isModelGone(e)) forgetModel()
-      if (!(isModelGone(e) || code === 429 || (code !== undefined && code >= 500))) break
+      if (!(isModelGone(e) || isTimeout(e) || code === 429 || (code !== undefined && code >= 500))) break
     }
   }
   return NextResponse.json({ error: friendlyError(lastError, lastModel) }, { status: 502 })
@@ -110,6 +112,11 @@ function status(e: unknown): number | undefined {
   return m ? Number(m[1]) : undefined
 }
 
+function isTimeout(e: unknown) {
+  const n = (e as Error)?.name
+  return n === "AbortError" || n === "TimeoutError" || /aborted|timed? ?out/i.test(String((e as Error)?.message ?? e))
+}
+
 function isModelGone(e: unknown) {
   const msg = String((e as Error)?.message ?? e)
   return status(e) === 404 || /no longer available|not found for API version|is not supported for generateContent/i.test(msg)
@@ -119,6 +126,7 @@ function friendlyError(e: unknown, model: string): string {
   const code = status(e)
   const msg = String((e as Error)?.message ?? e)
   const tag = ` (Gemini ${code ?? "erro"}${model ? `, ${model}` : ""})`
+  if (isTimeout(e)) return `O Gemini demorou demais para responder. Tente de novo.${tag}`
   if (code === 429) return `Limite grátis do Gemini atingido. Tente de novo em 1 minuto ou preencha à mão.${tag}`
   if (code === 401 || code === 403 || /API key/i.test(msg)) return `A chave do Gemini (GEMINI_API_KEY) foi recusada. Confira na Vercel.${tag}`
   if (isModelGone(e)) return `Nenhum modelo do Gemini disponível para esta chave agora. Preencha à mão.${tag}`
