@@ -93,7 +93,7 @@ export default function BookingsPage() {
           )
         })}
         <p className="text-center text-xs text-muted-foreground">
-          Ainda não reservado: passeio no deserto, horário da Mesquita, Louvre, Dubai Frame, Miracle Garden, carro alugado. Veja a lista em Hoje.
+          Ainda não reservado: passeio no deserto, horário da Mesquita, Louvre, Dubai Frame, carro alugado. Veja a lista em Hoje.
         </p>
       </main>
     </>

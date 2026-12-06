@@ -177,12 +177,12 @@ export const DAYS: Day[] = [
   },
   {
     date: "2027-02-03",
-    title: "Flores + Global Village",
+    title: "Tarde livre + Global Village",
     items: [
       { id: "d6-checkout", time: "12:00", title: "Check-out do Bab Al Shams", bookingId: "ST-BAS", kind: "stay", mappable: false },
       { id: "d6-lunch", time: "13:00", title: "Almoço em casa", place: TRIP.hotel, kind: "meal" },
-      { id: "d6-garden", time: "15:00", title: "Dubai Miracle Garden", place: "Dubai Miracle Garden", kind: "activity", notes: "De dia. AED 100 por pessoa. Ainda não reservado." },
-      { id: "d6-gv", time: "18:00", title: "Global Village + barracas de comida", place: "Global Village Dubai", kind: "activity", notes: "Abre às 16:00 de seg a qui" },
+      { id: "d6-rest", time: "13:30", title: "Tempo livre: descansar ou piscina do hotel", kind: "free", mappable: false, notes: "Depois da noite no deserto" },
+      { id: "d6-gv", time: "16:30", title: "Global Village + barracas de comida", place: "Global Village Dubai", kind: "activity", notes: "Abre às 16:00 de seg a qui. Chegar de dia, pôr do sol ~18:20. Voltar ~21:00 (Dubai Frame 09:30 no dia seguinte)." },
     ],
   },
   {
@@ -220,7 +220,6 @@ export const WISHLIST: WishlistItem[] = [
   { id: "A-SAFARI", kind: "attraction", name: "Passeio privado no deserto (Bab Al Shams)", area: "Deserto", price: "AED 1.100 para 2", bestDay: "2027-02-02", status: "want", notes: "60 min, horários 08:00-17:00" },
   { id: "A-HADHEERAH", kind: "attraction", name: "Jantar + show no Al Hadheerah", area: "Bab Al Shams", price: "R$ 1.512,60 para 2", bestDay: "2027-02-02", status: "booked" },
   { id: "A-VIEW", kind: "attraction", name: "The View at The Palm", area: "Palm Jumeirah", price: "AED 100 por pessoa", bestDay: "2027-01-31", status: "want" },
-  { id: "A-GARDEN", kind: "attraction", name: "Dubai Miracle Garden", area: "Al Barsha South", price: "AED 100 por pessoa", bestDay: "2027-02-03", status: "want", hours: "Todo dia 09:00-21:00" },
   { id: "A-GV", kind: "attraction", name: "Global Village", area: "Dubailand", price: "AED 25-30 por pessoa", bestDay: "2027-02-03", status: "want", hours: "Seg-qui a partir das 16:00" },
   { id: "A-AQUARIUM", kind: "attraction", name: "Dubai Aquarium & Underwater Zoo", area: "Dubai Mall", bestDay: "2027-01-30", status: "want" },
   { id: "A-ABRA", kind: "attraction", name: "Abra pelo Dubai Creek", area: "Dubai antiga", price: "AED 2 por pessoa", bestDay: "2027-02-04", status: "want" },
@@ -249,7 +248,6 @@ export const CHECKLIST: ChecklistItem[] = [
   { id: "c-louvre", title: "Comprar ingressos do Louvre Abu Dhabi (1 fev)" },
   { id: "c-safari", title: "Reservar o passeio no deserto do Bab Al Shams (2 fev à tarde)" },
   { id: "c-frame", title: "Comprar ingressos do Dubai Frame (4 fev, 09:30)" },
-  { id: "c-garden", title: "Comprar ingressos do Miracle Garden (3 fev)", notes: "Confirmar a data de fim da temporada" },
   { id: "c-view", title: "Decidir sobre o The View at The Palm (31 jan)" },
   { id: "c-dinners", title: "Escolher e reservar os jantares especiais", notes: "Birch precisa de 1-3 semanas" },
   { id: "c-receipt", title: "Pegar o novo comprovante do Grand Heights (quarto não fumante)" },
