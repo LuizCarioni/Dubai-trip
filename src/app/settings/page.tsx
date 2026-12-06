@@ -272,11 +272,15 @@ export default function SettingsPage() {
           <form
             method="post"
             action="/unlock"
-            onSubmit={async () => {
+            onSubmit={async (e) => {
               // Drop the offline copies so a locked phone doesn't still show the itinerary without internet.
+              // Wait for it before posting: a plain async handler loses the race against the page navigation.
+              e.preventDefault()
+              const form = e.currentTarget
               try {
                 await Promise.all((await caches.keys()).map((k) => caches.delete(k)))
               } catch {}
+              form.submit()
             }}
           >
             <input type="hidden" name="action" value="lock" />

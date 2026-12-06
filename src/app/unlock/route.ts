@@ -56,7 +56,12 @@ export async function POST(req: Request) {
   if (form?.get("action") === "lock") {
     return new Response(null, {
       status: 303,
-      headers: { location: "/unlock", "set-cookie": `${AUTH_COOKIE}=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax${secure ? "; Secure" : ""}` },
+      headers: {
+        location: "/unlock",
+        "set-cookie": `${AUTH_COOKIE}=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax${secure ? "; Secure" : ""}`,
+        // Belt and braces with the cache wipe in Ajustes. Only "cache": "storage" would also erase unsynced expenses.
+        "clear-site-data": '"cache"',
+      },
     })
   }
 
