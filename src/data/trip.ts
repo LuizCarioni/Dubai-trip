@@ -20,6 +20,7 @@ export const BOOKINGS: Booking[] = [
     ref: "7JKZJP",
     start: "2027-01-28T05:25-03:00",
     end: "2027-01-29T11:40+04:00",
+    cost: { amount: 9375.3, currency: "BRL", note: "ida e volta, 2 adultos (R$ 4.687,65 por pessoa)" },
     paid: "paid",
     details: [
       "LATAM FLN 05:25 → GRU 06:55 (28 jan, horário de Brasília)",
@@ -258,8 +259,9 @@ export const CHECKLIST: ChecklistItem[] = [
   { id: "c-cash", title: "Ter um pouco de dinheiro em AED (abra, souks, gorjetas)" },
 ]
 
-/** Prepaid bookings, seeded once into the expense table as "before trip". */
+/** Prepaid bookings, seeded into the expense table as "before trip". Each id is seeded once per phone; new ids added later reach phones that already have the app. */
 export const SEED_EXPENSES: Omit<Expense, "updatedAt">[] = [
+  { id: "seed-fl-qatar", at: "2026-11-20T12:00", amount: 9375.3, currency: "BRL", category: "Transportation", method: "BR credit card", note: "Passagens Qatar 7JKZJP, 2 adultos (R$ 4.687,65 cada)", phase: "before", source: "seed", bookingId: "FL-OUT" },
   { id: "seed-st-gh", at: "2026-11-22T12:00", amount: 4285.37, currency: "BRL", category: "Lodging", method: "BR credit card", note: "Grand Heights, 7 noites (pré-pago)", phase: "before", source: "seed", bookingId: "ST-GH" },
   { id: "seed-st-bas", at: "2026-11-21T12:00", amount: 3704.87, currency: "BRL", category: "Lodging", method: "BR credit card", note: "Bab Al Shams, 1 noite (pré-pago)", phase: "before", source: "seed", bookingId: "ST-BAS" },
   { id: "seed-a-burj", at: "2026-11-22T12:00", amount: 378, currency: "AED", category: "Activities", method: "BR credit card", note: "Ingressos Burj Khalifa x2 (conferir cartão)", phase: "before", source: "seed", bookingId: "A-BURJ" },
