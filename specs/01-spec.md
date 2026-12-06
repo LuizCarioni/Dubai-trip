@@ -43,6 +43,7 @@ This file turns it into testable requirements. Code follows this file; if they d
 ### R4 Expense capture
 - R4.1 One "+" button opens a drawer with a text box and a photo button.
 - R4.2 Typed text: parsed by Gemini when online; by the local parser when offline or if Gemini fails.
+- R4.2.1 Photos (HEIC, large JPEG, PNG screenshots) are converted on the phone to a JPEG under 2.5 MB before upload (Vercel body limit 4.5 MB). Unreadable images and server errors (413, 504, non-JSON) show a short pt-BR message.
 - R4.3 Photo (receipt or Arq screenshot): parsed by Gemini. Offline: saved as a draft to parse later.
 - R4.4 Every parse ends in an editable preview. Nothing saves without confirmation.
 - R4.5 Arq screenshot for a purchase already logged: preview offers to attach the charged amount to that expense.
