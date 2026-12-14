@@ -26,6 +26,10 @@ describe("trip data", () => {
     expect(burj.start).toBe("2027-01-30T14:00")
     expect(BOOKINGS.find((b) => b.id === "ST-BAS")!.start.slice(0, 10)).toBe("2027-02-02")
     expect(DAYS[4].items.some((i) => /deserto/i.test(i.title))).toBe(true)
+    const frame = BOOKINGS.find((b) => b.id === "A-FRAME")!
+    expect(frame.ref).toBe("1MX9K1B5")
+    expect(frame.start.slice(0, 10)).toBe("2027-02-03")
+    expect(DAYS.find((d) => d.date === "2027-02-03")!.items.some((i) => i.bookingId === "A-FRAME")).toBe(true)
   })
   it("seeded expenses are before-trip", () => expect(SEED_EXPENSES.every((e) => e.phase === "before")).toBe(true))
   it("about 40 phrases in 5 categories", () => {

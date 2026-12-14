@@ -18,3 +18,4 @@
 - [x] T16 PWA manifest, icons, service worker (R1.1, R1.3)
 - [ ] T17 Deploy to Vercel + Supabase project + Gemini key (needs Luiz's accounts)
 - [ ] T18 Test on both iPhones; open the app a few days before the flight
+- [x] T19 Dubai Frame tickets (PNR 1MX9K1B5, 3 fev) in Bookings, linked to the Feb 3 plan item; no prepaid seed since the price is not on the ticket (R6, R3.7)
