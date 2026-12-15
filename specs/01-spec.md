@@ -36,7 +36,7 @@ This file turns it into testable requirements. Code follows this file; if they d
 - R3.4 Add, edit, delete an expense. View its receipt photo.
 - R3.5 Conversion uses Settings FX rates (defaults 1 USD = 3.6725 AED, 1 USD = 5.90 BRL).
 - R3.6 If an expense has a charged amount (e.g. USD from the Arq screenshot), totals use it instead of the converted price.
-- R3.7 Prepaid bookings are seeded once as "before trip" expenses and can be edited or deleted.
+- R3.7 Prepaid bookings are seeded once as "before trip" expenses and can be edited or deleted. When a booking is cancelled, its seed is retired: phones turn the seeded row into a tombstone if it still holds the original charge, so sync removes it from the shared trip.
 - R3.8 CSV export of all expenses.
 - R3.9 Exchange rates update automatically every hour when online (/api/rates: AwesomeAPI USD-BRL intraday, ExchangeRate-API and Frankfurter as fallbacks; AED stays at the 3.6725 peg). "Salvar manual" switches to manual rates; "Voltar ao automático" switches back. Each expense freezes the rates at save time, so past totals do not move.
 
