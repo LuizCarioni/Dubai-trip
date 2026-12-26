@@ -1,6 +1,6 @@
 // Trip data. Curated from /mnt/project-files/dubai/trip.json (Nov 21, 2026)
 // plus changes Luiz confirmed later (Nov 22 day swap, Burj booking, Bab Al Shams Feb 2-3,
-// safari on the Bab Al Shams check-in day, Dubai Frame tickets for Feb 3, rental car Feb 1-4). All times are Dubai time (UTC+4).
+// safari on the Bab Al Shams check-in day, Dubai Frame tickets for Feb 3, rental car Feb 1-4, to be booked Jan 4). All times are Dubai time (UTC+4).
 import type { Booking, ChecklistItem, Day, Expense, WishlistItem } from "@/lib/types"
 
 export const TRIP = {
@@ -136,13 +136,13 @@ export const BOOKINGS: Booking[] = [
   {
     id: "T-CAR",
     type: "other",
-    name: "Carro alugado: BMW 330",
+    name: "Carro alugado: BMW 330 (ainda não reservado)",
     provider: "Octane",
     start: "2027-02-01T09:00",
     end: "2027-02-04T09:00",
     cost: { amount: 1358.7, currency: "AED", note: "Cotação de 15 dez com IVA, Octane Shield e opção sem depósito" },
-    paid: "unknown",
-    payNote: "Falta o código da reserva e confirmar o pagamento",
+    paid: "pay_later",
+    payNote: "Luiz vai reservar em 4 jan; o preço pode mudar até lá",
     address: "Octane Rent a Car, Al Quoz, Dubai",
     details: [
       "Retirar e devolver no escritório de Al Quoz",
@@ -282,7 +282,7 @@ export const WISHLIST: WishlistItem[] = [
 
 export const CHECKLIST: ChecklistItem[] = [
   { id: "c-pid", title: "Tirar a Permissão Internacional para Dirigir (PID)", due: "dezembro" },
-  { id: "c-car-ref", title: "Guardar o código da reserva do carro (Octane, 1 a 4 fev)" },
+  { id: "c-car", title: "Reservar o carro alugado (Octane, 1 a 4 fev)", due: "4 jan" },
   { id: "c-mosque", title: "Reservar horário na Mesquita Sheikh Zayed (1 fev)" },
   { id: "c-louvre", title: "Comprar ingressos do Louvre Abu Dhabi (1 fev)" },
   { id: "c-safari", title: "Reservar o passeio no deserto do Bab Al Shams (2 fev à tarde)" },
