@@ -79,8 +79,10 @@ Payment methods: Arq card (USD), AED cash, Brazilian credit card.
 - R8.8 Not shared: Ajustes (exchange rates, defaults) and drafts stay per phone.
 - R8.5 Unsynced expenses show a "not synced" badge.
 
+- R8.9 Keep awake: Supabase pauses free projects with too little database activity over 7 days. Four daily Vercel crons (Hobby allows each cron once a day) call /api/keep-awake, which reads the database 3 times. Failures return 502 and log `[keep-awake]`.
+
 ### R9 Access gate
-- R9.1 Nothing is served without unlocking: pages, JS chunks (they contain the itinerary and booking refs), RSC payloads and /api all require the `dt_auth` cookie. Only the lock screen, manifest, icons, robots.txt and sw.js are public.
+- R9.1 Nothing is served without unlocking: pages, JS chunks (they contain the itinerary and booking refs), RSC payloads and /api all require the `dt_auth` cookie. Only the lock screen, manifest, icons, robots.txt, sw.js and /api/keep-awake are public. The last one takes no input, returns no trip data, and requires CRON_SECRET when that is set.
 - R9.2 Unlock = APP_PASSCODE typed on a server-rendered /unlock page; the server sets an httpOnly, Secure, SameSite=Lax cookie holding HMAC(APP_PASSCODE), valid 180 days. Changing APP_PASSCODE logs out every device.
 - R9.3 Wrong attempts: 1 s delay and 5 failures per IP per 15 min (best effort, per server instance).
 - R9.4 Fails closed in production if APP_PASSCODE is missing.

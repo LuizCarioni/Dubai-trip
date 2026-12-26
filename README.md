@@ -23,7 +23,9 @@ npm run dev     # http://localhost:3000
    `supabase/schema.sql` (you and your partner), run it in the SQL Editor and redeploy (the vars are baked in at build time).
    Both people sign in from Ajustes with their own email and see the same trip, live.
    In Supabase > Authentication > Sign In / Providers > Email, turn **off** "Confirm email" (login is email + password; no emails are sent).
-   Free projects pause after ~1 week idle: unpause from the dashboard before the trip.
+   Free projects pause after ~1 week with little activity. The Vercel crons in `vercel.json` read the database four times a day to avoid that
+   (check them in Vercel > Observability > Schedules > Cron Jobs). Supabase doesn't guarantee it: if it emails a pause warning, open the project in its dashboard.
+   Optional: set `CRON_SECRET` (16+ random letters and numbers) in Vercel so only its crons can call `/api/keep-awake`.
 4. On each iPhone: open the Vercel URL in Safari > Share > **Add to Home Screen**. Open every tab once on Wi-Fi.
 
 Without Gemini the app still works (typed expenses use the built-in parser; photos can't be read).

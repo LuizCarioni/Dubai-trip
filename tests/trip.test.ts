@@ -34,6 +34,8 @@ describe("trip data", () => {
     const dinner = BOOKINGS.find((b) => b.id === "A-HADHEERAH")!
     expect(dinner.ref).toBe("6PNNGUECX8XY")
     expect(dinner.start).toBe("2027-02-02T19:00")
+    const car = BOOKINGS.find((b) => b.id === "T-CAR")!
+    expect([car.start, car.end]).toEqual(["2027-02-01T09:00", "2027-02-04T09:00"])
   })
   it("seeded expenses are before-trip", () => expect(SEED_EXPENSES.every((e) => e.phase === "before")).toBe(true))
   it("about 40 phrases in 5 categories", () => {

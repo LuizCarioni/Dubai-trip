@@ -19,6 +19,7 @@
 | `src/lib/db.ts` | Dexie schema, seeding, settings | R1.3, R3 |
 | `src/lib/sync.ts` + `supabase.ts` | auth + sync | R8 |
 | `src/app/api/parse/route.ts` | Gemini endpoint | R4.2-R4.5, R4.8 |
+| `src/app/api/keep-awake/route.ts` + `vercel.json` | daily database pings | R8.9 |
 | `src/components/add-expense.tsx` | capture drawer + preview | R4 |
 
 ## Phases (each usable on its own)
@@ -35,3 +36,4 @@
 | `APP_PASSCODE` | Vercel, **required** | unlocks the whole app (src/middleware.ts + src/app/unlock/route.ts) |
 | `NEXT_PUBLIC_SUPABASE_URL` | Vercel | sync |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Vercel | sync |
+| `CRON_SECRET` | Vercel, optional | limits /api/keep-awake to Vercel's crons |

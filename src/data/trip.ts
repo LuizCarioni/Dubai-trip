@@ -1,6 +1,6 @@
 // Trip data. Curated from /mnt/project-files/dubai/trip.json (Nov 21, 2026)
 // plus changes Luiz confirmed later (Nov 22 day swap, Burj booking, Bab Al Shams Feb 2-3,
-// safari on the Bab Al Shams check-in day, Dubai Frame tickets for Feb 3). All times are Dubai time (UTC+4).
+// safari on the Bab Al Shams check-in day, Dubai Frame tickets for Feb 3, rental car Feb 1-4). All times are Dubai time (UTC+4).
 import type { Booking, ChecklistItem, Day, Expense, WishlistItem } from "@/lib/types"
 
 export const TRIP = {
@@ -133,6 +133,26 @@ export const BOOKINGS: Booking[] = [
       "Entrada pelo Zabeel Park Gate 4; mostrar os QR codes do PDF/e-mail da Marieli",
     ],
   },
+  {
+    id: "T-CAR",
+    type: "other",
+    name: "Carro alugado: BMW 330",
+    provider: "Octane",
+    start: "2027-02-01T09:00",
+    end: "2027-02-04T09:00",
+    cost: { amount: 1358.7, currency: "AED", note: "Cotação de 15 dez com IVA, Octane Shield e opção sem depósito" },
+    paid: "unknown",
+    payNote: "Falta o código da reserva e confirmar o pagamento",
+    address: "Octane Rent a Car, Al Quoz, Dubai",
+    details: [
+      "Retirar e devolver no escritório de Al Quoz",
+      "Levar passaporte, CNH e PID",
+      "Shield: franquia zero, cobre pneus, rodas e vidros (vidro exige boletim da polícia)",
+      "250 km por dia (750 no total); km extra AED 13 + IVA",
+      "Devolver com o mesmo nível de combustível (Super 98)",
+      "Salik AED 7,50 por passagem; multas + 10% (mínimo AED 50)",
+    ],
+  },
 ]
 
 export const DAYS: Day[] = [
@@ -176,10 +196,10 @@ export const DAYS: Day[] = [
     title: "Abu Dhabi: Mesquita + Louvre",
     notes: "Luiz dirige (precisa de CNH + PID). Primeiro a Mesquita, depois o Louvre.",
     items: [
-      { id: "d4-car", time: "08:00", title: "Retirar o carro alugado", kind: "move", notes: "Aluguel sendo fechado pelo Luiz", mappable: false },
-      { id: "d4-mosque", time: "10:00", title: "Mesquita Sheikh Zayed", place: "Sheikh Zayed Grand Mosque, Abu Dhabi", kind: "activity", notes: "Grátis, mas reserve horário online. Roupa: manga longa, calça/saia longa, mulheres cobrem o cabelo." },
-      { id: "d4-lunch", time: "12:30", title: "Almoço levado (no carro)", kind: "meal", mappable: false },
-      { id: "d4-louvre", time: "13:30", title: "Louvre Abu Dhabi", place: "Louvre Abu Dhabi", kind: "activity", notes: "AED 70 por pessoa, aberto até 18:30" },
+      { id: "d4-car", time: "09:00", title: "Retirar o carro alugado (Octane)", place: "Octane Rent a Car, Al Quoz, Dubai", bookingId: "T-CAR", kind: "move", notes: "Táxi do hotel ~AED 25. Levar passaporte, CNH e PID." },
+      { id: "d4-mosque", time: "11:00", title: "Mesquita Sheikh Zayed", place: "Sheikh Zayed Grand Mosque, Abu Dhabi", kind: "activity", notes: "Grátis, mas reserve horário online. Roupa: manga longa, calça/saia longa, mulheres cobrem o cabelo." },
+      { id: "d4-lunch", time: "13:00", title: "Almoço levado (no carro)", kind: "meal", mappable: false },
+      { id: "d4-louvre", time: "14:00", title: "Louvre Abu Dhabi", place: "Louvre Abu Dhabi", kind: "activity", notes: "AED 70 por pessoa, aberto até 18:30" },
       { id: "d4-dinner", time: "19:00", title: "Jantar em Abu Dhabi e volta de carro", kind: "meal", mappable: false },
     ],
   },
@@ -199,9 +219,9 @@ export const DAYS: Day[] = [
     items: [
       { id: "d6-checkout", time: "12:00", title: "Check-out do Bab Al Shams", bookingId: "ST-BAS", kind: "stay", mappable: false },
       { id: "d6-lunch", time: "13:00", title: "Almoço em casa", place: TRIP.hotel, kind: "meal" },
-      { id: "d6-rest", time: "13:30", title: "Tempo livre: descansar ou piscina do hotel", kind: "free", mappable: false, notes: "Depois da noite no deserto. Táxi para o Dubai Frame às 16:30." },
-      { id: "d6-frame", time: "17:00", title: "Dubai Frame no pôr do sol", place: "Dubai Frame, Zabeel Park Gate 4", bookingId: "A-FRAME", kind: "activity", notes: "Ingressos comprados (vale o dia todo, 08:00-21:00). Pôr do sol ~18:05; entrar pelo Gate 4. Táxi do hotel ~AED 55-70." },
-      { id: "d6-gv", time: "19:15", title: "Global Village + barracas de comida", place: "Global Village Dubai", kind: "activity", notes: "Táxi do Frame ~AED 40-55. Aberto até meia-noite de seg a qui. Sair ~22:15; fila de táxi na saída pode passar das 23:00." },
+      { id: "d6-rest", time: "13:30", title: "Tempo livre: descansar ou piscina do hotel", kind: "free", mappable: false, notes: "Depois da noite no deserto. Sair de carro para o Dubai Frame às 16:30." },
+      { id: "d6-frame", time: "17:00", title: "Dubai Frame no pôr do sol", place: "Dubai Frame, Zabeel Park Gate 4", bookingId: "A-FRAME", kind: "activity", notes: "Ingressos comprados (vale o dia todo, 08:00-21:00). Pôr do sol ~18:05; entrar pelo Gate 4. Ir com o carro alugado." },
+      { id: "d6-gv", time: "19:15", title: "Global Village + barracas de comida", place: "Global Village Dubai", kind: "activity", notes: "Ir com o carro alugado. Aberto até meia-noite de seg a qui. Sair ~22:15." },
     ],
   },
   {
@@ -209,6 +229,7 @@ export const DAYS: Day[] = [
     title: "Dubai antiga",
     notes: "Dia reserva para o Burj se tiver neblina (troca com 30 jan).",
     items: [
+      { id: "d7-car", time: "09:00", title: "Devolver o carro alugado (Octane)", place: "Octane Rent a Car, Al Quoz, Dubai", bookingId: "T-CAR", kind: "move", notes: "Abastecer antes. Depois, táxi até Al Fahidi ~AED 35-45." },
       { id: "d7-fahidi", time: "10:15", title: "Bairro histórico Al Fahidi", place: "Al Fahidi Historical Neighbourhood", kind: "activity" },
       { id: "d7-lunch", time: "12:30", title: "Almoço levado de casa", kind: "meal", mappable: false },
       { id: "d7-seef", time: "14:00", title: "Al Seef", place: "Al Seef Dubai", kind: "activity" },
@@ -261,7 +282,7 @@ export const WISHLIST: WishlistItem[] = [
 
 export const CHECKLIST: ChecklistItem[] = [
   { id: "c-pid", title: "Tirar a Permissão Internacional para Dirigir (PID)", due: "dezembro" },
-  { id: "c-car", title: "Reservar o carro alugado para 1 fev" },
+  { id: "c-car-ref", title: "Guardar o código da reserva do carro (Octane, 1 a 4 fev)" },
   { id: "c-mosque", title: "Reservar horário na Mesquita Sheikh Zayed (1 fev)" },
   { id: "c-louvre", title: "Comprar ingressos do Louvre Abu Dhabi (1 fev)" },
   { id: "c-safari", title: "Reservar o passeio no deserto do Bab Al Shams (2 fev à tarde)" },

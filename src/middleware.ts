@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server"
 import { AUTH_COOKIE, isAuthed } from "@/lib/auth"
 
 // Everything (pages, JS chunks with the itinerary, RSC payloads, /api) needs the unlock cookie.
-// Only the unlock screen and the non-sensitive PWA shell files are public.
+// Only the unlock screen, the non-sensitive PWA shell files and the keep-awake cron (returns no data) are public.
 export async function middleware(req: NextRequest) {
   const ok = await isAuthed(req.cookies.get(AUTH_COOKIE)?.value)
   if (ok) return NextResponse.next()
@@ -28,5 +28,5 @@ export async function middleware(req: NextRequest) {
 
 export const config = {
   // Exact names only (note the `$`): a bare prefix like `unlock` would also leave `/unlock-anything` ungated.
-  matcher: ["/((?!(?:unlock|manifest\\.webmanifest|icon-192\\.png|icon-512\\.png|apple-touch-icon\\.png|icon\\.png|favicon\\.ico|robots\\.txt|sw\\.js)$).*)"],
+  matcher: ["/((?!(?:unlock|manifest\\.webmanifest|icon-192\\.png|icon-512\\.png|apple-touch-icon\\.png|icon\\.png|favicon\\.ico|robots\\.txt|sw\\.js|api/keep-awake)$).*)"],
 }
