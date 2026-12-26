@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { BOOKINGS, DAYS, SEED_EXPENSES, WISHLIST } from "@/data/trip"
+import { BOOKINGS, DAYS, RETIRED_SEEDS, SEED_EXPENSES, WISHLIST, shouldRetire } from "@/data/trip"
 import { PHRASES } from "@/data/phrases"
 
 describe("trip data", () => {
@@ -30,10 +30,25 @@ describe("trip data", () => {
     expect(frame.ref).toBe("1MX9K1B5")
     expect(frame.start.slice(0, 10)).toBe("2027-02-03")
     expect(DAYS.find((d) => d.date === "2027-02-03")!.items.some((i) => i.bookingId === "A-FRAME")).toBe(true)
+    expect(SEED_EXPENSES.find((e) => e.id === "seed-a-frame")).toMatchObject({ amount: 105, currency: "AED", bookingId: "A-FRAME" })
+    const dinner = BOOKINGS.find((b) => b.id === "A-HADHEERAH")!
+    expect(dinner.ref).toBe("6PNNGUECX8XY")
+    expect(dinner.start).toBe("2027-02-02T19:00")
   })
   it("seeded expenses are before-trip", () => expect(SEED_EXPENSES.every((e) => e.phase === "before")).toBe(true))
   it("about 40 phrases in 5 categories", () => {
     expect(PHRASES.length).toBeGreaterThanOrEqual(38)
     expect(new Set(PHRASES.map((p) => p.category)).size).toBe(5)
+  })
+  it("retired seeds are not seeded again", () => {
+    const seeded = new Set(SEED_EXPENSES.map((e) => e.id))
+    for (const r of RETIRED_SEEDS) expect(seeded.has(r.id), r.id).toBe(false)
+  })
+  it("retires the cancelled GetYourGuide charge only while it is unchanged", () => {
+    const gyg = { id: "seed-a-hadheerah", amount: 1512.6, currency: "BRL" as const }
+    expect(shouldRetire(gyg)).toBe(true)
+    expect(shouldRetire({ ...gyg, deleted: 1 })).toBe(false)
+    expect(shouldRetire({ ...gyg, amount: 900 })).toBe(false)
+    expect(shouldRetire({ ...gyg, id: "seed-a-burj" })).toBe(false)
   })
 })

@@ -1,6 +1,6 @@
 "use client"
 import Dexie, { type EntityTable } from "dexie"
-import { SEED_EXPENSES } from "@/data/trip"
+import { RETIRED_SEEDS, SEED_EXPENSES, shouldRetire } from "@/data/trip"
 import { DEFAULT_RATES } from "./money"
 import type { Draft, Expense, Settings, WishStatus } from "./types"
 
@@ -75,6 +75,12 @@ export async function ensureSeeded() {
       // updatedAt 1 = oldest possible: any real edit from either phone wins, and the server ignores it if the row exists.
       if (!(await db.expenses.get(e.id))) await db.expenses.put({ ...e, updatedAt: 1, dirty: 1 })
       await db.meta.put({ key, value: String(Date.now()) })
+    }
+    // Cancelled bookings: delete their seed if it is still the original charge. Checked on every
+    // start, so a row that only arrives later through sync is removed on the next start.
+    for (const r of RETIRED_SEEDS) {
+      const e = await db.expenses.get(r.id)
+      if (e && shouldRetire(e)) await db.expenses.put({ ...e, deleted: 1, updatedAt: Date.now(), dirty: 1 })
     }
   })
 }

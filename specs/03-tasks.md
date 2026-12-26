@@ -19,3 +19,4 @@
 - [ ] T17 Deploy to Vercel + Supabase project + Gemini key (needs Luiz's accounts)
 - [ ] T18 Test on both iPhones; open the app a few days before the flight
 - [x] T19 Dubai Frame tickets (PNR 1MX9K1B5, 3 fev) in Bookings, linked to the Feb 3 plan item; no prepaid seed since the price is not on the ticket (R6, R3.7)
+- [x] T20 Dubai Frame paid AED 105 (seed-a-frame). Al Hadheerah GetYourGuide booking cancelled: booking now the direct Bab Al Shams one (6PNNGUECX8XY, price TBD); its seed is retired and phones tombstone it so sync removes it (R3.7, R6)

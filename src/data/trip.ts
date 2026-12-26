@@ -104,17 +104,17 @@ export const BOOKINGS: Booking[] = [
     id: "A-HADHEERAH",
     type: "dinner",
     name: "Al Hadheerah: jantar no deserto + show",
-    provider: "GetYourGuide",
-    ref: "GYGLMRLAN3MZ",
+    provider: "Bab Al Shams (reserva direta)",
+    ref: "6PNNGUECX8XY",
     start: "2027-02-02T19:00",
-    end: "2027-02-02T23:55",
-    cost: { amount: 1512.6, currency: "BRL" },
-    paid: "pay_later",
-    payNote: "Cobrança automática em 30 jan",
-    cancelDeadline: "2027-02-01T19:00",
-    cancelNote: "Grátis até 1 fev 19:00",
+    paid: "unknown",
+    payNote: "Valor e forma de pagamento a confirmar (pré-pago ou no local?)",
     address: "Al Hadheerah, Bab Al Shams Desert Resort, Dubai",
-    details: ["Entrada, bufê com refrigerantes, show ao vivo", "Traje esporte fino; ao ar livre, leve um casaco leve"],
+    details: [
+      "2 adultos",
+      "Reserva do GetYourGuide (GYGLMRLAN3MZ) cancelada: não haverá cobrança em 30 jan",
+      "Traje esporte fino; ao ar livre, leve um casaco leve",
+    ],
   },
   {
     id: "A-FRAME",
@@ -123,7 +123,7 @@ export const BOOKINGS: Booking[] = [
     provider: "dubaiframe.ae (reservado pela Marieli em 13 dez)",
     ref: "1MX9K1B5",
     start: "2027-02-03T17:00",
-    cost: { amount: 100, currency: "AED", note: "Estimativa: preço oficial AED 50 por pessoa; o ingresso não mostra o valor" },
+    cost: { amount: 105, currency: "AED", note: "Total para 2" },
     paid: "paid",
     cancelNote: "Não reembolsável, não troca de data",
     address: "Dubai Frame, Zabeel Park Gate 4, Dubai",
@@ -232,11 +232,11 @@ export const DAYS: Day[] = [
 export const WISHLIST: WishlistItem[] = [
   // Attractions
   { id: "A-BURJ", kind: "attraction", name: "Burj Khalifa andares 124/125", area: "Downtown", price: "AED 189 por pessoa", bestDay: "2027-01-30", status: "booked" },
-  { id: "A-FRAME", kind: "attraction", name: "Dubai Frame", area: "Zabeel Park", price: "AED 50 por pessoa", bestDay: "2027-02-03", status: "booked", hours: "Todo dia 08:00-21:00", notes: "No pôr do sol (~18:05)" },
+  { id: "A-FRAME", kind: "attraction", name: "Dubai Frame", area: "Zabeel Park", price: "AED 105 para 2 (pago)", bestDay: "2027-02-03", status: "booked", hours: "Todo dia 08:00-21:00", notes: "No pôr do sol (~18:05)" },
   { id: "A-MOSQUE", kind: "attraction", name: "Mesquita Sheikh Zayed", area: "Abu Dhabi", price: "Grátis (precisa reservar horário)", bestDay: "2027-02-01", status: "want", notes: "Código de vestimenta" },
   { id: "A-LOUVRE", kind: "attraction", name: "Louvre Abu Dhabi", area: "Abu Dhabi, Saadiyat", price: "AED 70 por pessoa", bestDay: "2027-02-01", status: "want", hours: "Seg-qui 10:00-18:30" },
   { id: "A-SAFARI", kind: "attraction", name: "Passeio privado no deserto (Bab Al Shams)", area: "Deserto", price: "AED 1.100 para 2", bestDay: "2027-02-02", status: "want", notes: "60 min, horários 08:00-17:00" },
-  { id: "A-HADHEERAH", kind: "attraction", name: "Jantar + show no Al Hadheerah", area: "Bab Al Shams", price: "R$ 1.512,60 para 2", bestDay: "2027-02-02", status: "booked" },
+  { id: "A-HADHEERAH", kind: "attraction", name: "Jantar + show no Al Hadheerah", area: "Bab Al Shams", price: "Valor a confirmar (reserva direta)", bestDay: "2027-02-02", status: "booked" },
   { id: "A-VIEW", kind: "attraction", name: "The View at The Palm", area: "Palm Jumeirah", price: "AED 100 por pessoa", bestDay: "2027-01-31", status: "want" },
   { id: "A-GV", kind: "attraction", name: "Global Village", area: "Dubailand", price: "AED 25-30 por pessoa", bestDay: "2027-02-03", status: "want", hours: "Seg-qui a partir das 16:00" },
   { id: "A-AQUARIUM", kind: "attraction", name: "Dubai Aquarium & Underwater Zoo", area: "Dubai Mall", bestDay: "2027-01-30", status: "want" },
@@ -281,8 +281,22 @@ export const SEED_EXPENSES: Omit<Expense, "updatedAt">[] = [
   { id: "seed-st-gh", at: "2026-11-22T12:00", amount: 4285.37, currency: "BRL", category: "Lodging", method: "BR credit card", note: "Grand Heights, 7 noites (pré-pago)", phase: "before", source: "seed", bookingId: "ST-GH" },
   { id: "seed-st-bas", at: "2026-11-21T12:00", amount: 3704.87, currency: "BRL", category: "Lodging", method: "BR credit card", note: "Bab Al Shams, 1 noite (pré-pago)", phase: "before", source: "seed", bookingId: "ST-BAS" },
   { id: "seed-a-burj", at: "2026-11-22T12:00", amount: 378, currency: "AED", category: "Activities", method: "BR credit card", note: "Ingressos Burj Khalifa x2 (conferir cartão)", phase: "before", source: "seed", bookingId: "A-BURJ" },
-  { id: "seed-a-hadheerah", at: "2027-01-30T09:00", amount: 1512.6, currency: "BRL", category: "Activities", method: "BR credit card", note: "Jantar + show Al Hadheerah (cobrado em 30 jan)", phase: "before", source: "seed", bookingId: "A-HADHEERAH" },
+  { id: "seed-a-frame", at: "2026-12-13T12:00", amount: 105, currency: "AED", category: "Activities", method: "BR credit card", note: "Ingressos Dubai Frame x2 (conferir cartão)", phase: "before", source: "seed", bookingId: "A-FRAME" },
 ]
+
+/**
+ * Seeds for bookings that were later cancelled. Phones that already have one of these rows,
+ * still unchanged, turn it into a tombstone so sync removes it from the shared trip too.
+ */
+export const RETIRED_SEEDS: { id: string; amount: number; currency: Expense["currency"]; reason: string }[] = [
+  { id: "seed-a-hadheerah", amount: 1512.6, currency: "BRL", reason: "GetYourGuide GYGLMRLAN3MZ cancelado em 15 dez; jantar agora é reserva direta" },
+]
+
+/** True when a stored expense is a retired seed that still holds the original charge and is not deleted yet. */
+export function shouldRetire(e: Pick<Expense, "id" | "amount" | "currency" | "deleted">) {
+  const r = RETIRED_SEEDS.find((x) => x.id === e.id)
+  return !!r && !e.deleted && e.amount === r.amount && e.currency === r.currency
+}
 
 export function dayByDate(date: string) {
   return DAYS.find((d) => d.date === date)
