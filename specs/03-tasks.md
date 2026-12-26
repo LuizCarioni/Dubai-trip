@@ -22,3 +22,4 @@
 - [x] T20 Dubai Frame paid AED 105 (seed-a-frame). Al Hadheerah GetYourGuide booking cancelled: booking now the direct Bab Al Shams one (6PNNGUECX8XY, price TBD); its seed is retired and phones tombstone it so sync removes it (R3.7, R6)
 - [x] T21 Keep the free Supabase project awake with daily Vercel crons (R8.9)
 - [x] T22 Rental car (Octane, 1-4 fev) in Bookings and in the Feb 1, 3 and 4 plans; shown as a quote, not booked until Jan 4, so no prepaid seed (R6, R2)
+- [x] T23 Grand Heights booking 72081595349179, Al Hadheerah price (pay on arrival, no prepaid seed), Dubai Frame paid with Arq; old seeds retired and replaced (R3.7, R6)
