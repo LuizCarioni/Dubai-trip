@@ -49,18 +49,17 @@ export const BOOKINGS: Booking[] = [
     type: "stay",
     name: "Grand Heights Hotel Apartments",
     provider: "Hoteis.com",
-    ref: "72081443108365",
+    ref: "72081595349179",
     start: "2027-01-29T14:00",
     end: "2027-02-05T12:00",
-    cost: { amount: 4398.58, currency: "BRL", note: "R$ 4.285,37 pagos + R$ 113,21 (≈ AED 70) no hotel" },
+    cost: { amount: 3691.72, currency: "BRL", note: "R$ 3.583,83 pagos + R$ 107,89 (≈ AED 67) no hotel" },
     paid: "paid",
-    payNote: "Pagar ≈ AED 70 no hotel",
-    cancelDeadline: "2027-01-28T18:00",
-    cancelNote: "Grátis até 28 jan 18:00; depois cobra a 1ª diária + taxas",
+    payNote: "Pagar R$ 107,89 (≈ AED 67) de taxa local no hotel",
+    cancelNote: "O recibo não mostra as regras; conferir na Hoteis.com",
     address: "Grand Heights Hotel Apartments, Barsha Heights, Dubai",
     details: [
-      "Classic Studio, 2 hóspedes, 7 noites, café da manhã incluso",
-      "Quarto trocado para não fumante (novo comprovante pendente)",
+      "Classic Studio, 7 noites, café da manhã incluso",
+      "O recibo não menciona quarto para não fumantes: confirmar",
       "Cozinha: fogão, forno, geladeira, utensílios",
       "12 min a pé do metrô Dubai Internet City",
     ],
@@ -107,8 +106,9 @@ export const BOOKINGS: Booking[] = [
     provider: "Bab Al Shams (reserva direta)",
     ref: "6PNNGUECX8XY",
     start: "2027-02-02T19:00",
-    paid: "unknown",
-    payNote: "Valor e forma de pagamento a confirmar (pré-pago ou no local?)",
+    cost: { amount: 898, currency: "AED", note: "AED 449 por pessoa" },
+    paid: "pay_on_site",
+    payNote: "Pagar tudo na chegada ao resort",
     address: "Al Hadheerah, Bab Al Shams Desert Resort, Dubai",
     details: [
       "2 adultos",
@@ -257,7 +257,7 @@ export const WISHLIST: WishlistItem[] = [
   { id: "A-MOSQUE", kind: "attraction", name: "Mesquita Sheikh Zayed", area: "Abu Dhabi", price: "Grátis (precisa reservar horário)", bestDay: "2027-02-01", status: "want", notes: "Código de vestimenta" },
   { id: "A-LOUVRE", kind: "attraction", name: "Louvre Abu Dhabi", area: "Abu Dhabi, Saadiyat", price: "AED 70 por pessoa", bestDay: "2027-02-01", status: "want", hours: "Seg-qui 10:00-18:30" },
   { id: "A-SAFARI", kind: "attraction", name: "Passeio privado no deserto (Bab Al Shams)", area: "Deserto", price: "AED 1.100 para 2", bestDay: "2027-02-02", status: "want", notes: "60 min, horários 08:00-17:00" },
-  { id: "A-HADHEERAH", kind: "attraction", name: "Jantar + show no Al Hadheerah", area: "Bab Al Shams", price: "Valor a confirmar (reserva direta)", bestDay: "2027-02-02", status: "booked" },
+  { id: "A-HADHEERAH", kind: "attraction", name: "Jantar + show no Al Hadheerah", area: "Bab Al Shams", price: "AED 898 para 2 (pagar na chegada)", bestDay: "2027-02-02", status: "booked" },
   { id: "A-VIEW", kind: "attraction", name: "The View at The Palm", area: "Palm Jumeirah", price: "AED 100 por pessoa", bestDay: "2027-01-31", status: "want" },
   { id: "A-GV", kind: "attraction", name: "Global Village", area: "Dubailand", price: "AED 25-30 por pessoa", bestDay: "2027-02-03", status: "want", hours: "Seg-qui a partir das 16:00" },
   { id: "A-AQUARIUM", kind: "attraction", name: "Dubai Aquarium & Underwater Zoo", area: "Dubai Mall", bestDay: "2027-01-30", status: "want" },
@@ -288,7 +288,7 @@ export const CHECKLIST: ChecklistItem[] = [
   { id: "c-safari", title: "Reservar o passeio no deserto do Bab Al Shams (2 fev à tarde)" },
   { id: "c-view", title: "Decidir sobre o The View at The Palm (31 jan)" },
   { id: "c-dinners", title: "Escolher e reservar os jantares especiais", notes: "Birch precisa de 1-3 semanas" },
-  { id: "c-receipt", title: "Pegar o novo comprovante do Grand Heights (quarto não fumante)" },
+  { id: "c-gh-terms", title: "Confirmar com o Grand Heights: quarto não fumante e regras de cancelamento" },
   { id: "c-esim", title: "Instalar os eSIMs Airalo (namorada 10GB/15d, Luiz ilimitado 7d)" },
   { id: "c-insurance", title: "Salvar a apólice do seguro Prudential offline" },
   { id: "c-voice", title: "Baixar a voz em árabe nos dois iPhones", notes: "Ajustes > Acessibilidade > Conteúdo Falado > Vozes > Árabe" },
@@ -299,18 +299,20 @@ export const CHECKLIST: ChecklistItem[] = [
 /** Prepaid bookings, seeded into the expense table as "before trip". Each id is seeded once per phone; new ids added later reach phones that already have the app. */
 export const SEED_EXPENSES: Omit<Expense, "updatedAt">[] = [
   { id: "seed-fl-qatar", at: "2026-11-20T12:00", amount: 9375.3, currency: "BRL", category: "Transportation", method: "BR credit card", note: "Passagens Qatar 7JKZJP, 2 adultos (R$ 4.687,65 cada)", phase: "before", source: "seed", bookingId: "FL-OUT" },
-  { id: "seed-st-gh", at: "2026-11-22T12:00", amount: 4285.37, currency: "BRL", category: "Lodging", method: "BR credit card", note: "Grand Heights, 7 noites (pré-pago)", phase: "before", source: "seed", bookingId: "ST-GH" },
+  { id: "seed-st-gh-2", at: "2026-11-27T12:00", amount: 3583.83, currency: "BRL", category: "Lodging", method: "BR credit card", note: "Grand Heights, 7 noites (pré-pago)", phase: "before", source: "seed", bookingId: "ST-GH" },
   { id: "seed-st-bas", at: "2026-11-21T12:00", amount: 3704.87, currency: "BRL", category: "Lodging", method: "BR credit card", note: "Bab Al Shams, 1 noite (pré-pago)", phase: "before", source: "seed", bookingId: "ST-BAS" },
   { id: "seed-a-burj", at: "2026-11-22T12:00", amount: 378, currency: "AED", category: "Activities", method: "BR credit card", note: "Ingressos Burj Khalifa x2 (conferir cartão)", phase: "before", source: "seed", bookingId: "A-BURJ" },
-  { id: "seed-a-frame", at: "2026-12-13T12:00", amount: 105, currency: "AED", category: "Activities", method: "BR credit card", note: "Ingressos Dubai Frame x2 (conferir cartão)", phase: "before", source: "seed", bookingId: "A-FRAME" },
+  { id: "seed-a-frame-2", at: "2026-12-13T12:00", amount: 105, currency: "AED", category: "Activities", method: "Arq card", note: "Ingressos Dubai Frame x2 (Arq da Marieli)", phase: "before", source: "seed", bookingId: "A-FRAME" },
 ]
 
 /**
- * Seeds for bookings that were later cancelled. Phones that already have one of these rows,
+ * Seeds that were later cancelled or replaced by a corrected one (which needs a new id to reach phones). Phones that already have one of these rows,
  * still unchanged, turn it into a tombstone so sync removes it from the shared trip too.
  */
 export const RETIRED_SEEDS: { id: string; amount: number; currency: Expense["currency"]; reason: string }[] = [
   { id: "seed-a-hadheerah", amount: 1512.6, currency: "BRL", reason: "GetYourGuide GYGLMRLAN3MZ cancelado em 15 dez; jantar agora é reserva direta" },
+  { id: "seed-st-gh", amount: 4285.37, currency: "BRL", reason: "Grand Heights: substituído pela reserva 72081595349179 (seed-st-gh-2)" },
+  { id: "seed-a-frame", amount: 105, currency: "AED", reason: "Pago com o cartão Arq, não com o cartão BR (seed-a-frame-2)" },
 ]
 
 /** True when a stored expense is a retired seed that still holds the original charge and is not deleted yet. */

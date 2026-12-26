@@ -30,10 +30,14 @@ describe("trip data", () => {
     expect(frame.ref).toBe("1MX9K1B5")
     expect(frame.start.slice(0, 10)).toBe("2027-02-03")
     expect(DAYS.find((d) => d.date === "2027-02-03")!.items.some((i) => i.bookingId === "A-FRAME")).toBe(true)
-    expect(SEED_EXPENSES.find((e) => e.id === "seed-a-frame")).toMatchObject({ amount: 105, currency: "AED", bookingId: "A-FRAME" })
+    expect(SEED_EXPENSES.find((e) => e.id === "seed-a-frame-2")).toMatchObject({ amount: 105, currency: "AED", method: "Arq card", bookingId: "A-FRAME" })
+    expect(BOOKINGS.find((b) => b.id === "ST-GH")!.ref).toBe("72081595349179")
+    expect(SEED_EXPENSES.filter((e) => e.bookingId === "ST-GH").map((e) => e.amount)).toEqual([3583.83])
     const dinner = BOOKINGS.find((b) => b.id === "A-HADHEERAH")!
     expect(dinner.ref).toBe("6PNNGUECX8XY")
     expect(dinner.start).toBe("2027-02-02T19:00")
+    expect(dinner).toMatchObject({ paid: "pay_on_site", cost: { amount: 898, currency: "AED" } })
+    expect(SEED_EXPENSES.some((e) => e.bookingId === "A-HADHEERAH")).toBe(false) // paid on arrival, not prepaid
     const car = BOOKINGS.find((b) => b.id === "T-CAR")!
     expect([car.start, car.end]).toEqual(["2027-02-01T09:00", "2027-02-04T09:00"])
   })
@@ -45,6 +49,11 @@ describe("trip data", () => {
   it("retired seeds are not seeded again", () => {
     const seeded = new Set(SEED_EXPENSES.map((e) => e.id))
     for (const r of RETIRED_SEEDS) expect(seeded.has(r.id), r.id).toBe(false)
+  })
+  it("retires the replaced Grand Heights and Dubai Frame rows", () => {
+    expect(shouldRetire({ id: "seed-st-gh", amount: 4285.37, currency: "BRL" })).toBe(true)
+    expect(shouldRetire({ id: "seed-a-frame", amount: 105, currency: "AED" })).toBe(true)
+    expect(SEED_EXPENSES.some((e) => shouldRetire(e))).toBe(false)
   })
   it("retires the cancelled GetYourGuide charge only while it is unchanged", () => {
     const gyg = { id: "seed-a-hadheerah", amount: 1512.6, currency: "BRL" as const }
