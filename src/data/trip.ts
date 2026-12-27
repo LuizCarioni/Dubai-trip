@@ -178,7 +178,7 @@ export const DAYS: Day[] = [
       { id: "d2-burj", time: "14:00", title: "Burj Khalifa At the Top", place: "Burj Khalifa At the Top, Dubai Mall", bookingId: "A-BURJ", kind: "activity" },
       { id: "d2-mall", time: "15:30", title: "Dubai Mall + Aquário", place: "Dubai Aquarium and Underwater Zoo", kind: "activity" },
       { id: "d2-fountain", time: "18:00", title: "Dubai Fountain no pôr do sol", place: "The Dubai Fountain", kind: "activity", notes: "Shows a cada 30 min a partir das 18:00" },
-      { id: "d2-dinner", time: "18:30", title: "Jantar no Time Out Market", place: "Time Out Market Dubai, Souk Al Bahar", kind: "meal", notes: "Sem reserva. Subir logo depois do primeiro show da fonte, porque sábado enche.", restaurants: ["R-TIMEOUT", "R-MALLFOOD", "R-BERENJAK", "R-CZN"] },
+      { id: "d2-dinner", time: "18:30", title: "Jantar no Time Out Market", place: "Time Out Market Dubai, Souk Al Bahar", kind: "meal", notes: "Sem reserva. Subir logo depois do primeiro show da fonte, porque sábado enche.", restaurants: ["R-TIMEOUT", "R-MALLFOOD", "R-BERENJAK"] },
     ],
   },
   {
@@ -273,7 +273,6 @@ export const WISHLIST: WishlistItem[] = [
   { id: "R-TIMEOUT", kind: "restaurant", name: "Time Out Market Dubai", area: "Souk Al Bahar, 3º andar", cuisine: "17 restaurantes", price: "AED 120-200 para 2", bestDay: "2027-01-30", status: "want", hours: "Sáb 10:00-01:00", instagram: "timeoutmarketdubai", place: "Time Out Market Dubai, Souk Al Bahar", notes: "Sem reserva" },
   { id: "R-MALLFOOD", kind: "restaurant", name: "Praça de alimentação do Dubai Mall", area: "Dubai Mall", cuisine: "Variado", price: "AED 80-150 para 2", bestDay: "2027-01-30", status: "want", place: "Dubai Mall Food Court" },
   { id: "R-BERENJAK", kind: "restaurant", name: "Berenjak", area: "Dar Wasl, Al Wasl", cuisine: "Iraniana", price: "AED 350-500 para 2", bestDay: "2027-01-30", status: "want", hours: "Sáb 12:00-00:30", instagram: "berenjak.uae" },
-  { id: "R-CZN", kind: "restaurant", name: "CZN Burak", area: "Downtown", cuisine: "Turca", price: "AED 400 para 2", bestDay: "2027-01-30", status: "want", notes: "O chef famoso deixou o negócio em 2025. Não achamos um Instagram confiável; veja as fotos no mapa" },
   { id: "R-ALBEIRUTI", kind: "restaurant", name: "Al Beiruti", area: "Palm Jumeirah Mall", cuisine: "Libanesa", price: "AED 230-300 para 2", bestDay: "2027-01-31", status: "want", hours: "Dom 10:00-22:00", instagram: "albeirutiofficial", notes: "Telefone +971 4 589 2999" },
   { id: "R-WAGAMAMA", kind: "restaurant", name: "Wagamama", area: "Golden Mile Galleria, Palm", cuisine: "Asiática casual", price: "AED 100-170 para 2", bestDay: "2027-01-31", status: "want", instagram: "wagamamauae" },
   { id: "R-KONJIKI", kind: "restaurant", name: "Konjiki Hototogisu", area: "Palm Jumeirah Mall e Mall of the Emirates", cuisine: "Ramen japonês", price: "AED 160-400 para 2", bestDay: "2027-01-31", status: "want", instagram: "konjiki.uae", place: "Konjiki Hototogisu Dubai" },
@@ -303,6 +302,7 @@ export const WISHLIST: WishlistItem[] = [
   { id: "R-3FILS", kind: "restaurant", name: "3 Fils", area: "Jumeirah Fishing Harbour", cuisine: "Pratinhos asiáticos / japoneses", price: "AED 300-500 para 2", status: "want", hours: "Todo dia 12:00-00:00", instagram: "3.fils", notes: "Fora do plano. Sem reserva" },
   { id: "R-LOWE", kind: "restaurant", name: "LOWE", area: "Wadi Al Safa 3 (bem para dentro)", cuisine: "Lenha, da fazenda à mesa", price: "AED 500-700 para 2", status: "want", hours: "Qua-dom", instagram: "lowedxb", place: "LOWE, KOA Canvas, Dubai", notes: "Fora do plano. Reserva online" },
   { id: "R-RUYA", kind: "restaurant", name: "Rüya", area: "St. Regis The Palm", cuisine: "Turca da Anatólia", price: "AED 400-600 para 2", status: "skipped" },
+  { id: "R-CZN", kind: "restaurant", name: "CZN Burak", area: "Downtown", cuisine: "Turca", price: "AED 400 para 2", status: "skipped" },
 ]
 
 export const CHECKLIST: ChecklistItem[] = [
