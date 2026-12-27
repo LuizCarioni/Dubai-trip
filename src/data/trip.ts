@@ -1,6 +1,7 @@
 // Trip data. Curated from /mnt/project-files/dubai/trip.json (Nov 21, 2026)
 // plus changes Luiz confirmed later (Nov 22 day swap, Burj booking, Bab Al Shams Feb 2-3,
-// safari on the Bab Al Shams check-in day, Dubai Frame tickets for Feb 3, rental car Feb 1-4, to be booked Jan 4). All times are Dubai time (UTC+4).
+// safari on the Bab Al Shams check-in day, Dubai Frame tickets for Feb 3, rental car Feb 1-4, to be booked Jan 4,
+// food plan of Dec 26 with backups per meal). All times are Dubai time (UTC+4).
 import type { Booking, ChecklistItem, Day, Expense, WishlistItem } from "@/lib/types"
 
 export const TRIP = {
@@ -162,9 +163,9 @@ export const DAYS: Day[] = [
     items: [
       { id: "d1-land", time: "11:40", title: "Pouso em DXB", place: "Dubai International Airport Terminal 1", bookingId: "FL-OUT", kind: "flight", notes: "Chip turístico grátis no desembarque. Táxi até o hotel." },
       { id: "d1-checkin", time: "14:00", title: "Check-in no Grand Heights", place: TRIP.hotel, bookingId: "ST-GH", kind: "stay" },
-      { id: "d1-carrefour", time: "14:30", title: "Mercado no Carrefour", place: "Carrefour Mall of the Emirates", kind: "activity", notes: "Compras para os almoços da semana" },
+      { id: "d1-carrefour", time: "14:30", title: "Mercado no Carrefour", place: "Carrefour Mall of the Emirates", kind: "activity", notes: "Comprar para: almoços de 30 e 31 jan, jantar de 1 fev e almoço de 5 fev" },
       { id: "d1-marina", time: "17:30", title: "Orla da Dubai Marina no pôr do sol", place: "Dubai Marina Walk", kind: "activity" },
-      { id: "d1-dinner", time: "19:30", title: "Jantar no JBR The Walk", place: "JBR The Walk", kind: "meal", notes: "Alternativas: Middle Child ou Window (Al Quoz)" },
+      { id: "d1-dinner", time: "19:30", title: "Jantar perto da Marina", kind: "meal", notes: "Bait Maryam ou Allo Beirut: decidir na hora", restaurants: ["R-BAITMARYAM", "R-ALLOBEIRUT", "R-MAISAN15", "R-KINOYA", "R-MYTHOS"], firstChoices: 2 },
     ],
   },
   {
@@ -173,11 +174,11 @@ export const DAYS: Day[] = [
     notes: "Sábado: muita gente. Se tiver neblina, trocar com 4 fev (avisar o At the Top com ≥24h).",
     items: [
       { id: "d2-kite", time: "09:30", title: "Kite Beach", place: "Kite Beach Dubai", kind: "activity" },
-      { id: "d2-lunch", time: "12:30", title: "Almoço levado de casa", kind: "meal", mappable: false },
+      { id: "d2-lunch", time: "12:30", title: "Almoço levado de casa", kind: "meal", mappable: false, restaurants: ["R-SALT"], firstChoices: 0 },
       { id: "d2-burj", time: "14:00", title: "Burj Khalifa At the Top", place: "Burj Khalifa At the Top, Dubai Mall", bookingId: "A-BURJ", kind: "activity" },
       { id: "d2-mall", time: "15:30", title: "Dubai Mall + Aquário", place: "Dubai Aquarium and Underwater Zoo", kind: "activity" },
       { id: "d2-fountain", time: "18:00", title: "Dubai Fountain no pôr do sol", place: "The Dubai Fountain", kind: "activity", notes: "Shows a cada 30 min a partir das 18:00" },
-      { id: "d2-dinner", time: "19:30", title: "Jantar em Downtown", place: "Downtown Dubai", kind: "meal", notes: "Da lista: Birch, Leña, The Guild, 11 Woodfire" },
+      { id: "d2-dinner", time: "18:30", title: "Jantar no Time Out Market", place: "Time Out Market Dubai, Souk Al Bahar", kind: "meal", notes: "Sem reserva. Subir logo depois do primeiro show da fonte, porque sábado enche.", restaurants: ["R-TIMEOUT", "R-MALLFOOD", "R-BERENJAK", "R-CZN"] },
     ],
   },
   {
@@ -188,7 +189,7 @@ export const DAYS: Day[] = [
       { id: "d3-lunch", time: "14:00", title: "Almoço tarde em casa", kind: "meal", mappable: false },
       { id: "d3-view", time: "16:30", title: "The View at The Palm", place: "The View at The Palm", kind: "activity", notes: "Ainda não reservado" },
       { id: "d3-boardwalk", time: "18:00", title: "Calçadão da Palm West Beach", place: "Palm West Beach", kind: "activity" },
-      { id: "d3-dinner", time: "19:30", title: "Jantar na Marina", place: "Dubai Marina", kind: "meal", notes: "Da lista: Rüya (mesma torre do The View), Bait Maryam" },
+      { id: "d3-dinner", time: "19:30", title: "Jantar no Al Beiruti", place: "Al Beiruti, Palm Jumeirah Mall", kind: "meal", restaurants: ["R-ALBEIRUTI", "R-WAGAMAMA", "R-KONJIKI", "R-MYTHOS"] },
     ],
   },
   {
@@ -197,20 +198,20 @@ export const DAYS: Day[] = [
     notes: "Luiz dirige (precisa de CNH + PID). Primeiro a Mesquita, depois o Louvre.",
     items: [
       { id: "d4-car", time: "09:00", title: "Retirar o carro alugado (Octane)", place: "Octane Rent a Car, Al Quoz, Dubai", bookingId: "T-CAR", kind: "move", notes: "Táxi do hotel ~AED 25. Levar passaporte, CNH e PID." },
-      { id: "d4-mosque", time: "11:00", title: "Mesquita Sheikh Zayed", place: "Sheikh Zayed Grand Mosque, Abu Dhabi", kind: "activity", notes: "Grátis, mas reserve horário online. Roupa: manga longa, calça/saia longa, mulheres cobrem o cabelo." },
-      { id: "d4-lunch", time: "13:00", title: "Almoço levado (no carro)", kind: "meal", mappable: false },
-      { id: "d4-louvre", time: "14:00", title: "Louvre Abu Dhabi", place: "Louvre Abu Dhabi", kind: "activity", notes: "AED 70 por pessoa, aberto até 18:30" },
-      { id: "d4-dinner", time: "19:00", title: "Jantar em Abu Dhabi e volta de carro", kind: "meal", mappable: false },
+      { id: "d4-mosque", time: "11:00", title: "Mesquita Sheikh Zayed", place: "Sheikh Zayed Grand Mosque, Abu Dhabi", kind: "activity", notes: "AED 10 por turista; reservar online (abre 30 dias antes). Roupa: manga longa, calça/saia longa, mulheres cobrem o cabelo." },
+      { id: "d4-lunch", time: "13:00", title: "Almoço no Al Qana", place: "Al Qana, Abu Dhabi", kind: "meal", notes: "Começar pelo ťazal; se não agradar, escolher outro no próprio Al Qana.", restaurants: ["R-TAZAL", "R-ALQANA"] },
+      { id: "d4-louvre", time: "14:30", title: "Louvre Abu Dhabi", place: "Louvre Abu Dhabi", kind: "activity", notes: "AED 70 por pessoa, aberto até 18:30" },
+      { id: "d4-dinner", time: "20:00", title: "Jantar em casa", place: TRIP.hotel, kind: "meal", notes: "Se preferirem comer na estrada, há duas opções.", restaurants: ["R-LASTEXIT", "R-MEYLAS"], firstChoices: 0 },
     ],
   },
   {
     date: "2027-02-02",
     title: "Noite no deserto",
     items: [
-      { id: "d5-lunch", time: "12:00", title: "Almoço cedo em casa", kind: "meal", mappable: false },
+      { id: "d5-lunch", time: "13:00", title: "Petiscos no Zala (Bab Al Shams)", place: "Bab Al Shams Desert Resort, Dubai", kind: "meal", notes: "Almoço das 12:30 às 15:30. Dá para chegar antes do check-in e usar a estrutura do resort.", restaurants: ["R-ZALA", "R-LASTEXITQUDRA", "R-LOBBY"] },
       { id: "d5-checkin", time: "15:00", title: "Check-in no Bab Al Shams", place: "Bab Al Shams Desert Resort, Dubai", bookingId: "ST-BAS", kind: "stay" },
-      { id: "d5-safari", time: "16:30", title: "Passeio privado no deserto", place: "Bab Al Shams Desert Resort, Dubai", kind: "activity", notes: "Atividade do hotel, AED 1.100 para 2, 60 min. Ainda não reservado." },
-      { id: "d5-dinner", time: "19:00", title: "Jantar + show no Al Hadheerah", place: "Al Hadheerah, Bab Al Shams Desert Resort", bookingId: "A-HADHEERAH", kind: "meal" },
+      { id: "d5-safari", time: "16:00", title: "Passeio privado no deserto", place: "Bab Al Shams Desert Resort, Dubai", kind: "activity", notes: "Atividade do hotel, AED 1.100 para 2, 60 min. Ainda não reservado." },
+      { id: "d5-dinner", time: "19:00", title: "Jantar + show no Al Hadheerah", place: "Al Hadheerah, Bab Al Shams Desert Resort", bookingId: "A-HADHEERAH", kind: "meal", restaurants: ["A-HADHEERAH"] },
     ],
   },
   {
@@ -218,10 +219,10 @@ export const DAYS: Day[] = [
     title: "Dubai Frame no pôr do sol + Global Village",
     items: [
       { id: "d6-checkout", time: "12:00", title: "Check-out do Bab Al Shams", bookingId: "ST-BAS", kind: "stay", mappable: false },
-      { id: "d6-lunch", time: "13:00", title: "Almoço em casa", place: TRIP.hotel, kind: "meal" },
-      { id: "d6-rest", time: "13:30", title: "Tempo livre: descansar ou piscina do hotel", kind: "free", mappable: false, notes: "Depois da noite no deserto. Sair de carro para o Dubai Frame às 16:30." },
+      { id: "d6-lunch", time: "13:15", title: "Almoço no S.E.A Bistrot", place: "S.E.A Bistrot, Jumeirah 3, Dubai", kind: "meal", notes: "Ir de carro direto do resort.", restaurants: ["R-SEABISTROT", "R-21GRAMS"] },
+      { id: "d6-rest", time: "15:00", title: "Tempo livre: descansar ou piscina do hotel", kind: "free", mappable: false, notes: "Sair de carro para o Dubai Frame às 16:30." },
       { id: "d6-frame", time: "17:00", title: "Dubai Frame no pôr do sol", place: "Dubai Frame, Zabeel Park Gate 4", bookingId: "A-FRAME", kind: "activity", notes: "Ingressos comprados (vale o dia todo, 08:00-21:00). Pôr do sol ~18:05; entrar pelo Gate 4. Ir com o carro alugado." },
-      { id: "d6-gv", time: "19:15", title: "Global Village + barracas de comida", place: "Global Village Dubai", kind: "activity", notes: "Ir com o carro alugado. Aberto até meia-noite de seg a qui. Sair ~22:15." },
+      { id: "d6-gv", time: "19:15", title: "Global Village + jantar nas barracas", place: "Global Village Dubai", kind: "activity", notes: "Ir com o carro alugado. Aberto até meia-noite de seg a qui. Sair ~22:15.", restaurants: ["R-GVSTALLS"] },
     ],
   },
   {
@@ -231,19 +232,19 @@ export const DAYS: Day[] = [
     items: [
       { id: "d7-car", time: "09:00", title: "Devolver o carro alugado (Octane)", place: "Octane Rent a Car, Al Quoz, Dubai", bookingId: "T-CAR", kind: "move", notes: "Abastecer antes. Depois, táxi até Al Fahidi ~AED 35-45." },
       { id: "d7-fahidi", time: "10:15", title: "Bairro histórico Al Fahidi", place: "Al Fahidi Historical Neighbourhood", kind: "activity" },
-      { id: "d7-lunch", time: "12:30", title: "Almoço levado de casa", kind: "meal", mappable: false },
+      { id: "d7-lunch", time: "12:30", title: "Almoço no Al Ustad Special Kebab", place: "Al Ustad Special Kebab, Bur Dubai", kind: "meal", restaurants: ["R-ALUSTAD", "R-ARABIANTEA"] },
       { id: "d7-seef", time: "14:00", title: "Al Seef", place: "Al Seef Dubai", kind: "activity" },
       { id: "d7-abra", time: "16:00", title: "Abra pelo Creek + souks", place: "Dubai Old Souk Abra Station", kind: "activity", notes: "AED 2 por pessoa, em dinheiro" },
-      { id: "d7-dinner", time: "19:00", title: "Al Ustad Special Kebab", place: "Al Ustad Special Kebab, Bur Dubai", kind: "meal" },
+      { id: "d7-dinner", time: "19:00", title: "Jantar no Window", place: "Window, Alserkal Avenue, Al Quoz", kind: "meal", notes: "Sem reserva e só 32 lugares: se estiver cheio, usar uma das outras opções.", restaurants: ["R-WINDOW", "R-KONJIKI", "R-KINOYA", "R-HAWKERBOI"] },
     ],
   },
   {
     date: "2027-02-05",
     title: "Partida",
     items: [
-      { id: "d8-checkout", time: "12:00", title: "Check-out do Grand Heights", bookingId: "ST-GH", kind: "stay", mappable: false, notes: "Pedir para guardar as malas até a noite" },
+      { id: "d8-checkout", time: "12:00", title: "Check-out do Grand Heights", bookingId: "ST-GH", kind: "stay", mappable: false, notes: "Almoçar no apartamento antes de sair. Pedir para guardar as malas até a noite." },
       { id: "d8-madinat", time: "14:00", title: "Souk Madinat Jumeirah", place: "Souk Madinat Jumeirah", kind: "activity" },
-      { id: "d8-dinner", time: "16:30", title: "Jantar cedo", place: "Souk Madinat Jumeirah", kind: "meal", notes: "Alternativa: 3 Fils (sem reserva, antes das 18:00)" },
+      { id: "d8-dinner", time: "16:30", title: "Jantar cedo (decidir no dia)", kind: "meal", notes: "Voltar ao hotel até ~18:00 para pegar as malas.", restaurants: ["R-SALT", "R-BUQTAIR", "R-ALMAKAN"] },
       { id: "d8-leave", time: "18:15", title: "Sair para o aeroporto", place: "Dubai International Airport Terminal 1", kind: "move" },
       { id: "d8-flight", time: "22:50", title: "Voo DXB → DOH", bookingId: "FL-RET", kind: "flight", mappable: false },
     ],
@@ -252,42 +253,66 @@ export const DAYS: Day[] = [
 
 export const WISHLIST: WishlistItem[] = [
   // Attractions
-  { id: "A-BURJ", kind: "attraction", name: "Burj Khalifa andares 124/125", area: "Downtown", price: "AED 189 por pessoa", bestDay: "2027-01-30", status: "booked" },
+  { id: "A-BURJ", kind: "attraction", name: "Burj Khalifa andares 124/125", place: "Burj Khalifa At the Top, Dubai Mall", area: "Downtown", price: "AED 189 por pessoa", bestDay: "2027-01-30", status: "booked" },
   { id: "A-FRAME", kind: "attraction", name: "Dubai Frame", area: "Zabeel Park", price: "AED 105 para 2 (pago)", bestDay: "2027-02-03", status: "booked", hours: "Todo dia 08:00-21:00", notes: "No pôr do sol (~18:05)" },
-  { id: "A-MOSQUE", kind: "attraction", name: "Mesquita Sheikh Zayed", area: "Abu Dhabi", price: "Grátis (precisa reservar horário)", bestDay: "2027-02-01", status: "want", notes: "Código de vestimenta" },
+  { id: "A-MOSQUE", kind: "attraction", name: "Mesquita Sheikh Zayed", place: "Sheikh Zayed Grand Mosque, Abu Dhabi", area: "Abu Dhabi", price: "AED 10 por turista", bestDay: "2027-02-01", status: "want", notes: "Código de vestimenta" },
   { id: "A-LOUVRE", kind: "attraction", name: "Louvre Abu Dhabi", area: "Abu Dhabi, Saadiyat", price: "AED 70 por pessoa", bestDay: "2027-02-01", status: "want", hours: "Seg-qui 10:00-18:30" },
-  { id: "A-SAFARI", kind: "attraction", name: "Passeio privado no deserto (Bab Al Shams)", area: "Deserto", price: "AED 1.100 para 2", bestDay: "2027-02-02", status: "want", notes: "60 min, horários 08:00-17:00" },
-  { id: "A-HADHEERAH", kind: "attraction", name: "Jantar + show no Al Hadheerah", area: "Bab Al Shams", price: "AED 898 para 2 (pagar na chegada)", bestDay: "2027-02-02", status: "booked" },
+  { id: "A-SAFARI", kind: "attraction", name: "Passeio privado no deserto (Bab Al Shams)", area: "Deserto", place: "Bab Al Shams Desert Resort, Dubai", price: "AED 1.100 para 2", bestDay: "2027-02-02", status: "want", notes: "60 min, horários 08:00-17:00" },
+  { id: "A-HADHEERAH", kind: "attraction", name: "Al Hadheerah (jantar + show)", area: "Bab Al Shams", price: "AED 898 para 2 (pagar na chegada)", bestDay: "2027-02-02", status: "booked", instagram: "al_hadheerah", place: "Al Hadheerah, Bab Al Shams Desert Resort" },
   { id: "A-VIEW", kind: "attraction", name: "The View at The Palm", area: "Palm Jumeirah", price: "AED 100 por pessoa", bestDay: "2027-01-31", status: "want" },
   { id: "A-GV", kind: "attraction", name: "Global Village", area: "Dubailand", price: "AED 25-30 por pessoa", bestDay: "2027-02-03", status: "want", hours: "Seg-qui a partir das 16:00" },
   { id: "A-AQUARIUM", kind: "attraction", name: "Dubai Aquarium & Underwater Zoo", area: "Dubai Mall", bestDay: "2027-01-30", status: "want" },
-  { id: "A-ABRA", kind: "attraction", name: "Abra pelo Dubai Creek", area: "Dubai antiga", price: "AED 2 por pessoa", bestDay: "2027-02-04", status: "want" },
+  { id: "A-ABRA", kind: "attraction", name: "Abra pelo Dubai Creek", area: "Dubai antiga", place: "Dubai Old Souk Abra Station", price: "AED 2 por pessoa", bestDay: "2027-02-04", status: "want" },
   { id: "A-MOTF", kind: "attraction", name: "Museum of the Future", area: "Sheikh Zayed Rd", price: "AED 149 por pessoa", bestDay: "2027-01-30", status: "want", notes: "Fechado para reforma; só se reabrir antes da viagem" },
   { id: "A-QASR", kind: "attraction", name: "Qasr Al Watan", area: "Abu Dhabi", price: "AED 65 por pessoa", status: "skipped" },
-  // Restaurants
-  { id: "R-LOWE", kind: "restaurant", name: "LOWE", area: "Wadi Al Safa 3 (bem para dentro)", cuisine: "Lenha, da fazenda à mesa", price: "AED 500-700 para 2", bestDay: "2027-02-03", status: "want", hours: "Fecha seg-ter", notes: "Reserva online. Alternativa às barracas do Global Village." },
-  { id: "R-3FILS", kind: "restaurant", name: "3 Fils", area: "Jumeirah Fishing Harbour", cuisine: "Pratinhos asiáticos / japoneses", price: "AED 300-500 para 2", bestDay: "2027-02-05", status: "want", hours: "Todo dia 12:00-23:30", notes: "Sem reserva; chegar antes das 18:00 ou depois das 21:30" },
-  { id: "R-BIRCH", kind: "restaurant", name: "Birch", area: "Ritz-Carlton DIFC", cuisine: "Menu degustação de fusão", price: "AED 1.000-1.500 para 2", bestDay: "2027-01-30", status: "want", notes: "Reservar com 1-3 semanas; fontes divergem no horário" },
-  { id: "R-11WOOD", kind: "restaurant", name: "11 Woodfire", area: "Jumeirah 1", cuisine: "Grelhados na lenha", price: "AED 700-1.000 para 2", bestDay: "2027-01-30", status: "want", hours: "Todo dia 12:00-00:00" },
-  { id: "R-21GRAMS", kind: "restaurant", name: "21 Grams", area: "Umm Suqeim 2", cuisine: "Bistrô balcânico", price: "AED 200-300 para 2", status: "want", hours: "Sem jantar (fecha 16:00/18:00)", notes: "Só para um almoço especial" },
-  { id: "R-BAITMARYAM", kind: "restaurant", name: "Bait Maryam", area: "JLT", cuisine: "Comida caseira levantina", price: "AED 150-250 para 2", bestDay: "2027-01-31", status: "want", hours: "Todo dia 10:00-22:30" },
-  { id: "R-MIDDLECHILD", kind: "restaurant", name: "Middle Child", area: "Alserkal Avenue, Al Quoz", cuisine: "Bistrô de comfort food", price: "AED 250-400 para 2", bestDay: "2027-01-29", status: "want", hours: "Fecha seg-ter", notes: "Não aceita reserva" },
-  { id: "R-LENA", kind: "restaurant", name: "Leña Dubai", area: "One&Only One Za'abeel", cuisine: "Grelhados espanhóis", price: "AED 700-1.000 para 2", bestDay: "2027-01-30", status: "want", notes: "Reservar antes" },
-  { id: "R-RUYA", kind: "restaurant", name: "Rüya", area: "St. Regis The Palm", cuisine: "Turca da Anatólia", price: "AED 400-600 para 2", bestDay: "2027-01-31", status: "want", hours: "Jantar 19:00-23:00", notes: "Logo depois do The View" },
-  { id: "R-WINDOW", kind: "restaurant", name: "Window", area: "Alserkal Avenue, Al Quoz", cuisine: "Comfort food no fogo", price: "AED 300-500 para 2", bestDay: "2027-01-29", status: "want", notes: "Poucos lugares; horário não encontrado" },
-  { id: "R-GUILD", kind: "restaurant", name: "The Guild", area: "DIFC", cuisine: "Carnes e frutos do mar", price: "AED 500-700 para 2", bestDay: "2027-01-30", status: "want", notes: "Ligar +971 4 321 9142" },
-  { id: "R-ALUSTAD", kind: "restaurant", name: "Al Ustad Special Kebab", area: "Bur Dubai", cuisine: "Kebab iraniano", price: "AED 100-130 para 2", bestDay: "2027-02-04", status: "want", notes: "Sem reserva" },
-  { id: "R-GVSTALLS", kind: "restaurant", name: "Barracas de comida do Global Village", area: "Global Village", cuisine: "Comida de rua", price: "AED 80-150 para 2", bestDay: "2027-02-03", status: "want" },
+  // Restaurants: first choice of each meal, then the backups (plan of Dec 26), then ideas outside the plan
+  { id: "R-BAITMARYAM", kind: "restaurant", name: "Bait Maryam", area: "JLT", cuisine: "Comida caseira levantina", price: "AED 200-250 para 2", bestDay: "2027-01-29", status: "want", hours: "Todo dia 10:00-22:30", instagram: "uae.baitmaryam" },
+  { id: "R-ALLOBEIRUT", kind: "restaurant", name: "Allo Beirut", area: "JBR", cuisine: "Comida de rua libanesa", price: "a partir de AED 120 para 2", bestDay: "2027-01-29", status: "want", hours: "Sex 08:00-02:30", notes: "Não achamos um Instagram oficial de Dubai; veja as fotos no mapa" },
+  { id: "R-MAISAN15", kind: "restaurant", name: "Maisan15", area: "Al Barsha South", cuisine: "Café e restaurante", price: "AED 160-220 para 2", bestDay: "2027-01-29", status: "want", hours: "08:00-23:00", instagram: "maisan15" },
+  { id: "R-MYTHOS", kind: "restaurant", name: "Mythos", area: "JLT", cuisine: "Grega", price: "AED 250-300 para 2", bestDay: "2027-01-31", status: "want", hours: "Todo dia 12:00-23:30", instagram: "mythosdubai" },
+  { id: "R-TIMEOUT", kind: "restaurant", name: "Time Out Market Dubai", area: "Souk Al Bahar, 3º andar", cuisine: "17 restaurantes", price: "AED 120-200 para 2", bestDay: "2027-01-30", status: "want", hours: "Sáb 10:00-01:00", instagram: "timeoutmarketdubai", place: "Time Out Market Dubai, Souk Al Bahar", notes: "Sem reserva" },
+  { id: "R-MALLFOOD", kind: "restaurant", name: "Praça de alimentação do Dubai Mall", area: "Dubai Mall", cuisine: "Variado", price: "AED 80-150 para 2", bestDay: "2027-01-30", status: "want", place: "Dubai Mall Food Court" },
+  { id: "R-BERENJAK", kind: "restaurant", name: "Berenjak", area: "Dar Wasl, Al Wasl", cuisine: "Iraniana", price: "AED 350-500 para 2", bestDay: "2027-01-30", status: "want", hours: "Sáb 12:00-00:30", instagram: "berenjak.uae" },
+  { id: "R-CZN", kind: "restaurant", name: "CZN Burak", area: "Downtown", cuisine: "Turca", price: "AED 400 para 2", bestDay: "2027-01-30", status: "want", notes: "O chef famoso deixou o negócio em 2025. Não achamos um Instagram confiável; veja as fotos no mapa" },
+  { id: "R-ALBEIRUTI", kind: "restaurant", name: "Al Beiruti", area: "Palm Jumeirah Mall", cuisine: "Libanesa", price: "AED 230-300 para 2", bestDay: "2027-01-31", status: "want", hours: "Dom 10:00-22:00", instagram: "albeirutiofficial", notes: "Telefone +971 4 589 2999" },
+  { id: "R-WAGAMAMA", kind: "restaurant", name: "Wagamama", area: "Golden Mile Galleria, Palm", cuisine: "Asiática casual", price: "AED 100-170 para 2", bestDay: "2027-01-31", status: "want", instagram: "wagamamauae" },
+  { id: "R-KONJIKI", kind: "restaurant", name: "Konjiki Hototogisu", area: "Palm Jumeirah Mall e Mall of the Emirates", cuisine: "Ramen japonês", price: "AED 160-400 para 2", bestDay: "2027-01-31", status: "want", instagram: "konjiki.uae", place: "Konjiki Hototogisu Dubai" },
+  { id: "R-TAZAL", kind: "restaurant", name: "ťazal", area: "Al Qana, Abu Dhabi", cuisine: "Mediterrânea criativa", price: "AED 160 para 2", bestDay: "2027-02-01", status: "want", hours: "Seg 08:00-23:30", instagram: "tazaluae" },
+  { id: "R-ALQANA", kind: "restaurant", name: "Outros restaurantes do Al Qana", area: "Al Qana, Abu Dhabi", cuisine: "Variado", bestDay: "2027-02-01", status: "want", instagram: "alqana_ae", place: "Al Qana, Abu Dhabi", notes: "Thai Gate (tailandês), Sushi Art e ZaZa Slice (pizza)" },
+  { id: "R-LASTEXIT", kind: "restaurant", name: "Last Exit (sentido Dubai)", area: "Sheikh Zayed Rd E11", cuisine: "Food trucks", bestDay: "2027-02-01", status: "want", place: "Last Exit E11 Dubai Bound" },
+  { id: "R-MEYLAS", kind: "restaurant", name: "Meylas", area: "Al Raha Beach, Abu Dhabi", cuisine: "Emiradense", price: "AED 100-200 para 2", bestDay: "2027-02-01", status: "want", hours: "Seg 08:30-23:00", instagram: "meylas" },
+  { id: "R-ZALA", kind: "restaurant", name: "Zala", area: "Bab Al Shams", cuisine: "Mediterrânea", price: "AED 150-300 para 2", bestDay: "2027-02-02", status: "want", hours: "Almoço 12:30-15:30", instagram: "babalshamshotel", place: "Bab Al Shams Desert Resort, Dubai", notes: "Só petiscos. No Instagram do resort, abrir o destaque ZALA" },
+  { id: "R-LASTEXITQUDRA", kind: "restaurant", name: "Last Exit Al Qudra", area: "Al Qudra Rd, a caminho do deserto", cuisine: "Food trucks", bestDay: "2027-02-02", status: "want", place: "Last Exit Al Qudra, Dubai" },
+  { id: "R-LOBBY", kind: "restaurant", name: "Lobby Lounge", area: "Bab Al Shams", cuisine: "Sanduíches", price: "AED 100-165 por sanduíche", bestDay: "2027-02-02", status: "want", instagram: "babalshamshotel", place: "Bab Al Shams Desert Resort, Dubai", notes: "No Instagram do resort, abrir o destaque LOBBY LOUNGE" },
+  { id: "R-SEABISTROT", kind: "restaurant", name: "S.E.A Bistrot", area: "Jumeirah 3", cuisine: "Asiática", price: "AED 180-250 para 2", bestDay: "2027-02-03", status: "want", hours: "Ter-dom 12:00-22:30", instagram: "seabistrot", notes: "Telefone +971 4 834 6786" },
+  { id: "R-21GRAMS", kind: "restaurant", name: "21 Grams", area: "Meyan Mall, Umm Suqeim 2", cuisine: "Bistrô balcânico", price: "AED 150-250 para 2", bestDay: "2027-02-03", status: "want", hours: "Seg-sex 08:00-16:00", instagram: "21grams.dubai", notes: "Telefone +971 50 841 5021" },
+  { id: "R-GVSTALLS", kind: "restaurant", name: "Barracas de comida do Global Village", area: "Global Village", cuisine: "Comida de rua", price: "AED 160-240 para 2", bestDay: "2027-02-03", status: "want", instagram: "globalvillageuae", place: "Global Village Dubai", notes: "Mais a entrada, AED 50 para 2" },
+  { id: "R-ALUSTAD", kind: "restaurant", name: "Al Ustad Special Kebab", area: "Bur Dubai", cuisine: "Kebab iraniano", price: "AED 80-130 para 2", bestDay: "2027-02-04", status: "want", hours: "11:00-01:00", instagram: "ostadi_1978", place: "Al Ustad Special Kebab, Bur Dubai", notes: "Sem reserva" },
+  { id: "R-ARABIANTEA", kind: "restaurant", name: "Arabian Tea House", area: "Al Fahidi", cuisine: "Emiradense", price: "AED 180-280 para 2", bestDay: "2027-02-04", status: "want", instagram: "arabianteahouse" },
+  { id: "R-WINDOW", kind: "restaurant", name: "Window", area: "Alserkal Avenue, Al Quoz", cuisine: "Comfort food no fogo", price: "AED 450-650 para 2", bestDay: "2027-02-04", status: "want", hours: "Todo dia 12:00-00:00", instagram: "window.dxb", notes: "Sem reserva, 32 lugares" },
+  { id: "R-KINOYA", kind: "restaurant", name: "Kinoya", area: "Onyx Tower 2, The Greens", cuisine: "Ramen japonês", price: "AED 220-300 para 2", bestDay: "2027-02-04", status: "want", hours: "Ter-qui 12:00-23:30, sem ramen 16:45-18:00; fecha seg", instagram: "kinoya.ae", notes: "Telefone +971 4 220 2920" },
+  { id: "R-HAWKERBOI", kind: "restaurant", name: "Hawkerboi", area: "JLT", cuisine: "Sudeste asiático", price: "AED 280-350 para 2", bestDay: "2027-02-04", status: "want", hours: "Seg-qui 12:00-16:00 e 18:00-00:00", instagram: "hawker.boi" },
+  { id: "R-SALT", kind: "restaurant", name: "SALT", area: "Kite Beach", cuisine: "Hambúrguer na praia", price: "AED 100-180 para 2", bestDay: "2027-02-05", status: "want", hours: "24 horas", instagram: "findsalt", notes: "Também serve para o almoço de 30 jan" },
+  { id: "R-BUQTAIR", kind: "restaurant", name: "Bu Qtair", area: "Umm Suqeim, porto dos pescadores", cuisine: "Peixe frito", price: "AED 120-200 para 2", bestDay: "2027-02-05", status: "want", hours: "Sex a partir das 13:30", instagram: "buqtair", place: "Bu Qtair, Umm Suqeim, Dubai", notes: "Só dinheiro, sem reserva. O Instagram é feito por fãs" },
+  { id: "R-ALMAKAN", kind: "restaurant", name: "Al Makan", area: "Souk Madinat Jumeirah", cuisine: "Libanesa", price: "AED 270-350 para 2", bestDay: "2027-02-05", status: "want", instagram: "almakanrestaurant" },
+  { id: "R-MIDDLECHILD", kind: "restaurant", name: "Middle Child", area: "Alserkal Avenue, Al Quoz", cuisine: "Bistrô de comfort food", price: "AED 315 para 2", status: "want", hours: "Ter-dom 12:30-22:30", instagram: "middlechildmiddlechild", notes: "Fora do plano. Não aceita reserva" },
+  { id: "R-GUILD", kind: "restaurant", name: "The Guild", area: "DIFC", cuisine: "Carnes e frutos do mar", price: "AED 700-900 para 2", status: "want", instagram: "theguilddubai", notes: "Fora do plano. Telefone +971 4 321 9142" },
+  { id: "R-BIRCH", kind: "restaurant", name: "Birch", area: "Ritz-Carlton DIFC", cuisine: "Menu degustação", price: "a partir de AED 1.180 para 2", status: "want", instagram: "birch_dubai", notes: "Fora do plano. Reservar com 1-3 semanas" },
+  { id: "R-11WOOD", kind: "restaurant", name: "11 Woodfire", area: "Jumeirah 1", cuisine: "Grelhados na lenha", price: "AED 700-1.300 para 2", status: "want", hours: "Todo dia 12:00-00:00", instagram: "11woodfire", notes: "Fora do plano" },
+  { id: "R-LENA", kind: "restaurant", name: "Leña Dubai", area: "St. Regis Gardens, Palm", cuisine: "Grelhados espanhóis", price: "AED 800-1.400 para 2", status: "want", instagram: "lenadubai.dg", notes: "Fora do plano. Reservar antes" },
+  { id: "R-3FILS", kind: "restaurant", name: "3 Fils", area: "Jumeirah Fishing Harbour", cuisine: "Pratinhos asiáticos / japoneses", price: "AED 300-500 para 2", status: "want", hours: "Todo dia 12:00-23:30", instagram: "3.fils", notes: "Fora do plano. Sem reserva" },
+  { id: "R-LOWE", kind: "restaurant", name: "LOWE", area: "Wadi Al Safa 3 (bem para dentro)", cuisine: "Lenha, da fazenda à mesa", price: "AED 500-700 para 2", status: "want", hours: "Qua-dom", instagram: "lowedxb", place: "LOWE, KOA Canvas, Dubai", notes: "Fora do plano. Reserva online" },
+  { id: "R-RUYA", kind: "restaurant", name: "Rüya", area: "St. Regis The Palm", cuisine: "Turca da Anatólia", price: "AED 400-600 para 2", status: "skipped" },
 ]
 
 export const CHECKLIST: ChecklistItem[] = [
-  { id: "c-pid", title: "Tirar a Permissão Internacional para Dirigir (PID)", due: "dezembro" },
+  { id: "c-docs", title: "Pôr na mala de mão: PID (já retirada), CNH e passaportes" },
   { id: "c-car", title: "Reservar o carro alugado (Octane, 1 a 4 fev)", due: "4 jan" },
-  { id: "c-mosque", title: "Reservar horário na Mesquita Sheikh Zayed (1 fev)" },
+  { id: "c-mosque", title: "Reservar horário na Mesquita Sheikh Zayed (1 fev, 11:00 ou depois)", due: "abre ~2 jan" },
   { id: "c-louvre", title: "Comprar ingressos do Louvre Abu Dhabi (1 fev)" },
   { id: "c-safari", title: "Reservar o passeio no deserto do Bab Al Shams (2 fev à tarde)" },
   { id: "c-view", title: "Decidir sobre o The View at The Palm (31 jan)" },
-  { id: "c-dinners", title: "Escolher e reservar os jantares especiais", notes: "Birch precisa de 1-3 semanas" },
+  { id: "c-dinners", title: "Ligar para reservar Al Beiruti (31 jan) e S.E.A Bistrot (3 fev)", notes: "Time Out Market, Window, Al Ustad e SALT são sem reserva" },
   { id: "c-gh-terms", title: "Confirmar com o Grand Heights: quarto não fumante e regras de cancelamento" },
   { id: "c-esim", title: "Instalar os eSIMs Airalo (namorada 10GB/15d, Luiz ilimitado 7d)" },
   { id: "c-insurance", title: "Salvar a apólice do seguro Prudential offline" },
@@ -327,4 +352,8 @@ export function dayByDate(date: string) {
 
 export function bookingById(id?: string) {
   return id ? BOOKINGS.find((b) => b.id === id) : undefined
+}
+
+export function wishById(id: string) {
+  return WISHLIST.find((w) => w.id === id)
 }

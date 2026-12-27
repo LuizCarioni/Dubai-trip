@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { BOOKINGS, DAYS, RETIRED_SEEDS, SEED_EXPENSES, WISHLIST, shouldRetire } from "@/data/trip"
+import { instagramUrl, wishPlace } from "@/lib/links"
 import { PHRASES } from "@/data/phrases"
 
 describe("trip data", () => {
@@ -40,6 +41,26 @@ describe("trip data", () => {
     expect(SEED_EXPENSES.some((e) => e.bookingId === "A-HADHEERAH")).toBe(false) // paid on arrival, not prepaid
     const car = BOOKINGS.find((b) => b.id === "T-CAR")!
     expect([car.start, car.end]).toEqual(["2027-02-01T09:00", "2027-02-04T09:00"])
+  })
+  it("every restaurant of a meal exists, is not skipped and is listed once", () => {
+    const byId = new Map(WISHLIST.map((w) => [w.id, w]))
+    for (const i of DAYS.flatMap((d) => d.items)) {
+      if (!i.restaurants) continue
+      expect(new Set(i.restaurants).size, i.id).toBe(i.restaurants.length)
+      for (const r of i.restaurants) expect(byId.get(r)?.status ?? "missing", `${i.id} ${r}`).toMatch(/want|booked/)
+    }
+  })
+  it("every day has restaurants with an Instagram link", () => {
+    const withIg = new Set(WISHLIST.filter((w) => w.instagram).map((w) => w.id))
+    for (const d of DAYS) expect(d.items.some((i) => i.restaurants?.some((r) => withIg.has(r))), d.date).toBe(true)
+  })
+  it("instagram values are plain handles", () => {
+    for (const w of WISHLIST) if (w.instagram) expect(w.instagram, w.id).toMatch(/^[a-z0-9._]{1,30}$/)
+    expect(instagramUrl("window.dxb")).toBe("https://www.instagram.com/window.dxb/")
+  })
+  it("map search does not add Dubai to Abu Dhabi places", () => {
+    expect(wishPlace({ name: "Meylas", area: "Al Raha Beach, Abu Dhabi" })).toBe("Meylas Al Raha Beach, Abu Dhabi")
+    expect(wishPlace({ name: "Window", area: "Al Quoz" })).toBe("Window Al Quoz Dubai")
   })
   it("seeded expenses are before-trip", () => expect(SEED_EXPENSES.every((e) => e.phase === "before")).toBe(true))
   it("about 40 phrases in 5 categories", () => {

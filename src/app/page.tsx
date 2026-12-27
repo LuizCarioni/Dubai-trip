@@ -110,9 +110,9 @@ function Today({ now }: { now: Date }) {
             </p>
             <h2 className="text-xl font-semibold">{d.title}</h2>
           </div>
-          <div className="text-right">
+          <div className="shrink-0 pl-3 text-right">
             <p className="text-xs text-muted-foreground">Gasto</p>
-            <p className="font-semibold">{fmt(daySpend, settings.displayCurrency)}</p>
+            <p className="whitespace-nowrap font-semibold">{fmt(daySpend, settings.displayCurrency)}</p>
           </div>
         </div>
         {d.notes && <p className="rounded-lg bg-accent px-3 py-2 text-sm text-accent-foreground">{d.notes}</p>}
