@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { BOOKINGS, DAYS, RETIRED_SEEDS, SEED_EXPENSES, WISHLIST, shouldRetire } from "@/data/trip"
-import { instagramUrl, wishPlace } from "@/lib/links"
+import { ROUTES } from "@/data/routes"
+import { dayRouteUrl, instagramUrl, legUrl, wishPlace } from "@/lib/links"
 import { PHRASES } from "@/data/phrases"
 
 describe("trip data", () => {
@@ -82,5 +83,36 @@ describe("trip data", () => {
     expect(shouldRetire({ ...gyg, deleted: 1 })).toBe(false)
     expect(shouldRetire({ ...gyg, amount: 900 })).toBe(false)
     expect(shouldRetire({ ...gyg, id: "seed-a-burj" })).toBe(false)
+  })
+})
+
+describe("day routes", () => {
+  it("cover every trip day", () => expect(ROUTES.map((r) => r.date)).toEqual(DAYS.map((d) => d.date)))
+  it("each leg starts where an earlier one ended", () => {
+    for (const r of ROUTES) {
+      const seen = new Set([r.stops[0].name])
+      for (const l of r.legs) {
+        expect(seen.has(l.from.name), `${r.date} ${l.from.name}`).toBe(true)
+        seen.add(l.to.name)
+      }
+    }
+  })
+  it("legs without alternatives are one continuous path", () => {
+    for (const r of ROUTES) {
+      const legs = r.legs.filter((l) => !l.option)
+      for (let i = 1; i < legs.length; i++) expect(legs[i].from.name, r.date).toBe(legs[i - 1].to.name)
+    }
+  })
+  it("whole-day map follows consecutive legs and fits Google's 9 waypoints", () => {
+    for (const r of ROUTES) {
+      expect(r.stops.length - 2, r.date).toBeLessThanOrEqual(9)
+      const pairs = new Set(r.legs.map((l) => `${l.from.name}>${l.to.name}`))
+      for (let i = 1; i < r.stops.length; i++) expect(pairs.has(`${r.stops[i - 1].name}>${r.stops[i].name}`), `${r.date} ${r.stops[i].name}`).toBe(true)
+    }
+  })
+  it("builds Google Maps directions links", () => {
+    const [a, b, c] = ["A 1", "B&2", "C"].map((x) => ({ name: x, query: x }))
+    expect(dayRouteUrl([a, b, c])).toBe("https://www.google.com/maps/dir/?api=1&origin=A%201&destination=C&travelmode=driving&waypoints=B%262")
+    expect(legUrl({ from: a, to: c, mode: "metro" })).toBe("https://www.google.com/maps/dir/?api=1&origin=A%201&destination=C&travelmode=transit")
   })
 })

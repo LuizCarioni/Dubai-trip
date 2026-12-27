@@ -12,6 +12,7 @@
 | Path | Role | Req |
 |---|---|---|
 | `src/data/trip.ts` | days, plan items, bookings, wishlist, checklist, seeded prepaid expenses | R2, R5, R6, R3.7 |
+| `src/data/routes.ts` | stops and legs of each day | R2.4.2 |
 | `src/data/phrases.ts` | phrases | R7 |
 | `src/lib/time.ts` | Dubai-time helpers | R1.4 |
 | `src/lib/money.ts` | FX, totals, CSV | R3 |
