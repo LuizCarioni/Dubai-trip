@@ -56,6 +56,10 @@ export interface PlanItem {
   kind?: "flight" | "stay" | "activity" | "meal" | "move" | "free"
   /** If false, hide ride/map actions (e.g. "packed lunch") */
   mappable?: boolean
+  /** Wishlist ids for this meal: first choices, then backups */
+  restaurants?: string[]
+  /** How many of `restaurants` are first choices (default 1); the rest show as backups */
+  firstChoices?: number
 }
 
 export interface Day {
@@ -98,6 +102,10 @@ export interface WishlistItem {
   status: WishStatus
   notes?: string
   hours?: string
+  /** Instagram handle, without @ */
+  instagram?: string
+  /** Map search text, when name + area is not enough */
+  place?: string
 }
 
 export interface ChecklistItem {

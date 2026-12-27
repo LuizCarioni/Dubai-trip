@@ -2,6 +2,8 @@
 import { useState } from "react"
 import { MapPin } from "lucide-react"
 import { AppHeader } from "@/components/app-header"
+import { InstagramIcon } from "@/components/instagram-icon"
+import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
@@ -9,7 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { WISHLIST } from "@/data/trip"
 import { setState } from "@/lib/db"
 import { useStateMap } from "@/lib/hooks"
-import { mapsUrl } from "@/lib/links"
+import { instagramUrl, mapsUrl, wishPlace } from "@/lib/links"
 import { formatDay } from "@/lib/time"
 import { WISH_LABEL, type WishStatus } from "@/lib/types"
 import { cn } from "@/lib/utils"
@@ -53,7 +55,7 @@ export default function WishlistPage() {
                       {[w.area, w.cuisine].filter(Boolean).join(" · ")}
                     </p>
                   </div>
-                  <a href={mapsUrl(`${w.name} ${w.area ?? ""} Dubai`)} target="_blank" rel="noreferrer" aria-label="Abrir no mapa" className="rounded-md p-1.5 text-muted-foreground hover:bg-accent">
+                  <a href={mapsUrl(wishPlace(w))} target="_blank" rel="noreferrer" aria-label="Abrir no mapa" className="rounded-md p-1.5 text-muted-foreground hover:bg-accent">
                     <MapPin className="size-4" />
                   </a>
                 </div>
@@ -63,16 +65,25 @@ export default function WishlistPage() {
                   {w.hours && <span className="text-muted-foreground">{w.hours}</span>}
                 </div>
                 {w.notes && <p className="text-sm text-muted-foreground">{w.notes}</p>}
-                <Select value={w.status} onValueChange={(v) => setState(`wish:${w.id}`, v)}>
-                  <SelectTrigger size="sm" className="w-36">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {STATUSES.map((s) => (
-                      <SelectItem key={s} value={s}>{WISH_LABEL[s]}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <div className="flex items-center gap-2">
+                  <Select value={w.status} onValueChange={(v) => setState(`wish:${w.id}`, v)}>
+                    <SelectTrigger size="sm" className="w-36">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {STATUSES.map((s) => (
+                        <SelectItem key={s} value={s}>{WISH_LABEL[s]}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  {w.instagram && (
+                    <Button asChild size="sm" variant="outline" className="h-8">
+                      <a href={instagramUrl(w.instagram)} target="_blank" rel="noreferrer">
+                        <InstagramIcon className="size-3.5" /> Instagram
+                      </a>
+                    </Button>
+                  )}
+                </div>
               </CardContent>
             </Card>
           ))}

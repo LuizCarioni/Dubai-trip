@@ -3,6 +3,7 @@ import { Check } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import { CopyRef } from "@/components/copy-ref"
 import { PlaceActions } from "@/components/place-actions"
+import { RestaurantOptions } from "@/components/today/restaurant-options"
 import { bookingById } from "@/data/trip"
 import { setState } from "@/lib/db"
 import type { PlanItem } from "@/lib/types"
@@ -35,6 +36,7 @@ export function PlanItemCard({ item, done, highlight }: { item: PlanItem; done: 
             </button>
           </div>
           {item.notes && <p className="text-sm text-muted-foreground">{item.notes}</p>}
+          {item.restaurants && !done && <RestaurantOptions ids={item.restaurants} firstChoices={item.firstChoices} />}
           {booking?.ref && <CopyRef value={booking.ref} />}
           {item.place && item.mappable !== false && !done && <PlaceActions place={item.place} />}
         </CardContent>

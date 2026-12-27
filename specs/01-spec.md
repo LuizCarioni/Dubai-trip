@@ -27,6 +27,7 @@ This file turns it into testable requirements. Code follows this file; if they d
 - R2.2 During the trip: the current day's timeline; a "Next up" card for the next item not done whose time has not passed.
 - R2.3 Pick any trip day with a day strip.
 - R2.4 Each item: time, title, place, booking ref (tap to copy), notes; actions: Google Maps, Uber, Careem; mark done.
+- R2.4.1 Meal items list the chosen restaurants, then the backups ("Outras opções"), each with cuisine, price for two, an Instagram link (photos and menu) and a map link.
 - R2.5 Today's spend total in the display currency.
 
 ### R3 Money
@@ -58,6 +59,7 @@ Payment methods: Arq card (USD), AED cash, Brazilian credit card.
 - R5.1 Segments: Attractions and Restaurants.
 - R5.2 Card: name, area, price level or estimate, best-fit day, status, notes.
 - R5.3 Set status (want, booked, done, skipped); filter by status; open in Maps.
+- R5.4 Restaurants link to their official Instagram page. When no trustworthy page exists there is no link, and the note says so; fan-run pages are labelled.
 
 ### R6 Bookings
 - R6.1 Groups: Flights, Stays, Activities, Dinners.
