@@ -1,7 +1,24 @@
-import type { WishlistItem } from "@/lib/types"
+import type { RouteLeg, RouteMode, RouteStop, WishlistItem } from "@/lib/types"
 
 export function mapsUrl(place: string) {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`
+}
+
+const TRAVEL_MODE: Record<RouteMode, string> = { taxi: "driving", car: "driving", walk: "walking", metro: "transit", abra: "transit" }
+
+function directionsUrl(stops: RouteStop[], travelmode: string) {
+  const q = stops.map((s) => encodeURIComponent(s.query))
+  const via = q.slice(1, -1).join("%7C")
+  return `https://www.google.com/maps/dir/?api=1&origin=${q[0]}&destination=${q[q.length - 1]}&travelmode=${travelmode}${via && `&waypoints=${via}`}`
+}
+
+/** Driving route through every stop. Google allows at most 9 stops between the first and the last. */
+export function dayRouteUrl(stops: RouteStop[]) {
+  return directionsUrl(stops, "driving")
+}
+
+export function legUrl(leg: Pick<RouteLeg, "from" | "to" | "mode">) {
+  return directionsUrl([leg.from, leg.to], TRAVEL_MODE[leg.mode])
 }
 
 export function uberUrl(place: string) {

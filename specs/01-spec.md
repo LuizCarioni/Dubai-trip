@@ -28,6 +28,7 @@ This file turns it into testable requirements. Code follows this file; if they d
 - R2.3 Pick any trip day with a day strip.
 - R2.4 Each item: time, title, place, booking ref (tap to copy), notes; actions: Google Maps, Uber, Careem; mark done.
 - R2.4.1 Meal items list the chosen restaurants, then the backups ("Outras opções"), each with cuisine, price for two, an Instagram link (photos and menu) and a map link.
+- R2.4.2 Each day has a "Dia inteiro no Google Maps" button (driving route through the day's stops) and a collapsed list of the legs between stops: transport, time, cost for two, notes and a Google Maps directions link. Legs that depend on a choice (the Jan 29 dinner) say which one. Works offline except for opening Google Maps.
 - R2.5 Today's spend total in the display currency.
 
 ### R3 Money

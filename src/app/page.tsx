@@ -5,9 +5,11 @@ import { AppHeader } from "@/components/app-header"
 import { AddExpenseButton } from "@/components/add-expense"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Progress } from "@/components/ui/progress"
+import { DayRoutes } from "@/components/today/day-routes"
 import { DayStrip } from "@/components/today/day-strip"
 import { PlanItemCard } from "@/components/today/plan-item-card"
 import { CHECKLIST, DAYS, TRIP } from "@/data/trip"
+import { routeOf } from "@/data/routes"
 import { setState } from "@/lib/db"
 import { useExpenses, useNow, useSettings, useStateMap } from "@/lib/hooks"
 import { expenseValue, fmt } from "@/lib/money"
@@ -34,6 +36,7 @@ function Today({ now }: { now: Date }) {
   const settings = useSettings()
   const expenses = useExpenses()
   const d = DAYS.find((x) => x.date === day) ?? DAYS[0]
+  const route = routeOf(d.date)
   const isToday = day === today
 
   const nextId = useMemo(() => {
@@ -116,6 +119,8 @@ function Today({ now }: { now: Date }) {
           </div>
         </div>
         {d.notes && <p className="rounded-lg bg-accent px-3 py-2 text-sm text-accent-foreground">{d.notes}</p>}
+
+        {route && <DayRoutes key={route.date} route={route} />}
 
         <div className="space-y-3">
           {d.items.map((item) => (

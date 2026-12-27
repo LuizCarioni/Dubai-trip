@@ -69,6 +69,32 @@ export interface Day {
   notes?: string
 }
 
+export type RouteMode = "taxi" | "walk" | "metro" | "abra" | "car"
+
+export interface RouteStop {
+  name: string // shown in the app
+  query: string // Google Maps search text
+}
+
+export interface RouteLeg {
+  from: RouteStop
+  to: RouteStop
+  mode: RouteMode
+  time: string
+  /** For two people */
+  cost?: string
+  notes?: string
+  /** Set when the leg only applies to one of the day's alternatives */
+  option?: string
+}
+
+export interface DayRoute {
+  date: string // YYYY-MM-DD
+  /** Stops of the whole-day map, in order */
+  stops: RouteStop[]
+  legs: RouteLeg[]
+}
+
 export type BookingType = "flight" | "stay" | "activity" | "dinner" | "other"
 
 export interface Booking {
