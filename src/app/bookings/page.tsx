@@ -4,6 +4,7 @@ import { AppHeader } from "@/components/app-header"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { CopyRef } from "@/components/copy-ref"
+import { InsuranceSection } from "@/components/insurance-section"
 import { PlaceActions } from "@/components/place-actions"
 import { BOOKINGS } from "@/data/trip"
 import { useNow, useSettings } from "@/lib/hooks"
@@ -33,6 +34,7 @@ export default function BookingsPage() {
     <>
       <AppHeader title="Reservas" />
       <main className="mx-auto max-w-lg space-y-6 px-4 py-4">
+        <InsuranceSection />
         {GROUPS.map(({ type, label }) => {
           const list = BOOKINGS.filter((b) => b.type === type).sort((a, b) => a.start.localeCompare(b.start))
           if (!list.length) return null

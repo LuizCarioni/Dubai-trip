@@ -1,6 +1,6 @@
 // Offline cache for the Dubai trip app (R1.3).
 // Pages: network first, cached copy when offline. Static assets: cache first.
-const VERSION = "v2"
+const VERSION = "v3"
 const CACHE = `dubai-${VERSION}`
 const PAGES = ["/", "/money", "/wishlist", "/bookings", "/phrases", "/settings"]
 
@@ -46,7 +46,10 @@ self.addEventListener("fetch", (event) => {
         (hit) =>
           hit ||
           fetch(req).then((res) => {
-            if (res.ok && !res.redirected) caches.open(CACHE).then((c) => c.put(req, res.clone()))
+            if (res.ok && !res.redirected) {
+              const copy = res.clone() // must happen before the page reads the body, or the save fails
+              event.waitUntil(caches.open(CACHE).then((c) => c.put(req, copy)))
+            }
             return res
           }),
       ),

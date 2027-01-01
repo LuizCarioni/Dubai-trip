@@ -315,7 +315,7 @@ export const CHECKLIST: ChecklistItem[] = [
   { id: "c-dinners", title: "Ligar para reservar Al Beiruti (31 jan) e S.E.A Bistrot (3 fev)", notes: "Time Out Market, Window, Al Ustad e SALT são sem reserva" },
   { id: "c-gh-terms", title: "Confirmar com o Grand Heights: quarto não fumante e regras de cancelamento" },
   { id: "c-esim", title: "Instalar os eSIMs Airalo (namorada 10GB/15d, Luiz ilimitado 7d)" },
-  { id: "c-insurance", title: "Salvar a apólice do seguro Prudential offline" },
+  { id: "c-insurance", title: "Adicionar os PDFs do seguro viagem em Reservas", notes: "Abrir uma vez em cada celular, com internet, para ficar disponível offline" },
   { id: "c-voice", title: "Baixar a voz em árabe nos dois iPhones", notes: "Ajustes > Acessibilidade > Conteúdo Falado > Vozes > Árabe" },
   { id: "c-app", title: "Abrir este app nos dois celulares alguns dias antes do voo", notes: "O iOS pode apagar dados de apps parados na tela inicial" },
   { id: "c-cash", title: "Ter um pouco de dinheiro em AED (abra, souks, gorjetas)" },

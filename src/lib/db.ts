@@ -16,6 +16,8 @@ export interface Blob_ {
   id: string // expense id or draft id
   blob: Blob
   uploaded?: 0 | 1
+  /** Insurance PDFs only: matches the version in the synced record */
+  version?: number
 }
 
 export class TripDB extends Dexie {
@@ -47,6 +49,7 @@ export function setLocalChangeListener(fn: (() => void) | null) {
   onLocalChange = fn
 }
 const changed = () => onLocalChange?.()
+export const notifyLocalChange = changed
 
 export const DEFAULT_SETTINGS: Settings = {
   id: "settings",
