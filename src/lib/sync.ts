@@ -155,8 +155,8 @@ async function doSync(): Promise<SyncResult> {
 
 async function uploadPolicies() {
   for (const b of await db.blobs.filter((b) => b.version !== undefined && !b.uploaded).toArray()) {
-    const person = b.id.slice(policyBlobId("").length)
-    const { error } = await supabase!.storage.from("receipts").upload(policyPath(person, b.version!), b.blob, { upsert: true, contentType: "application/pdf" })
+    const docId = b.id.slice(policyBlobId("").length)
+    const { error } = await supabase!.storage.from("receipts").upload(policyPath(docId, b.version!), b.blob, { upsert: true, contentType: "application/pdf" })
     if (error) continue // still marked as not sent; retried on the next sync
     await db.transaction("rw", db.blobs, async () => {
       if ((await db.blobs.get(b.id))?.version === b.version) await db.blobs.update(b.id, { uploaded: 1 })
@@ -178,13 +178,13 @@ async function downloadPolicies() {
   }
 }
 
-/** Best effort: removes this person's older PDFs from the bucket after a replace or removal. */
-async function cleanPolicyFiles(person: string) {
-  const s = await db.state.get(INSURANCE_PREFIX + person)
+/** Best effort: removes this document's older PDFs from the bucket after a replace or removal. */
+async function cleanPolicyFiles(docId: string) {
+  const s = await db.state.get(INSURANCE_PREFIX + docId)
   if (!s) return
   const bucket = supabase!.storage.from("receipts")
-  const { data } = await bucket.list("trip", { search: `policy-${person}-`, limit: 100 })
-  const stale = stalePolicyPaths((data ?? []).map((f) => f.name), person, parsePolicyRecord(s.value)?.version ?? s.updatedAt)
+  const { data } = await bucket.list("trip", { search: `policy-${docId}-`, limit: 100 })
+  const stale = stalePolicyPaths((data ?? []).map((f) => f.name), docId, parsePolicyRecord(s.value)?.version ?? s.updatedAt)
   if (stale.length) await bucket.remove(stale)
 }
 

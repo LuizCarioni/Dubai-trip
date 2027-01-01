@@ -27,12 +27,7 @@ export async function openPdf(blob: Blob): Promise<{ doc: PDFDocumentProxy; clos
   }
 }
 
-/** SulAmérica certificates: the policy number, then the certificate number, which is the policy number plus a suffix. Labels come later in the text. */
-export function findCertificate(text: string): string | undefined {
-  return /\b(\d{6,})\s+(\1\d+)\b/.exec(text)?.[2]
-}
-
-export async function extractCertificate(doc: PDFDocumentProxy) {
+export async function firstPageText(doc: PDFDocumentProxy) {
   const content = await (await doc.getPage(1)).getTextContent()
-  return findCertificate(content.items.map((i) => ("str" in i ? i.str : "")).join(" "))
+  return content.items.map((i) => ("str" in i ? i.str : "")).join(" ")
 }
