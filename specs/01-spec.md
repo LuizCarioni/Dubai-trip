@@ -66,6 +66,9 @@ Payment methods: Arq card (USD), AED cash, Brazilian credit card.
 - R6.1 Groups: Flights, Stays, Activities, Dinners.
 - R6.2 Each: ref (copy), date and time, cost, paid status, cancel deadline, contact, address (Maps).
 - R6.3 Cancel deadlines still ahead are highlighted.
+- R6.4 Travel insurance, above the other groups: one card per traveller with insurer, validity, a tap-to-call 24h line, coverage limits as printed and any gaps worth knowing.
+- R6.4.1 Each policy PDF is added from a phone, drawn inside the app (pdf.js, tap to zoom) and can be shared or saved. It and the certificate number read from it sync to both phones and open offline.
+- R6.4.2 The repo is public: the PDF, certificate number, CPF and birth date are never committed. They live only in the members-only table and bucket.
 
 ### R7 Phrases
 - R7.1 Categories: Basics, Restaurant, Taxi, Shopping, Emergency (~40 phrases).

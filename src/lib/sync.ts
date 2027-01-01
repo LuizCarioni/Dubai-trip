@@ -1,5 +1,6 @@
 "use client"
 import { db, setLocalChangeListener } from "./db"
+import { INSURANCE_PREFIX, parsePolicyRecord, policyBlobId, policyPath, stalePolicyPaths } from "./insurance"
 import { supabase } from "./supabase"
 import type { Expense } from "./types"
 
@@ -85,6 +86,9 @@ async function doSync(): Promise<SyncResult> {
     memberChecked = true
   }
 
+  // 0. Insurance PDFs go up before their records, so the other phone finds the file when it reads the record.
+  await uploadPolicies()
+
   // 1. Push
   const dirtyExp = await db.expenses.where("dirty").equals(1).toArray()
   const dirtyState = await db.state.where("dirty").equals(1).toArray()
@@ -142,7 +146,46 @@ async function doSync(): Promise<SyncResult> {
     }
     await db.meta.put({ key: "lastPull", value: latest })
   })
+
+  // 4. Insurance PDFs: fetch what the other phone added (kept for offline use) and drop replaced files.
+  await downloadPolicies()
+  for (const s of dirtyState) if (s.id.startsWith(INSURANCE_PREFIX)) await cleanPolicyFiles(s.id.slice(INSURANCE_PREFIX.length))
   return { pushed: rows.length, pulled }
+}
+
+async function uploadPolicies() {
+  for (const b of await db.blobs.filter((b) => b.version !== undefined && !b.uploaded).toArray()) {
+    const person = b.id.slice(policyBlobId("").length)
+    const { error } = await supabase!.storage.from("receipts").upload(policyPath(person, b.version!), b.blob, { upsert: true, contentType: "application/pdf" })
+    if (error) continue // still marked as not sent; retried on the next sync
+    await db.transaction("rw", db.blobs, async () => {
+      if ((await db.blobs.get(b.id))?.version === b.version) await db.blobs.update(b.id, { uploaded: 1 })
+    })
+  }
+}
+
+async function downloadPolicies() {
+  for (const s of await db.state.where("id").startsWith(INSURANCE_PREFIX).toArray()) {
+    const id = policyBlobId(s.id.slice(INSURANCE_PREFIX.length))
+    const version = parsePolicyRecord(s.value)?.version
+    if ((await db.blobs.get(id))?.version === version) continue
+    const file = version === undefined ? null : (await supabase!.storage.from("receipts").download(policyPath(s.id.slice(INSURANCE_PREFIX.length), version))).data
+    await db.transaction("rw", db.state, db.blobs, async () => {
+      if ((await db.state.get(s.id))?.value !== s.value) return // changed while downloading
+      if (version === undefined) await db.blobs.delete(id)
+      else if (file) await db.blobs.put({ id, blob: file, version, uploaded: 1 })
+    })
+  }
+}
+
+/** Best effort: removes this person's older PDFs from the bucket after a replace or removal. */
+async function cleanPolicyFiles(person: string) {
+  const s = await db.state.get(INSURANCE_PREFIX + person)
+  if (!s) return
+  const bucket = supabase!.storage.from("receipts")
+  const { data } = await bucket.list("trip", { search: `policy-${person}-`, limit: 100 })
+  const stale = stalePolicyPaths((data ?? []).map((f) => f.name), person, parsePolicyRecord(s.value)?.version ?? s.updatedAt)
+  if (stale.length) await bucket.remove(stale)
 }
 
 /** Downloads a receipt photo made on another phone. */

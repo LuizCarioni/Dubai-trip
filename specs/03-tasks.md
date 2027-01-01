@@ -25,3 +25,4 @@
 - [x] T23 Grand Heights booking 72081595349179, Al Hadheerah price (pay on arrival, no prepaid seed), Dubai Frame paid with Arq; old seeds retired and replaced (R3.7, R6)
 - [x] T24 Food plan of Dec 26: restaurants and backups on each meal, new wishlist restaurants, Instagram links (R2.4.1, R5.4)
 - [x] T25 Whole-day map button and legs between stops on each day (R2.4.2)
+- [x] T26 Travel insurance in Bookings: Luiz's coverage and call line, PDF per traveller synced and offline (R6.4). Marieli's details pending her policy
